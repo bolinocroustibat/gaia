@@ -124,6 +124,33 @@ export type PeriodHistogram = {
 	sources?: number
 }
 
+export type CrossmatchCategory =
+	| "gaia_only"
+	| "both_sure"
+	| "both_uncertain"
+	| "euclid_only"
+
+export type CrossmatchObjectType = "star" | "galaxy" | "qso" | "other"
+
+export type CrossmatchRow = {
+	id: CrossmatchObjectType
+	counts: Partial<Record<CrossmatchCategory, number>>
+}
+
+/** Euclid DR1 × Gaia DR3 on the sample fields both telescopes observed. */
+export type CrossmatchSummary = {
+	release: string
+	generated_at: string
+	area_deg2: number
+	field_radius_deg: number
+	fields: { ra: number; dec: number; b: number }[]
+	/** Every object, typed by Euclid when Euclid sees it. */
+	rows: CrossmatchRow[]
+	/** Gaia sources only, typed by Gaia. */
+	gaia_rows: CrossmatchRow[]
+	uncertain_reasons: Record<string, number>
+}
+
 export type SectionKind =
 	| "kpi"
 	| "hr"
@@ -135,6 +162,8 @@ export type SectionKind =
 	| "planet-distances"
 	| "planet-periods"
 	| "transit-sizes"
+	| "euclid-overlap"
+	| "euclid-recovery"
 
 export type PanelPayload =
 	| { kind: "kpi" | "funnel"; summary: SummaryFile }
@@ -150,3 +179,7 @@ export type PanelPayload =
 	  }
 	| { kind: "planet-periods"; bins: PeriodHistogram }
 	| { kind: "transit-sizes"; planets: TransitPlanet[] }
+	| {
+			kind: "euclid-overlap" | "euclid-recovery"
+			summary: CrossmatchSummary
+	  }

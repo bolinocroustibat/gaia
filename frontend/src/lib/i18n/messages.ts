@@ -11,6 +11,26 @@ export const messages = {
 			"Le télescope spatial Gaia, vu de trois quarts sur fond d’étoiles",
 		sectionGalaxies: "Des galaxies",
 		sectionBinaries: "Des étoiles binaires",
+		sectionEuclid: "Et le télescope Euclid ?",
+		crossStars: "Étoiles",
+		crossGalaxies: "Galaxies",
+		crossQuasars: "Quasars",
+		crossOther: "Type indécis",
+		crossGaiaOnly:
+			"Gaia seule (Euclid ne voit rien à cet endroit : par exemple une étoile si brillante qu’elle l’éblouit)",
+		crossSure:
+			"Les deux, même objet à coup sûr (un seul objet Euclid à cet endroit, relié à Gaia par l’équipe d’Euclid, aussi brillant pour les deux)",
+		crossUncertain:
+			"Les deux, avec un doute (plusieurs objets proches, lien non confirmé, ou brillances qui ne collent pas)",
+		crossEuclidOnly: "Euclid seul (trop faible pour que Gaia le voie)",
+		crossGaiaOnlyName: "Gaia seule",
+		crossSureName: "Les deux, même objet à coup sûr",
+		crossUncertainName: "Les deux, avec un doute",
+		crossEuclidOnlyName: "Euclid seul",
+		crossOverlapLegend:
+			"{fields} zones de {radius}° de rayon dans le relevé d’Euclid, soit {area} deg² : {euclid} objets vus par Euclid, {gaia} par Gaia. Chaque barre fait 100 % ; le chiffre à côté du type compte ses objets. Un objet vu par les deux prend le type que lui donne Euclid.",
+		crossRecoveryLegend:
+			"{uncertain} correspondances gardent un doute. Un doute peut avoir plusieurs causes : {crowded} fois plusieurs objets Euclid à moins d’une seconde d’arc, {link} fois un lien que l’équipe d’Euclid n’a pas fait (ou a fait plusieurs fois), {magnitude} fois une brillance qui diffère de plus d’une magnitude.",
 		ledeFallback:
 			"Ses mesures sont publiques, et de nouvelles données sont publiées régulièrement. Voici ce qu’on peut y voir aujourd’hui.",
 		catalogLoadFailed: "Le catalogue n’a pas pu être chargé.",
@@ -118,6 +138,26 @@ export const messages = {
 			"The Gaia space telescope, seen from an angle against a star field",
 		sectionGalaxies: "Galaxies",
 		sectionBinaries: "Binary stars",
+		sectionEuclid: "And the Euclid telescope?",
+		crossStars: "Stars",
+		crossGalaxies: "Galaxies",
+		crossQuasars: "Quasars",
+		crossOther: "Undecided type",
+		crossGaiaOnly:
+			"Gaia only (Euclid sees nothing there: for example a star so bright it dazzles Euclid)",
+		crossSure:
+			"Both, surely the same object (a single Euclid object there, linked to Gaia by the Euclid team, as bright for both)",
+		crossUncertain:
+			"Both, with a doubt (several objects close by, link not confirmed, or brightnesses that do not agree)",
+		crossEuclidOnly: "Euclid only (too faint for Gaia to see)",
+		crossGaiaOnlyName: "Gaia only",
+		crossSureName: "Both, surely the same object",
+		crossUncertainName: "Both, with a doubt",
+		crossEuclidOnlyName: "Euclid only",
+		crossOverlapLegend:
+			"{fields} fields of {radius}° radius in Euclid’s survey, {area} deg² in all: {euclid} objects seen by Euclid, {gaia} by Gaia. Each bar is 100%; the number next to the type counts its objects. An object seen by both takes the type Euclid gives it.",
+		crossRecoveryLegend:
+			"{uncertain} matches keep a doubt. One doubt can have several causes: {crowded} times several Euclid objects within one arcsecond, {link} times a link the Euclid team did not make (or made more than once), {magnitude} times a brightness that differs by more than one magnitude.",
 		ledeFallback:
 			"Its measurements are public, and new data is published regularly. Here is what we can see in them today.",
 		catalogLoadFailed: "The catalogue could not be loaded.",

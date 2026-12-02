@@ -50,6 +50,18 @@ const datasetEn: Record<
 			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits through eclipses, when the light dips; middle ones through spectroscopy, when the star moves toward and away from us; long ones through astrometry, when the star shifts sideways across the sky.",
 		sourceNote: "gaiadr3.nss_two_body_orbit, orbital period",
 	},
+	euclid_overlap: {
+		label: "Who sees what, where both telescopes looked?",
+		helpText:
+			"The Euclid telescope, launched in 2023, published its first data in November 2026. So far it covers only about 5% of the sky, but there it sees objects far fainter than Gaia does. So the two catalogues are compared only where both looked, on fields drawn all over Euclid’s survey.\n\nFor each object, we look for its counterpart in the other catalogue, at the same position. We call it “sure” when a single Euclid object sits there, the Euclid team itself linked it to Gaia, and both telescopes see it as bright. Otherwise a doubt remains.",
+		sourceNote: "Euclid DR1 MER + PHZ, Gaia DR3, IRSA",
+	},
+	euclid_recovery: {
+		label: "Does Euclid find Gaia’s objects?",
+		helpText:
+			"The same fields, seen from Gaia: for each object Gaia listed, does Euclid find it? Here, objects are sorted by the type Gaia gives them.",
+		sourceNote: "Euclid DR1 MER + PHZ, Gaia DR3, IRSA",
+	},
 	hr_diagram_bins: {
 		label: "Three star families",
 		helpText:

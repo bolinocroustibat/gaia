@@ -140,6 +140,9 @@ export async function loadPanel(
 		])
 		return { kind, planets, candidates }
 	}
+	if (kind === "euclid-overlap" || kind === "euclid-recovery") {
+		return { kind, summary: await loadJson(relativePath) }
+	}
 	if (kind === "transit-sizes") {
 		return { kind, planets: await loadTransits(relativePath) }
 	}

@@ -1,5 +1,6 @@
 <script lang="ts">
 import { binaryPeriodPlot, planetPeriodPlot } from "../charts/binaryPeriods"
+import { euclidOverlapPlot, euclidRecoveryPlot } from "../charts/crossmatch"
 import { funnelRows } from "../charts/funnel"
 import { galaxyDistancePlot } from "../charts/galaxyDistances"
 import { hrPlot } from "../charts/hr"
@@ -108,6 +109,16 @@ const distanceView = $derived(
 		? { bins: payload.bins, locale: localeState.value }
 		: null,
 )
+const overlapView = $derived(
+	payload?.kind === "euclid-overlap"
+		? { summary: payload.summary, locale: localeState.value }
+		: null,
+)
+const recoveryView = $derived(
+	payload?.kind === "euclid-recovery"
+		? { summary: payload.summary, locale: localeState.value }
+		: null,
+)
 const binaryView = $derived(
 	payload?.kind === "binary-periods"
 		? { bins: payload.bins, locale: localeState.value }
@@ -132,6 +143,10 @@ const binaryView = $derived(
     <PlotFrame data={planetPeriodView} render={planetPeriodPlot} />
   {:else if transitView}
     <PlotFrame data={transitView} render={transitSizePlot} />
+  {:else if overlapView}
+    <PlotFrame data={overlapView} render={euclidOverlapPlot} />
+  {:else if recoveryView}
+    <PlotFrame data={recoveryView} render={euclidRecoveryPlot} />
   {:else if payload?.kind === "galaxy-3d"}
     <GalaxyCloud table={payload.table} />
   {:else if failed}
