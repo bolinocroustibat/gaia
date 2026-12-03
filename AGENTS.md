@@ -46,12 +46,15 @@ uv run python scripts/export_processed.py
 uv run python scripts/export_processed.py --fetch-gaia
 uv run python scripts/export_processed.py --release dr4 --fetch-gaia
 uv run python scripts/export_processed.py --release dr4 --fetch-companions
+uv run python scripts/export_processed.py --release dr2 --fetch-gaia
 uv run python scripts/export_processed.py --fetch-euclid
 uv run python scripts/fetch_qso_pure_subsample.py --count-only
 uv run python scripts/fetch_qso_pure_subsample.py -o data/qso_candidates_pure_dr3.csv
 ```
 
-Gaia Archive exports log in when `GAIA_USER` and `GAIA_PASSWORD` are set (ESA Cosmos account); anonymous jobs share a queue that is often full. Never commit credentials.
+Gaia Archive exports log in when `GAIA_USER` and `GAIA_PASSWORD` are set, in `.env` (from `.env.example`, ignored by git) or in the environment; anonymous jobs share a queue that is often full. Never commit credentials.
+
+Processed data is organised by source: `data/processed/{dr2,dr3,dr4}/` for each Gaia catalogue, `data/processed/external/` for NASA and Euclid; the export code lives in `gaia_export/exports/`, one module per catalogue.
 
 When entry points exist, prefer `uv run export-processed` and `uv run fetch-qso-pure-subsample` (see README).
 
