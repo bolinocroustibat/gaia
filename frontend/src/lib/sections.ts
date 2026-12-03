@@ -58,12 +58,6 @@ export const storyItems: StoryItem[] = [
 	},
 	{ type: "panel", id: "hr_diagram_bins", kind: "hr", icon: "star" },
 	{
-		type: "panel",
-		id: "milky_way_space3d",
-		kind: "galaxy-3d",
-		icon: "milkyway",
-	},
-	{
 		type: "compare",
 		id: "exoplanets",
 		titleKey: "sectionExoplanets",
@@ -95,5 +89,11 @@ export const storyItems: StoryItem[] = [
 			{ id: "euclid_overlap", kind: "euclid-overlap" },
 			{ id: "euclid_recovery", kind: "euclid-recovery" },
 		],
+	},
+	{
+		type: "panel",
+		id: "milky_way_space3d",
+		kind: "galaxy-3d",
+		icon: "milkyway",
 	},
 ]

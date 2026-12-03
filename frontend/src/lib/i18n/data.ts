@@ -115,7 +115,7 @@ const datasetEn: Record<
 	hr_diagram_bins: {
 		label: "Three star families",
 		helpText:
-			"When you observe this many celestial bodies, do families show up?\n\nYes! Most of the objects Gaia flags are stars. For each one, when it can, it measures a brightness and a color. Plot them on a diagram and three clear groups appear: three broad families, each tied to a stage in a star’s life.",
+			"When you observe this many stars, do families show up?\n\nYes! Most of the objects Gaia flags are stars. For each one, when it can, it measures a brightness and a color. Plot them on a diagram and three clear groups appear: three broad families, each tied to a stage in a star’s life.",
 		sourceNote: "Absolute G magnitude for sources with a reliable parallax",
 	},
 	milky_way_space3d: {
