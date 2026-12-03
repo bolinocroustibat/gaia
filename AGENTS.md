@@ -67,3 +67,7 @@ When an entry point exists, prefer `uv run export-data` (see README).
 ## Data licence
 
 Gaia DR3 — [CC BY-NC 3.0 IGO](https://www.cosmos.esa.int/web/gaia-users/license). Credit: ESA, Gaia DPAC.
+
+## TODO
+
+- **Large Magellanic Cloud section (DR4).** `gaiadr4.lmc_smc_members` lists 24 million stars with LMC and SMC membership probabilities, positions in the disk plane (`x_prime`, `y_prime`) and in-plane velocities (`v_r`, `v_tan`). Two charts would hold up: the galaxy seen face-on (density, showing the bar and the single spiral arm) and its rotation measured star by star. Skip the 3D map by parallax that ESA published: the LMC parallax is about 0.02 mas and its warp shifts it by only a thousandth or two, the size of Gaia's systematics, so an average per cell would not match their work. To check first: the membership probabilities (16.7 M rows with `probability_lmc > 0.5` and 22 M with `probability_smc > 0.5`, out of 24 M), the unit of `x_prime` and `y_prime`, and why `MAX(x_prime)` returns NULL.
