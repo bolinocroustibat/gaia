@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from gaia_export.archive import run_query
-from gaia_export.constants import CREDIT, GAIA_RELEASE, LICENSE_ID, LICENSE_URL
+from gaia_export.constants import CREDIT, LICENSE_ID, LICENSE_URL
 from gaia_export.release import DR3, Release
 
 # Equal steps in redshift. Distance edges are the light-travel distance of each edge.
@@ -25,9 +25,9 @@ def galaxy_distance_source(release: Release = DR3) -> str:
 SOURCE = galaxy_distance_source()
 
 
-def _meta(*, source: str) -> dict[str, Any]:
+def _meta(*, source: str, release: Release = DR3) -> dict[str, Any]:
     return {
-        "release": GAIA_RELEASE,
+        "release": release.label,
         "generated_at": datetime.now(UTC).isoformat(),
         "source": source,
         "license": {"id": LICENSE_ID, "url": LICENSE_URL},
@@ -124,12 +124,16 @@ def fetch_galaxy_distance_bins(release: Release = DR3) -> dict[int, int]:
 
 
 def write_galaxy_distances(
-    path: Path, histogram: dict[str, Any], *, source: str = SOURCE
+    path: Path,
+    histogram: dict[str, Any],
+    *,
+    source: str = SOURCE,
+    release: Release = DR3,
 ) -> int:
     """Write the histogram JSON. Returns the number of galaxies in the bins."""
     counts = histogram["counts"]
     payload = {
-        **_meta(source=source),
+        **_meta(source=source, release=release),
         "cosmology": "Planck18",
         "distance_kind": "light_travel",
         "z": histogram["z"],
@@ -151,11 +155,13 @@ def galaxy_distance_count(path: Path) -> int:
     return int(sum(payload.get("counts", [])))
 
 
-def export_galaxy_distances(path: Path) -> int:
+def export_galaxy_distances(path: Path, release: Release = DR3) -> int:
     """Query the archive and write the distance histogram."""
-    raw = fetch_galaxy_distance_bins()
+    raw = fetch_galaxy_distance_bins(release)
     histogram = histogram_from_bins(raw)
-    total = write_galaxy_distances(path, histogram)
+    total = write_galaxy_distances(
+        path, histogram, source=galaxy_distance_source(release), release=release
+    )
     skipped = histogram["skipped_negative"]
     print(
         f"Galaxy distance bins: {total:,} galaxies, skipped negative redshift: {skipped:,}"

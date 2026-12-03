@@ -10,7 +10,6 @@ import numpy as np
 from gaia_export.archive import run_query
 from gaia_export.constants import (
     CREDIT,
-    GAIA_RELEASE,
     LICENSE_ID,
     LICENSE_URL,
     SNAPSHOT_CATALOG_TOTALS,
@@ -27,8 +26,13 @@ MAG_MIN = -4.0
 MAG_MAX = 16.0
 MAG_STEP = 0.25
 
-# random_index covers every DR3 source once. Chunks keep a failed job restartable.
+# random_index numbers every gaia_source row once, from 0. Chunks keep a failed
+# job restartable. DR4 gaia_source holds 2,000,033,276 rows (DR4 content page).
 RANDOM_INDEX_CHUNK = 100_000_000
+GAIA_SOURCE_ROWS = {
+    "dr3": SNAPSHOT_CATALOG_TOTALS["objects_total"],
+    "dr4": 2_000_033_276,
+}
 
 
 def hr_absolute_source(release: Release = DR3) -> str:
@@ -46,9 +50,9 @@ Counted in the archive over random_index chunks of {RANDOM_INDEX_CHUNK}.
 HR_ABSOLUTE_SOURCE = hr_absolute_source()
 
 
-def _meta(*, source: str) -> dict[str, Any]:
+def _meta(*, source: str, release: Release = DR3) -> dict[str, Any]:
     return {
-        "release": GAIA_RELEASE,
+        "release": release.label,
         "generated_at": datetime.now(UTC).isoformat(),
         "source": source,
         "license": {"id": LICENSE_ID, "url": LICENSE_URL},
@@ -155,7 +159,7 @@ def fetch_hr_absolute_histogram(
     n_mag = len(absolute_magnitude_edges()) - 1
     n_color = len(color_edges()) - 1
     counts, done = _read_partial(partial_path, (n_mag, n_color))
-    chunks = random_index_chunks()
+    chunks = random_index_chunks(GAIA_SOURCE_ROWS[release.id])
     main_table = release.table("gaia_source")
 
     for index, (index_min, index_max) in enumerate(chunks, start=1):
@@ -196,6 +200,7 @@ def write_hr_diagram_bins(
     *,
     counts: np.ndarray,
     source: str,
+    release: Release = DR3,
     bp_rp_edges: np.ndarray | None = None,
     mag_edges: np.ndarray | None = None,
 ) -> None:
@@ -214,7 +219,7 @@ def write_hr_diagram_bins(
         raise ValueError(msg)
 
     payload = {
-        **_meta(source=source),
+        **_meta(source=source, release=release),
         "x": {
             "id": "bp_rp",
             "label": "Couleur (bleu → rouge)",

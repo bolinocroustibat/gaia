@@ -16,7 +16,7 @@ def test_dr4_leaves_the_manifest_unchanged(tmp_path, capsys) -> None:
     code = _MODULE.main(["--release", "dr4", "--processed-dir", str(tmp_path)])
     assert code == 0
     assert not (tmp_path / "manifest.json").exists()
-    assert "not remapped" in capsys.readouterr().out
+    assert "--fetch-gaia" in capsys.readouterr().out
 
 
 def test_companion_flag_requires_dr4(tmp_path, capsys) -> None:

@@ -8,7 +8,11 @@ from gaia_export.galaxy_distances import galaxy_distance_query
 from gaia_export.quasars import pure_subsample_select
 from gaia_export.release import DR3, DR4, UnmappedExtract, get_release
 from gaia_export.stars import disk_stars_query, milky_way_disk_query
-from gaia_export.summary import catalog_total_query, object_type_counts_query
+from gaia_export.summary import (
+    catalog_total_query,
+    galaxy_funnel_queries,
+    object_type_counts_query,
+)
 
 
 def test_table_qualifies_the_schema() -> None:
@@ -39,23 +43,43 @@ def test_dr3_queries_use_the_dr3_schema() -> None:
         assert "gaiadr4." not in query
 
 
-def test_dr4_refuses_unmapped_dr3_extracts() -> None:
-    builders = [
-        disk_stars_query,
-        milky_way_disk_query,
-        galaxy_distance_query,
-        binary_period_query,
-        binary_source_count_query,
-        catalog_total_query,
-        object_type_counts_query,
+def test_dr4_queries_use_the_dr4_schema() -> None:
+    queries = [
+        milky_way_disk_query(DR4),
+        hr_chunk_query(0, 10, DR4),
+        galaxy_distance_query(DR4),
+        binary_period_query(DR4),
+        binary_source_count_query(DR4),
+        pure_subsample_select(release=DR4),
+        catalog_total_query(DR4),
+        object_type_counts_query(DR4),
     ]
-    for builder in builders:
-        with pytest.raises(UnmappedExtract):
-            builder(DR4)
+    for query in queries:
+        assert "gaiadr4." in query
+        assert "gaiadr3." not in query
+
+
+def test_dr4_reads_binarity_from_all_source_flags() -> None:
+    query = object_type_counts_query(DR4)
+    assert "gaiadr4.all_source_flags" in query
+    assert "in_gaia_source = 'true'" in query
+
+
+def test_dr4_galaxy_funnel_counts_each_step() -> None:
+    queries = galaxy_funnel_queries(DR4)
+    assert set(queries) == {
+        "galaxy_candidates_total",
+        "galaxy_candidates_with_redshift",
+        "galaxy_candidates_with_shape",
+    }
+    assert all("gaiadr4.galaxy_candidates" in q for q in queries.values())
+    assert "radius_sersic IS NOT NULL" in queries["galaxy_candidates_with_shape"]
+    assert "CASE" not in " ".join(queries.values())
+
+
+def test_dr4_refuses_the_disk_star_sample() -> None:
     with pytest.raises(UnmappedExtract):
-        hr_chunk_query(0, 10, DR4)
-    with pytest.raises(UnmappedExtract):
-        pure_subsample_select(release=DR4)
+        disk_stars_query(DR4)
 
 
 def test_get_release_names() -> None:
@@ -63,3 +87,15 @@ def test_get_release_names() -> None:
     assert get_release("dr4") is DR4
     with pytest.raises(ValueError):
         get_release("dr5")
+
+
+def test_resolved_pairs_alone_are_not_counted_as_binaries() -> None:
+    from gaia_export.summary import count_likely_binary_stars, object_type_display_rows
+
+    groups = {None: 5, 0: 100, 1: 10, 4: 3, 8: 40, 9: 2}
+    assert count_likely_binary_stars(groups) == 15
+    rows = {
+        r["object_type"]: r["count"] for r in object_type_display_rows(groups, 7, 3)
+    }
+    assert rows["binary_stars"] == 15
+    assert rows["other_sources"] == 160 - 15 - 7 - 3

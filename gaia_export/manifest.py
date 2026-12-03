@@ -1,6 +1,7 @@
 """manifest.json builder for frontend dataviz."""
 
 import json
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -44,14 +45,25 @@ def entries_of_other_releases(path: Path, release_id: str) -> list[dict[str, Any
 
 
 def merge_release_entries(
-    path: Path, release_id: str, entries: list[dict[str, Any]]
+    path: Path,
+    release_id: str,
+    entries: list[dict[str, Any]],
+    *,
+    owned: Iterable[str] | None = None,
 ) -> dict[str, Any]:
-    """Replace one release's entries in the manifest and keep every other entry."""
+    """Replace this export's entries for one release and keep every other entry.
+
+    ``owned`` names the dataset ids this export writes, including ids it left out
+    because their file is empty. It defaults to the ids in ``entries``. Two DR4
+    exports (companions and catalogue charts) thus keep each other's entries.
+    """
+    replaced = set(owned) if owned is not None else set()
+    replaced.update(str(entry["id"]) for entry in entries)
     manifest = read_manifest(path) or build_manifest(datasets=[])
     manifest["datasets"] = [
         dataset
         for dataset in manifest["datasets"]
-        if dataset.get("release") != release_id
+        if not (dataset.get("release") == release_id and dataset.get("id") in replaced)
     ] + entries
     write_manifest(path, manifest)
     return manifest

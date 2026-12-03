@@ -147,7 +147,9 @@ def _as_float(column) -> np.ndarray:
     return data.astype(float, copy=False)
 
 
-def export_milky_way_disk(points_dir: Path, table) -> dict[str, Any]:
+def export_milky_way_disk(
+    points_dir: Path, table, release: Release = DR3
+) -> dict[str, Any]:
     """Export a 3D view for a sample of every source inside the disk."""
     placed = _add_galactocentric_coords(table)
     r_cyl = _as_float(placed["r_cyl_gc"])
@@ -199,7 +201,11 @@ def export_milky_way_disk(points_dir: Path, table) -> dict[str, Any]:
             "distance_pc": distance_pc,
         },
         fields=space_fields,
-        extra={"filters": filters, "filters_note": filters_note},
+        extra={
+            "release": release.label,
+            "filters": filters,
+            "filters_note": filters_note,
+        },
     )
     check_unique_source_ids(space_path)
     check_file_size(space_path)

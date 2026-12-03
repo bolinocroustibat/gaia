@@ -129,7 +129,10 @@ export function localizedDataset(
 			sourceNote: meta.sourceNote,
 		}
 	}
-	const en = datasetEn[meta.id]
+	// A release can override a text that quotes its own numbers: "id@dr4".
+	const en =
+		(meta.release && datasetEn[`${meta.id}@${meta.release}`]) ||
+		datasetEn[meta.id]
 	if (!en) {
 		return {
 			label: meta.label,

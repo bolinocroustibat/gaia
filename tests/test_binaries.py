@@ -11,7 +11,7 @@ from gaia_export.binaries import (
     histogram_from_rows,
     write_binary_periods,
 )
-from gaia_export.release import DR4, UnmappedExtract
+from gaia_export.release import DR4
 
 
 def test_period_query_uses_dr3() -> None:
@@ -31,11 +31,31 @@ def test_source_count_keeps_only_published_orbits() -> None:
     assert "OrbitalTargetedSearch" not in query
 
 
-def test_dr4_refuses_binary_periods() -> None:
-    with pytest.raises(UnmappedExtract):
-        binary_period_query(DR4)
-    with pytest.raises(UnmappedExtract):
-        binary_source_count_query(DR4)
+def test_dr4_uses_the_renamed_type_column() -> None:
+    query = binary_period_query(DR4)
+    assert "gaiadr4.nss_two_body_orbit" in query
+    assert "solution_type AS solution_type" in query
+    assert "nss_solution_type" not in query
+    count = binary_source_count_query(DR4)
+    assert "AND solution_type IN" in count
+    assert "SB1ScanAngleK1" in count
+    assert "Pulsation" not in count
+
+
+def test_dr4_types_sort_into_series_and_skips() -> None:
+    histogram = histogram_from_rows(
+        [
+            ("SB1ScanAngleK12", 10, 2),
+            ("EclipsingSpectroSB1", 5, 3),
+            ("OrbitalPoorlyConstrained", 30, 4),
+            ("Pulsation", 0, 5),
+            ("VIMO", 25, 6),
+        ]
+    )
+    counts = {item["id"]: sum(item["counts"]) for item in histogram["series"]}
+    assert counts == {"eclipse": 0, "spectrum": 2, "position": 0, "both": 3}
+    assert histogram["skipped_alternative"] == 4
+    assert histogram["skipped_not_orbit"] == 11
 
 
 def test_histogram_sorts_solution_types_into_series() -> None:
@@ -77,7 +97,7 @@ def test_histogram_sorts_solution_types_into_series() -> None:
 
 
 def test_unknown_solution_type_is_refused() -> None:
-    with pytest.raises(ValueError, match="unknown nss_solution_type"):
+    with pytest.raises(ValueError, match="unknown solution type"):
         histogram_from_rows([("Weird", 0, 1)])
 
 
@@ -95,3 +115,20 @@ def test_write_records_distinct_stars(tmp_path) -> None:
     assert payload["solutions"] == 10
     assert payload["sources"] == 9
     assert binary_period_count(path) == 10
+
+
+def test_link_binary_total_copies_the_catalogue_count(tmp_path) -> None:
+    from gaia_export.binaries import link_binary_total
+
+    (tmp_path / "summary").mkdir()
+    (tmp_path / "binned").mkdir()
+    (tmp_path / "summary" / "catalog_totals.json").write_text(
+        json.dumps({"rows": [{"id": "binary_stars", "count": 42}]})
+    )
+    (tmp_path / "binned" / "binary_periods.json").write_text(
+        json.dumps({"solutions": 7})
+    )
+    assert link_binary_total(tmp_path) == 42
+    payload = json.loads((tmp_path / "binned" / "binary_periods.json").read_text())
+    assert payload == {"solutions": 7, "binaries": 42}
+    assert link_binary_total(tmp_path / "missing") is None

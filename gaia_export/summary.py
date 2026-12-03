@@ -8,7 +8,6 @@ from typing import Any
 from gaia_export.archive import run_query
 from gaia_export.constants import (
     CREDIT,
-    GAIA_RELEASE,
     LICENSE_ID,
     LICENSE_URL,
     SNAPSHOT_CATALOG_TOTALS,
@@ -16,12 +15,12 @@ from gaia_export.constants import (
     SNAPSHOT_QSO_PURE_SUBSAMPLE_TOTAL,
 )
 from gaia_export.quasars import count_pure_qso_candidates
-from gaia_export.release import DR3, Release
+from gaia_export.release import DR3, DR4, Release
 
 
-def _meta(*, source: str) -> dict[str, Any]:
+def _meta(*, source: str, release: Release = DR3) -> dict[str, Any]:
     return {
-        "release": GAIA_RELEASE,
+        "release": release.label,
         "generated_at": datetime.now(UTC).isoformat(),
         "source": source,
         "license": {"id": LICENSE_ID, "url": LICENSE_URL},
@@ -29,8 +28,19 @@ def _meta(*, source: str) -> dict[str, Any]:
     }
 
 
+# non_single_star bits 0 to 2: astrometric, spectroscopic, eclipsing binary.
+# DR4 adds bit 3 for resolved astrometric binaries (two sources seen apart, about
+# 39 million with no other bit). They are not counted, so DR3 and DR4 count the
+# same thing: binaries whose orbital motion Gaia detected.
+ORBITAL_BINARY_BITS = 0b0111
+
+
+def is_likely_binary(code: int | None) -> bool:
+    return code is not None and bool(code & ORBITAL_BINARY_BITS)
+
+
 def count_likely_binary_stars(group_counts: dict[int | None, int]) -> int:
-    return sum(count for code, count in group_counts.items() if code not in (None, 0))
+    return sum(count for code, count in group_counts.items() if is_likely_binary(code))
 
 
 def write_catalog_totals(
@@ -42,9 +52,10 @@ def write_catalog_totals(
     binary_stars_total: int,
     bar_rows: list[dict[str, Any]],
     source: str,
+    release: Release = DR3,
 ) -> None:
     payload = {
-        **_meta(source=source),
+        **_meta(source=source, release=release),
         "bar_rows": bar_rows,
         "rows": [
             {
@@ -82,7 +93,9 @@ def write_catalog_totals(
     )
 
 
-def write_galaxy_funnel(path: Path, funnel: dict[str, int], *, source: str) -> None:
+def write_galaxy_funnel(
+    path: Path, funnel: dict[str, int], *, source: str, release: Release = DR3
+) -> None:
     steps = [
         (
             "galaxy_candidates_total",
@@ -114,7 +127,7 @@ def write_galaxy_funnel(path: Path, funnel: dict[str, int], *, source: str) -> N
         ("strict_galaxies_with_redshift", "Avec distance par décalage vers le rouge"),
     ]
     payload = {
-        **_meta(source=source),
+        **_meta(source=source, release=release),
         "steps": [
             {"id": step_id, "label": label, "count": funnel[step_id]}
             for step_id, label in steps
@@ -134,12 +147,12 @@ def object_type_display_rows(
 ) -> list[dict[str, Any]]:
     """Categories for a part-to-whole strip of the catalogue.
 
-    Binaries are every non_single_star code from 1 to 7. Galaxies and quasars
-    are the published candidate counts (carved out of the non-binary remainder).
-    The last row is the rest of the catalogue.
+    Binaries are the non_single_star codes with bit 0, 1 or 2 set. Galaxies and
+    quasars are the published candidate counts (carved out of the non-binary
+    remainder). The last row is the rest of the catalogue.
     """
-    non_binary = group_counts.get(None, 0) + group_counts.get(0, 0)
     binaries = count_likely_binary_stars(group_counts)
+    non_binary = sum(group_counts.values()) - binaries
     return [
         {
             "object_type": "galaxy_candidates",
@@ -165,11 +178,22 @@ def object_type_display_rows(
 
 
 def object_type_counts_query(release: Release = DR3) -> str:
-    """ADQL grouping of ``non_single_star`` codes."""
+    """ADQL grouping of ``non_single_star`` codes.
+
+    DR4 moved the flag from ``gaia_source`` to ``all_source_flags``, which lists
+    all 2.8 billion sources. Only the rows also in ``gaia_source`` are counted.
+    """
     release.require("catalog_counts")
-    return f"""
+    if release.id == DR3.id:
+        return f"""
 SELECT non_single_star, COUNT(*) AS n
 FROM {release.table("gaia_source")}
+GROUP BY non_single_star
+""".strip()
+    return f"""
+SELECT non_single_star, COUNT(*) AS n
+FROM {release.table("all_source_flags")}
+WHERE in_gaia_source = 'true'
 GROUP BY non_single_star
 """.strip()
 
@@ -183,10 +207,7 @@ def catalog_total_query(release: Release = DR3) -> str:
 def fetch_object_type_counts_from_gaia(
     release: Release = DR3,
 ) -> dict[int | None, int]:
-    table = run_query(
-        object_type_counts_query(release),
-        main_table=release.table("gaia_source"),
-    )
+    table = run_query(object_type_counts_query(release))
     counts: dict[int | None, int] = {}
     for row in table:
         code = row["non_single_star"]
@@ -271,4 +292,75 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
     return {
         "catalog_totals": "summary/catalog_totals.json",
         "galaxy_funnel": "summary/galaxy_funnel.json",
+    }
+
+
+# DR4 galaxy funnel. The archive's ADQL has no CASE, so each step is its own count.
+# "With a shape" is a galaxy with both a redshift and a Sersic profile radius.
+_GALAXY_FUNNEL_WHERE = {
+    "galaxy_candidates_total": "",
+    "galaxy_candidates_with_redshift": "WHERE redshift_ugc IS NOT NULL",
+    "galaxy_candidates_with_shape": (
+        "WHERE redshift_ugc IS NOT NULL AND radius_sersic IS NOT NULL"
+    ),
+}
+
+
+def galaxy_funnel_queries(release: Release = DR4) -> dict[str, str]:
+    """One ADQL count per galaxy funnel step."""
+    release.require("catalog_counts")
+    table = release.table("galaxy_candidates")
+    return {
+        step: f"SELECT COUNT(*) AS n FROM {table} {where}".strip()
+        for step, where in _GALAXY_FUNNEL_WHERE.items()
+    }
+
+
+def fetch_galaxy_funnel(release: Release = DR4) -> dict[str, int]:
+    funnel = {
+        step: int(run_query(query)["n"][0])
+        for step, query in galaxy_funnel_queries(release).items()
+    }
+    funnel["galaxy_candidates_without_redshift"] = (
+        funnel["galaxy_candidates_total"] - funnel["galaxy_candidates_with_redshift"]
+    )
+    return funnel
+
+
+def export_summary_live(summary_dir: Path, release: Release = DR4) -> dict[str, int]:
+    """Count the catalogue on the archive and write both summary files.
+
+    Unlike the DR3 export there is no snapshot to fall back on: a failed count
+    raises, so no file carries numbers from another release.
+    """
+    source = (
+        f"{release.table('gaia_source')}, {release.table('all_source_flags')}, "
+        f"{release.table('galaxy_candidates')} and {release.table('qso_candidates')} "
+        "via astroquery"
+    )
+    totals = {"objects_total": fetch_catalog_total_from_gaia(release)}
+    group_counts = fetch_object_type_counts_from_gaia(release)
+    funnel = fetch_galaxy_funnel(release)
+    qso_candidates_total = count_pure_qso_candidates(release)
+
+    write_catalog_totals(
+        summary_dir / "catalog_totals.json",
+        totals,
+        funnel,
+        qso_candidates_total=qso_candidates_total,
+        binary_stars_total=count_likely_binary_stars(group_counts),
+        bar_rows=object_type_display_rows(
+            group_counts, funnel["galaxy_candidates_total"], qso_candidates_total
+        ),
+        source=source,
+        release=release,
+    )
+    write_galaxy_funnel(
+        summary_dir / "galaxy_funnel.json", funnel, source=source, release=release
+    )
+    return {
+        **totals,
+        **funnel,
+        "qso_candidates": qso_candidates_total,
+        "binary_stars": count_likely_binary_stars(group_counts),
     }

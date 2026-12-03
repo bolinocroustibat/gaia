@@ -1,8 +1,13 @@
-"""Orbital-period histogram for Gaia DR3 non-single stars.
+"""Orbital-period histogram for Gaia non-single stars.
 
 Periods come from ``nss_two_body_orbit``. Alternative and targeted-search
 solutions are left out so one star is not counted twice. Acceleration and
 trend solutions live in other tables and have no period.
+
+DR4 renames the type column from ``nss_solution_type`` to ``solution_type``
+and adds solution types; both releases' names are listed below. DR4 also fits
+pulsating stars and variability-induced movers with the same orbit model: those
+are not orbits of two stars, so they are left out too.
 """
 
 import json
@@ -11,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from gaia_export.archive import run_query
-from gaia_export.constants import CREDIT, GAIA_RELEASE, LICENSE_ID, LICENSE_URL
+from gaia_export.constants import CREDIT, LICENSE_ID, LICENSE_URL
 from gaia_export.release import DR3, Release
 from gaia_export.validate import check_file_size
 
@@ -33,10 +38,26 @@ HELP = (
 SERIES_TYPES: dict[str, tuple[str, ...]] = {
     "eclipse": ("EclipsingBinary",),
     # SB1C and SB2C are the circular spectroscopic orbits. With SB1 and SB2
-    # they are the 186,905 spectroscopic solutions of Gaia DR3.
-    "spectrum": ("SB1", "SB1C", "SB2", "SB2C"),
+    # they are the 186,905 spectroscopic solutions of Gaia DR3. The DR4
+    # ScanAngle variants fit a velocity amplitude that depends on the scan angle.
+    "spectrum": (
+        "SB1",
+        "SB1C",
+        "SB2",
+        "SB2C",
+        "SB1ScanAngleK1",
+        "SB1ScanAngleK12",
+        "SB2ScanAngleK1",
+        "SB2ScanAngleK12",
+    ),
     "position": ("Orbital",),
-    "both": ("AstroSpectroSB1", "EclipsingSpectro"),
+    "both": (
+        "AstroSpectroSB1",
+        "AstroSpectroSB2",
+        "EclipsingSpectro",
+        "EclipsingSpectroSB1",
+        "EclipsingSpectroSB2",
+    ),
 }
 SERIES_ORDER = tuple(SERIES_TYPES)
 TYPE_TO_SERIES = {
@@ -48,8 +69,23 @@ EXCLUDED_TYPES = frozenset(
         "OrbitalAlternativeValidated",
         "OrbitalTargetedSearch",
         "OrbitalTargetedSearchValidated",
+        # DR4: an orbit whose period is not pinned down.
+        "OrbitalPoorlyConstrained",
     }
 )
+# DR4 types fitted with the orbit model that are not two stars in orbit.
+NOT_ORBIT_TYPES = frozenset(
+    {
+        "Pulsation",
+        "PulsationScanAngleK1",
+        "PulsationScanAngleK12",
+        "VIMO",
+    }
+)
+
+
+def _type_column(release: Release) -> str:
+    return "nss_solution_type" if release.id == DR3.id else "solution_type"
 
 
 def binary_period_source(release: Release = DR3) -> str:
@@ -57,16 +93,18 @@ def binary_period_source(release: Release = DR3) -> str:
     release.require("binary_periods")
     kept = ", ".join(TYPE_TO_SERIES)
     skipped = ", ".join(sorted(EXCLUDED_TYPES))
+    not_orbits = ", ".join(sorted(NOT_ORBIT_TYPES))
     return (
         f"{release.table('nss_two_body_orbit')} with period > 0, "
         f"counted in steps of 0.1 dex. Kept solution types: {kept}. "
-        f"Skipped so the same star is not counted twice: {skipped}."
+        f"Skipped so the same star is not counted twice, or as poorly constrained: "
+        f"{skipped}. Skipped as not two stars in orbit: {not_orbits}."
     )
 
 
-def _meta(*, source: str) -> dict[str, Any]:
+def _meta(*, source: str, release: Release = DR3) -> dict[str, Any]:
     return {
-        "release": GAIA_RELEASE,
+        "release": release.label,
         "generated_at": datetime.now(UTC).isoformat(),
         "source": source,
         "license": {"id": LICENSE_ID, "url": LICENSE_URL},
@@ -81,14 +119,15 @@ def _sql_in(names: frozenset[str] | tuple[str, ...]) -> str:
 def binary_period_query(release: Release = DR3) -> str:
     """Count orbits in period bins, one row per solution type and bin."""
     release.require("binary_periods")
+    column = _type_column(release)
     return f"""
-SELECT nss_solution_type, period_bin, COUNT(*) AS n
+SELECT solution_type, period_bin, COUNT(*) AS n
 FROM (
-  SELECT nss_solution_type, FLOOR(LOG10(period) * {BIN_PER_DEX}) AS period_bin
+  SELECT {column} AS solution_type, FLOOR(LOG10(period) * {BIN_PER_DEX}) AS period_bin
   FROM {release.table("nss_two_body_orbit")}
   WHERE period > 0
 ) AS binned
-GROUP BY nss_solution_type, period_bin
+GROUP BY solution_type, period_bin
 """.strip()
 
 
@@ -100,7 +139,7 @@ def binary_source_count_query(release: Release = DR3) -> str:
 SELECT COUNT(DISTINCT source_id) AS n_sources
 FROM {release.table("nss_two_body_orbit")}
 WHERE period > 0
-  AND nss_solution_type IN ({kept})
+  AND {_type_column(release)} IN ({kept})
 """.strip()
 
 
@@ -128,6 +167,7 @@ def histogram_from_rows(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
     Raises when a solution type is neither kept nor an excluded duplicate.
     """
     skipped = 0
+    not_orbits = 0
     by_series: dict[str, dict[int, int]] = {series_id: {} for series_id in SERIES_ORDER}
     for solution_type, bin_index, count in rows:
         name = solution_type.strip()
@@ -136,7 +176,10 @@ def histogram_from_rows(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
             if name in EXCLUDED_TYPES:
                 skipped += count
                 continue
-            msg = f"unknown nss_solution_type {name!r}"
+            if name in NOT_ORBIT_TYPES:
+                not_orbits += count
+                continue
+            msg = f"unknown solution type {name!r}"
             raise ValueError(msg)
         bins = by_series[series_id]
         bins[bin_index] = bins.get(bin_index, 0) + count
@@ -164,6 +207,7 @@ def histogram_from_rows(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
         "series": series,
         "solutions": solutions,
         "skipped_alternative": skipped,
+        "skipped_not_orbit": not_orbits,
     }
 
 
@@ -179,7 +223,7 @@ def fetch_binary_period_rows(
     for row in table:
         rows.append(
             (
-                _text(row["nss_solution_type"]),
+                _text(row["solution_type"]),
                 _as_int(row["period_bin"]),
                 _as_int(row["n"]),
             )
@@ -202,15 +246,17 @@ def write_binary_periods(
     *,
     sources: int,
     source: str,
+    release: Release = DR3,
 ) -> int:
     """Write the histogram JSON. Returns the number of orbits in the bins."""
     payload = {
-        **_meta(source=source),
+        **_meta(source=source, release=release),
         "period": histogram["period"],
         "series": histogram["series"],
         "solutions": histogram["solutions"],
         "sources": sources,
         "skipped_alternative": histogram["skipped_alternative"],
+        "skipped_not_orbit": histogram["skipped_not_orbit"],
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -238,6 +284,7 @@ def export_binary_periods(path: Path, release: Release = DR3) -> int:
         histogram,
         sources=sources,
         source=binary_period_source(release),
+        release=release,
     )
     skipped = histogram["skipped_alternative"]
     print(
@@ -245,3 +292,30 @@ def export_binary_periods(path: Path, release: Release = DR3) -> int:
         f"skipped alternative solutions: {skipped:,}"
     )
     return total
+
+
+def link_binary_total(release_dir: Path) -> int | None:
+    """Copy the likely-binary count of the catalogue totals into the period file.
+
+    The chart caption says how many orbits are measured "out of" all likely
+    binaries, so both numbers must come from the same release. Returns the count
+    written, or None when either file is missing.
+    """
+    totals_path = release_dir / "summary" / "catalog_totals.json"
+    periods_path = release_dir / "binned" / "binary_periods.json"
+    if not totals_path.is_file() or not periods_path.is_file():
+        return None
+    totals = json.loads(totals_path.read_text(encoding="utf-8"))
+    binaries = next(
+        (int(row["count"]) for row in totals["rows"] if row["id"] == "binary_stars"),
+        None,
+    )
+    if binaries is None:
+        return None
+    payload = json.loads(periods_path.read_text(encoding="utf-8"))
+    payload["binaries"] = binaries
+    periods_path.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return binaries

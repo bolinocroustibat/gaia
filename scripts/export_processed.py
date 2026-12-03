@@ -20,10 +20,12 @@ from gaia_export.binaries import (
 from gaia_export.binaries import (
     binary_period_count,
     export_binary_periods,
+    link_binary_total,
 )
 from gaia_export.binned import (
     HR_ABSOLUTE_SOURCE,
     fetch_hr_absolute_histogram,
+    hr_absolute_source,
     write_hr_diagram_bins,
 )
 from gaia_export.companions import (
@@ -54,6 +56,7 @@ from gaia_export.manifest import (
     build_manifest,
     entries_of_other_releases,
     merge_release_entries,
+    read_manifest,
     write_manifest,
 )
 from gaia_export.release import DR3, DR4, UnmappedExtract, get_release
@@ -63,7 +66,7 @@ from gaia_export.stars import (
     fetch_disk_stars_table,
     fetch_milky_way_disk_table,
 )
-from gaia_export.summary import export_summary
+from gaia_export.summary import export_summary, export_summary_live
 from gaia_export.validate import check_file_size
 
 # Datasets that do not come from a Gaia catalogue alone, so they carry no release.
@@ -77,16 +80,173 @@ def _columnar_count(path: Path) -> int:
     return int(payload["count"])
 
 
-def _export_dr4(processed_dir: Path, *, fetch_companions: bool) -> int:
-    """Write DR4 companion files and add their site entries to the manifest."""
-    print(
-        "DR4 extracts for stars, galaxies, quasars, and the HR diagram are not "
-        "remapped yet. They were not run."
-    )
-    if not fetch_companions:
-        print("Pass --fetch-companions to write the DR4 companion files.")
+def _export_dr4(
+    processed_dir: Path, *, fetch_companions: bool, fetch_gaia: bool
+) -> int:
+    """Write the DR4 files asked for and add their site entries to the manifest."""
+    if not fetch_companions and not fetch_gaia:
+        print(
+            "Pass --fetch-gaia for the DR4 catalogue charts, "
+            "--fetch-companions for the DR4 exoplanet view."
+        )
         return 0
+    code = 0
+    if fetch_gaia:
+        code |= _export_dr4_catalogue(processed_dir)
+    if fetch_companions:
+        code |= _export_dr4_companions(processed_dir)
+    return code
 
+
+def _approx_millions(value: int) -> str:
+    rounded = round(value / 1_000_000)
+    word = "presque" if rounded * 1_000_000 > value else "plus de"
+    return f"{word} {rounded} millions"
+
+
+def _format_count(value: int) -> str:
+    """French thousands separator, as in the DR3 help texts."""
+    return f"{value:,}".replace(",", "\u202f")
+
+
+def _dr4_entry(
+    processed_dir: Path, dataset_id: str, path: str, **overrides: Any
+) -> dict[str, Any]:
+    """Copy the DR3 entry of the same chart, pointed at the DR4 file.
+
+    Labels and help texts stay those of DR3, so the switch keeps the same story.
+    Texts quoting a DR3 number are replaced through ``overrides``.
+    """
+    manifest = read_manifest(processed_dir / "manifest.json") or {"datasets": []}
+    for dataset in manifest["datasets"]:
+        if dataset.get("id") == dataset_id and dataset.get("release") == DR3.id:
+            return {**dataset, "path": path, "release": DR4.id, **overrides}
+    msg = f"No DR3 entry for {dataset_id}: run the DR3 export first"
+    raise RuntimeError(msg)
+
+
+def _dr4_step(processed_dir: Path, name: str, step) -> int:
+    """Run one DR4 extract and merge its manifest entries at once.
+
+    A failed extract is reported and skipped; the others still run.
+    """
+    try:
+        entries = step()
+    except (ArchiveError, UnmappedExtract, ValueError, RuntimeError) as exc:
+        print(f"DR4 {name} not written: {exc}", file=sys.stderr)
+        return 1
+    ids = [entry["id"] for entry in entries]
+    merge_release_entries(processed_dir / "manifest.json", DR4.id, entries, owned=ids)
+    print(f"DR4 {name}: merged {', '.join(ids)}")
+    return 0
+
+
+def _export_dr4_catalogue(processed_dir: Path) -> int:
+    """DR4 versions of the catalogue charts, under ``data/processed/dr4/``."""
+    dr4_dir = processed_dir / DR4.id
+
+    def summary() -> list[dict[str, Any]]:
+        counts = export_summary_live(dr4_dir / "summary", DR4)
+        total = _approx_millions(counts["galaxy_candidates_total"])
+        return [
+            _dr4_entry(
+                processed_dir, "catalog_totals", "dr4/summary/catalog_totals.json"
+            ),
+            _dr4_entry(
+                processed_dir,
+                "galaxy_funnel",
+                "dr4/summary/galaxy_funnel.json",
+                helpText=(
+                    f"Pour une partie des {total} galaxies probables que Gaia a "
+                    "recensées, Gaia peut estimer à quelle distance elles se "
+                    "trouvent. Pour certaines, elle peut mesurer aussi leur forme."
+                ),
+            ),
+        ]
+
+    def milky_way() -> list[dict[str, Any]]:
+        table = fetch_milky_way_disk_table(DR4)
+        info = export_milky_way_disk(dr4_dir / "points", table, DR4)
+        return [
+            _dr4_entry(
+                processed_dir,
+                "milky_way_space3d",
+                "dr4/points/milky_way_space3d.json",
+                count=info["count"],
+            )
+        ]
+
+    def hr_diagram() -> list[dict[str, Any]]:
+        binned = dr4_dir / "binned"
+        partial = binned / "hr_diagram_bins.partial.json"
+        counts = fetch_hr_absolute_histogram(partial, DR4)
+        write_hr_diagram_bins(
+            binned / "hr_diagram_bins.json",
+            counts=counts,
+            source=hr_absolute_source(DR4),
+            release=DR4,
+        )
+        partial.unlink(missing_ok=True)
+        return [
+            _dr4_entry(
+                processed_dir,
+                "hr_diagram_bins",
+                "dr4/binned/hr_diagram_bins.json",
+                sourceNote=(
+                    "gaiadr4 absolute G magnitude for sources with a reliable parallax"
+                ),
+            )
+        ]
+
+    def galaxy_distances() -> list[dict[str, Any]]:
+        count = export_galaxy_distances(
+            dr4_dir / "binned" / "galaxy_distances.json", DR4
+        )
+        return [
+            _dr4_entry(
+                processed_dir,
+                "galaxy_distances",
+                "dr4/binned/galaxy_distances.json",
+                count=count,
+                helpText=(
+                    f"Pour les {_format_count(count)} galaxies dont la distance est "
+                    "estimée. Plus la barre est à droite, plus leur lumière est "
+                    "tirée vers le rouge."
+                ),
+            )
+        ]
+
+    def binary_periods() -> list[dict[str, Any]]:
+        count = export_binary_periods(dr4_dir / "binned" / "binary_periods.json", DR4)
+        return [
+            _dr4_entry(
+                processed_dir,
+                "binary_periods",
+                "dr4/binned/binary_periods.json",
+                count=count,
+                sourceNote="gaiadr4.nss_two_body_orbit, période orbitale",
+            )
+        ]
+
+    steps = [
+        ("summary", summary),
+        ("galaxy distances", galaxy_distances),
+        ("binary periods", binary_periods),
+        ("Milky Way sample", milky_way),
+        # Last: about twenty archive jobs over the whole catalogue.
+        ("HR diagram", hr_diagram),
+    ]
+    code = 0
+    for name, step in steps:
+        code |= _dr4_step(processed_dir, name, step)
+    link_binary_total(dr4_dir)
+    for path in dr4_dir.rglob("*.json"):
+        check_file_size(path)
+    return code
+
+
+def _export_dr4_companions(processed_dir: Path) -> int:
+    """Write DR4 companion files and add their site entries to the manifest."""
     companions_dir = processed_dir / "companions"
     cache_dir = processed_dir.parent / "cache"
     along_path = companions_dir / "prerelease_along_scan.json"
@@ -120,7 +280,12 @@ def _write_dr4_exoplanet_view(
         f"{sizes:,} transit sizes"
     )
     entries = dr4_exoplanet_entries(distances=distances, periods=periods, sizes=sizes)
-    merge_release_entries(processed_dir / "manifest.json", DR4.id, entries)
+    merge_release_entries(
+        processed_dir / "manifest.json",
+        DR4.id,
+        entries,
+        owned=("planet_distances", "planet_periods", "transit_sizes"),
+    )
     print(f"Merged {len(entries)} DR4 entries into {processed_dir / 'manifest.json'}")
     return 0
 
@@ -131,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
         "--release",
         choices=["dr3", "dr4"],
         default="dr3",
-        help="Archive schema. dr4 only runs companion extracts that are mapped",
+        help="Archive schema. dr4 writes its files under data/processed/dr4/",
     )
     parser.add_argument(
         "--fetch-gaia",
@@ -166,12 +331,16 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     release = get_release(args.release)
     if release.id == "dr4":
-        if args.fetch_gaia or args.fetch_exoplanets or args.fetch_euclid:
+        if args.fetch_exoplanets or args.fetch_euclid:
             print(
-                "Ignoring --fetch-gaia, --fetch-exoplanets and --fetch-euclid on DR4. "
-                "Those extracts still read DR3 tables or other archives."
+                "Ignoring --fetch-exoplanets and --fetch-euclid on DR4. "
+                "They read other archives, not Gaia DR4."
             )
-        return _export_dr4(args.processed_dir, fetch_companions=args.fetch_companions)
+        return _export_dr4(
+            args.processed_dir,
+            fetch_companions=args.fetch_companions,
+            fetch_gaia=args.fetch_gaia,
+        )
     if args.fetch_companions:
         print(
             "Companion extracts are defined for Gaia DR4. Pass --release dr4.",
@@ -223,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
 
+    link_binary_total(processed_dir)
     for path in processed_dir.rglob("*.json"):
         if path.name == "manifest.json":
             continue

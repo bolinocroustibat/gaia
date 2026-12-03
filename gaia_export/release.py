@@ -1,9 +1,13 @@
 """Gaia release schemas.
 
-DR3 queries name ``gaiadr3`` tables. DR4 keeps some of those names and splits the
+DR3 queries name ``gaiadr3`` tables. DR4 keeps most of those names and splits the
 rest across ``all_source_astrometry``, ``all_source_photometry``, ``all_source_rvs``,
-and ``all_source_flags``. An extract that still assumes the DR3 columns is listed
-only on DR3, so a DR4 run cannot relabel a DR3 result.
+and ``all_source_flags``. An extract is listed on DR4 only once its columns were
+checked against the DR4 TAP_SCHEMA (2 December 2026), so a DR4 run cannot relabel
+a DR3 result.
+
+``disk_stars`` stays on DR3: it filters on ``non_single_star``, which DR4 moved to
+``all_source_flags``, and no chart on the site uses it.
 """
 
 from dataclasses import dataclass
@@ -27,6 +31,12 @@ DR3_EXTRACTS = frozenset(
 
 DR4_EXTRACTS = frozenset(
     {
+        "milky_way_disk",
+        "hr_diagram",
+        "galaxy_distances",
+        "binary_periods",
+        "qso_pure",
+        "catalog_counts",
         "companions_astrometry",
         "companions_transits",
         "companions_radial",
