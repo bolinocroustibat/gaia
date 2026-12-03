@@ -130,7 +130,7 @@ $effect(() => {
           {@const copy = localizedDataset(localeState.value, meta)}
           <Section
             id={item.id}
-            title={copy.label}
+            title={item.titleKey ? t(localeState.value, item.titleKey) : copy.label}
             help={copy.helpText}
             caption={item.caption}
             icon={item.icon}

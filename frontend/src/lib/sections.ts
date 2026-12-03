@@ -8,6 +8,7 @@ export type StoryPanel = {
 	kind: SectionKind
 	caption?: string
 	icon?: IconKind
+	titleKey?: MessageKey
 }
 
 export type StoryGroup = {
@@ -36,11 +37,11 @@ export const storyItems: StoryItem[] = [
 	{ type: "panel", id: "catalog_totals", kind: "kpi" },
 	{ type: "panel", id: "hr_diagram_bins", kind: "hr", icon: "star" },
 	{
-		type: "group",
-		id: "binaries",
-		titleKey: "sectionBinaries",
+		type: "panel",
+		id: "binary_periods",
+		kind: "binary-periods",
 		icon: "binary",
-		children: [{ id: "binary_periods", kind: "binary-periods" }],
+		titleKey: "sectionBinaries",
 	},
 	{ type: "panel", id: "black_holes", kind: "black-holes", icon: "blackhole" },
 	{
