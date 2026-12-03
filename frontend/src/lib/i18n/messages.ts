@@ -128,6 +128,8 @@ export const messages = {
 		langFr: "Français",
 		langEn: "English",
 		releaseSwitch: "Version du catalogue Gaia",
+		releaseAboutDr5:
+			"Gaia DR5 : le dernier catalogue, attendu au plus tôt fin 2030, rassemblera toutes les observations de la mission.",
 		releaseAboutDr4:
 			"Gaia DR4 : publiée le 2\u00a0décembre 2026, 66 mois d’observations.",
 		releaseAboutDr3:
@@ -291,6 +293,8 @@ export const messages = {
 		langFr: "Français",
 		langEn: "English",
 		releaseSwitch: "Gaia catalogue release",
+		releaseAboutDr5:
+			"Gaia DR5: the last catalogue, expected at the earliest in late 2030, will gather all the mission’s observations.",
 		releaseAboutDr4:
 			"Gaia DR4: published on 2\u00a0December 2026, 66 months of observations.",
 		releaseAboutDr3:

@@ -85,6 +85,13 @@ function tooltipText(
       {/if}
     </button>
   {/each}
+  <!-- Not a choice: where the timeline goes next. -->
+  <span class="future">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="name">DR5</span>
+    <span class="year">~2030</span>
+    <span class="tooltip">{t(localeState.value, "releaseAboutDr5")}</span>
+  </span>
 </div>
 
 <style>
@@ -93,22 +100,39 @@ function tooltipText(
     --dot: 0.7rem;
     position: relative;
     display: inline-grid;
-    grid-template-columns: repeat(4, var(--step));
+    grid-template-columns: repeat(5, var(--step));
     margin-top: 0.9rem;
   }
 
-  /* The timeline, from the first dot to the last. */
-  .release-switch::before {
+  @media (max-width: 420px) {
+    .release-switch {
+      --step: 3.4rem;
+    }
+  }
+
+  /* The timeline: solid from DR1 to DR4, dotted on to DR5. */
+  .release-switch::before,
+  .release-switch::after {
     content: "";
     position: absolute;
     top: calc(0.4rem + var(--dot) / 2);
-    left: calc(var(--step) / 2);
-    right: calc(var(--step) / 2);
-    height: 1px;
-    background: var(--line);
+    height: 0;
+    border-top: 1px solid var(--line);
   }
 
-  button {
+  .release-switch::before {
+    left: calc(var(--step) / 2);
+    width: calc(var(--step) * 3);
+  }
+
+  .release-switch::after {
+    left: calc(var(--step) * 3.5);
+    width: var(--step);
+    border-top-style: dashed;
+  }
+
+  button,
+  .future {
     display: grid;
     justify-items: center;
     gap: 0.2rem;
@@ -177,6 +201,16 @@ function tooltipText(
     border-color: color-mix(in srgb, var(--muted) 50%, transparent);
   }
 
+  .future {
+    color: color-mix(in srgb, var(--muted) 50%, transparent);
+    cursor: default;
+  }
+
+  .future .dot {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--muted) 40%, transparent);
+  }
+
   /* Anchored to the switch's left edge so it never overflows a narrow screen. */
   .tooltip {
     position: absolute;
@@ -203,7 +237,8 @@ function tooltipText(
 
   button:hover .tooltip,
   button:focus-visible .tooltip,
-  button.tapped .tooltip {
+  button.tapped .tooltip,
+  .future:hover .tooltip {
     opacity: 1;
     visibility: visible;
   }
