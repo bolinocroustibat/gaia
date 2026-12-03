@@ -25,3 +25,6 @@ data/cache/
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
+
+# Personal notes and drafts
+notes/
