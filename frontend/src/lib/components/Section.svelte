@@ -59,7 +59,7 @@ const paragraphs = $derived(
   section {
     display: grid;
     gap: clamp(1.75rem, 4vw, 2.75rem);
-    padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 6vw, 5.5rem);
+    padding: clamp(4.5rem, 10vw, 8rem) clamp(1.25rem, 6vw, 5.5rem);
   }
 
   h2 {
