@@ -13,6 +13,7 @@ uv sync --all-groups
 ```
 
 - Use **uv only** for Python (`uv sync`, `uv run …`). Do not use `pip install`.
+- Gaia Archive exports need an ESA Cosmos account: `cp .env.example .env` and fill `GAIA_USER` and `GAIA_PASSWORD` (`.env` is ignored by git; never commit credentials).
 
 ## Before every commit
 
@@ -51,8 +52,6 @@ uv run python scripts/export_processed.py --fetch-euclid
 uv run python scripts/fetch_qso_pure_subsample.py --count-only
 uv run python scripts/fetch_qso_pure_subsample.py -o data/qso_candidates_pure_dr3.csv
 ```
-
-Gaia Archive exports log in when `GAIA_USER` and `GAIA_PASSWORD` are set, in `.env` (from `.env.example`, ignored by git) or in the environment; anonymous jobs share a queue that is often full. Never commit credentials.
 
 Processed data is organised by source: `data/processed/{dr2,dr3,dr4}/` for each Gaia catalogue, `data/processed/external/` for NASA and Euclid; the export code lives in `gaia_export/exports/`, one module per catalogue.
 
