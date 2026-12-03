@@ -392,3 +392,70 @@ def export_summary_live(summary_dir: Path, release: Release = DR4) -> dict[str, 
         "qso_candidates": qso_candidates_total,
         "binary_stars": count_likely_binary_stars(group_counts),
     }
+
+
+QSO_REFERENCE_LABEL = (
+    "quasars de référence\n"
+    "(des quasars très lointains dont Gaia mesure la position, pour fixer un repère "
+    "immobile dans le ciel)"
+)
+
+
+def dr2_queries(release: Release) -> dict[str, str]:
+    """Gaia-CRF2 is the union of the AllWISE AGN and ICRF (IERS) cross-matches."""
+    release.require("catalog_total")
+    allwise = release.table("aux_allwise_agn_gdr2_cross_id")
+    iers = release.table("aux_iers_gdr2_cross_id")
+    return {
+        "objects_total": f"SELECT COUNT(*) AS n FROM {release.table('gaia_source')}",
+        "qso_allwise": f"SELECT COUNT(DISTINCT source_id) AS n FROM {allwise}",
+        "qso_iers": f"SELECT COUNT(DISTINCT source_id) AS n FROM {iers}",
+        "qso_both": (
+            f"SELECT COUNT(DISTINCT a.source_id) AS n FROM {allwise} AS a "
+            f"JOIN {iers} AS i ON a.source_id = i.source_id"
+        ),
+    }
+
+
+def export_summary_dr2(summary_dir: Path, release: Release) -> dict[str, int]:
+    """Catalogue total and Gaia-CRF2 reference quasars, the only DR2 counts."""
+    counts = {
+        key: int(run_query(query)["n"][0])
+        for key, query in dr2_queries(release).items()
+    }
+    total = counts["objects_total"]
+    quasars = counts["qso_allwise"] + counts["qso_iers"] - counts["qso_both"]
+    payload = {
+        **_meta(
+            source=f"{release.table('gaia_source')}, Gaia-CRF2 quasars "
+            "(AllWISE AGN and IERS cross-matches) via astroquery",
+            release=release,
+        ),
+        "bar_rows": [
+            {
+                "object_type": "qso_reference",
+                "label": "Quasars de référence",
+                "count": quasars,
+            },
+            {
+                "id": "other_sources_dr2",
+                "object_type": "other_sources",
+                "label": "étoiles et autres objets",
+                "count": total - quasars,
+            },
+        ],
+        "rows": [
+            {
+                "id": "objects_total",
+                "label": "Objets recensés par Gaia, dont…",
+                "count": total,
+            },
+            {"id": "qso_reference", "label": QSO_REFERENCE_LABEL, "count": quasars},
+        ],
+    }
+    path = summary_dir / "catalog_totals.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return counts

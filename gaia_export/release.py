@@ -8,6 +8,10 @@ a DR3 result.
 
 ``disk_stars`` stays on DR3: it filters on ``non_single_star``, which DR4 moved to
 ``all_source_flags``, and no chart on the site uses it.
+
+DR2 has the columns of the HR diagram and the Milky Way sample, and a catalogue
+total. It has no non-single stars, galaxy or quasar candidates, exoplanets or
+black holes.
 """
 
 from dataclasses import dataclass
@@ -44,6 +48,9 @@ DR4_EXTRACTS = frozenset(
         "prerelease_epoch",
     }
 )
+
+
+DR2_EXTRACTS = frozenset({"hr_diagram", "milky_way_disk", "catalog_total"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,11 +94,18 @@ DR4 = Release(
     extracts=DR4_EXTRACTS,
 )
 
-_RELEASES = {DR3.id: DR3, DR4.id: DR4}
+DR2 = Release(
+    id="dr2",
+    schema="gaiadr2",
+    label="Gaia DR2",
+    extracts=DR2_EXTRACTS,
+)
+
+_RELEASES = {DR2.id: DR2, DR3.id: DR3, DR4.id: DR4}
 
 
 def get_release(name: str) -> Release:
-    """Return the release named ``dr3`` or ``dr4``."""
+    """Return the release named ``dr2``, ``dr3`` or ``dr4``."""
     key = name.lower()
     if key not in _RELEASES:
         known = ", ".join(sorted(_RELEASES))

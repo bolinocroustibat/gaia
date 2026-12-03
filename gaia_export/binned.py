@@ -30,6 +30,7 @@ MAG_STEP = 0.25
 # job restartable. DR4 gaia_source holds 2,000,033,276 rows (DR4 content page).
 RANDOM_INDEX_CHUNK = 100_000_000
 GAIA_SOURCE_ROWS = {
+    "dr2": 1_692_919_135,
     "dr3": SNAPSHOT_CATALOG_TOTALS["objects_total"],
     "dr4": 2_000_033_276,
 }

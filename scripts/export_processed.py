@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from gaia_export.exports.dr2 import export_dr2
 from gaia_export.exports.dr3 import export_dr3
 from gaia_export.exports.dr4 import export_dr4
 from gaia_export.exports.external import export_external
@@ -23,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--release",
-        choices=["dr3", "dr4"],
+        choices=["dr2", "dr3", "dr4"],
         default="dr3",
         help="Gaia catalogue to export, under data/processed/<release>/",
     )
@@ -73,6 +74,8 @@ def main(argv: list[str] | None = None) -> int:
             fetch_gaia=args.fetch_gaia,
             fetch_companions=args.fetch_companions,
         )
+    elif release.id == "dr2":
+        code = export_dr2(processed_dir, fetch_gaia=args.fetch_gaia)
     else:
         code = export_dr3(
             processed_dir, fetch_gaia=args.fetch_gaia, galaxies_csv=args.galaxies_csv

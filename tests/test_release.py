@@ -101,6 +101,32 @@ def test_resolved_pairs_alone_are_not_counted_as_binaries() -> None:
     assert rows["other_sources"] == 160 - 15 - 7 - 3
 
 
+def test_dr2_queries_use_the_dr2_schema() -> None:
+    from gaia_export.release import DR2
+    from gaia_export.summary import dr2_queries
+
+    queries = [milky_way_disk_query(DR2), hr_chunk_query(0, 10, DR2)]
+    queries += list(dr2_queries(DR2).values())
+    for query in queries:
+        assert "gaiadr2." in query
+        assert "gaiadr3." not in query and "gaiadr4." not in query
+    assert "gaiadr2.aux_allwise_agn_gdr2_cross_id" in dr2_queries(DR2)["qso_both"]
+    assert get_release("dr2") is DR2
+
+
+def test_dr2_refuses_charts_it_has_no_data_for() -> None:
+    from gaia_export.release import DR2
+
+    for builder in (
+        galaxy_distance_query,
+        binary_period_query,
+        object_type_counts_query,
+        disk_stars_query,
+    ):
+        with pytest.raises(UnmappedExtract):
+            builder(DR2)
+
+
 def test_env_file_lines(tmp_path) -> None:
     from gaia_export.archive import read_env_file
 
