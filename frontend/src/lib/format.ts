@@ -66,11 +66,16 @@ const NUMBER =
 	/(?<![\p{L}\p{N}-])\d+(?:[\u202f\u00a0 ,.]\d{1,3})*(?:[\u202f\u00a0 ]?%)?(?: (?:millions?|milliards?|billions?))?(?![\p{L}\p{N}])/gu
 const SCALE = / (?:millions?|milliards?|billions?)$/
 const YEAR = /^(?:1[89]|20)\d{2}$/
+const DURATION =
+	/^[\u202f\u00a0 ](?:mois|ans?|années?(?!-)|jours?|heures?|minutes?|months?|years?(?!-)|days?|hours?|minutes?)(?![\p{L}-])/u
+const DECIMAL = /[,.]\d{1,2}$|[,.]\d{4,}$/
 
-function isHighlighted(figure: string): boolean {
+function isHighlighted(figure: string, after: string): boolean {
 	if (YEAR.test(figure) || figure.endsWith("%")) return false
 	if (SCALE.test(figure)) return true
-	return Number(figure.replace(/[^\d]/g, "")) >= 100
+	if (DURATION.test(after)) return false
+	if (DECIMAL.test(figure)) return Number(figure.replace(",", ".")) >= 1
+	return true
 }
 
 export function splitNumbers(text: string): TextPart[] {
@@ -78,7 +83,8 @@ export function splitNumbers(text: string): TextPart[] {
 	let last = 0
 	for (const match of text.matchAll(NUMBER)) {
 		const start = match.index ?? 0
-		if (!isHighlighted(match[0])) continue
+		const end = start + match[0].length
+		if (!isHighlighted(match[0], text.slice(end, end + 12))) continue
 		if (start > last)
 			parts.push({ text: text.slice(last, start), number: false })
 		parts.push({ text: match[0], number: true })

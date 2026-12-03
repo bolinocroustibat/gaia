@@ -96,6 +96,21 @@ export type OrbitCandidate = {
 	radius: number | null
 }
 
+export type BlackHole = {
+	id: string
+	name: string
+	status: "confirmed" | "candidate"
+	mass: number | null
+	distance: number
+	period: number | null
+}
+
+export type BlackHoleChart = {
+	blackHoles: BlackHole[]
+	axis: { distance: [number, number]; mass: [number, number] } | null
+	labelAll: boolean
+}
+
 /** One transiting Gaia DR4 candidate with an estimated radius. */
 export type TransitPlanet = {
 	id: string
@@ -164,6 +179,7 @@ export type SectionKind =
 	| "planet-distances"
 	| "planet-periods"
 	| "transit-sizes"
+	| "black-holes"
 	| "euclid-overlap"
 	| "euclid-recovery"
 
@@ -181,6 +197,7 @@ export type PanelPayload =
 	  }
 	| { kind: "planet-periods"; bins: PeriodHistogram }
 	| { kind: "transit-sizes"; planets: TransitPlanet[] }
+	| { kind: "black-holes"; chart: BlackHoleChart }
 	| {
 			kind: "euclid-overlap" | "euclid-recovery"
 			summary: CrossmatchSummary

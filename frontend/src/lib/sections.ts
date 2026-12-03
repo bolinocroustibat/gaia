@@ -37,6 +37,7 @@ export const storyItems: StoryItem[] = [
 		titleKey: "sectionBinaries",
 		children: [{ id: "binary_periods", kind: "binary-periods" }],
 	},
+	{ type: "panel", id: "black_holes", kind: "black-holes" },
 	{
 		type: "views",
 		id: "exoplanets",

@@ -37,6 +37,7 @@ DR4_EXTRACTS = frozenset(
         "binary_periods",
         "qso_pure",
         "catalog_counts",
+        "black_holes",
         "companions_astrometry",
         "companions_transits",
         "companions_radial",

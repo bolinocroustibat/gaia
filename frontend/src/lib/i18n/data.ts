@@ -38,6 +38,18 @@ const datasetEn: Record<
 			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits through eclipses, when the light dips; middle ones through spectroscopy, when the star moves toward and away from us; long ones through astrometry, when the star shifts sideways across the sky.",
 		sourceNote: "gaiadr4.nss_two_body_orbit, orbital period",
 	},
+	"black_holes@dr3": {
+		label: "Black holes",
+		helpText:
+			"When a very massive star dies, it can collapse into a black hole: a body so dense that not even light escapes. On its own, it is invisible. But if it has a companion star, Gaia sees that star orbit around… nothing. Gaia DR3 published no black hole catalogue. But 2 of them, Gaia BH1 and BH2, were found in its data later on. They are placed here with the mass and distance published at their discovery, in 2023.",
+		sourceNote: "Gaia BH1 and BH2, El-Badry et al. 2023 (MNRAS)",
+	},
+	black_holes: {
+		label: "Black holes",
+		helpText:
+			"When a very massive star dies, it can collapse into a black hole: a body so dense that not even light escapes. On its own, it is invisible. But if it has a companion star, Gaia sees that star orbit around… nothing. With DR4, Gaia’s family now counts 26 confirmed black holes, plus 29 candidates, 15 of which have an estimated mass and appear on the chart.",
+		sourceNote: "gaiadr4.bh_two_body_orbit, dark companion mass and parallax",
+	},
 	giant_orbits: {
 		label: "How far from their star?",
 		helpText:

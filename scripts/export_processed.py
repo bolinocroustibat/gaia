@@ -28,6 +28,15 @@ from gaia_export.binned import (
     hr_absolute_source,
     write_hr_diagram_bins,
 )
+from gaia_export.black_holes import (
+    BLACK_HOLES_PATH,
+    DR3_BLACK_HOLES_PATH,
+    DR3_SOURCE,
+    axis_bounds,
+    dr3_black_holes,
+    fetch_black_holes,
+    write_black_holes,
+)
 from gaia_export.companions import (
     export_planet_candidates,
     export_prerelease_along_scan,
@@ -141,6 +150,53 @@ def _dr4_step(processed_dir: Path, name: str, step) -> int:
     return 0
 
 
+def black_hole_entry(records: list[dict[str, Any]]) -> dict[str, Any]:
+    confirmed = sum(r["status"] == "confirmed" for r in records)
+    candidates = len(records) - confirmed
+    weighed = sum(
+        r["status"] == "candidate" and r["mass_msun"] is not None for r in records
+    )
+    return {
+        "id": "black_holes",
+        "release": DR4.id,
+        "path": BLACK_HOLES_PATH,
+        "tier": "C",
+        "format": "columnar",
+        "label": "Des trous noirs",
+        "helpText": (
+            "Quand une étoile très massive meurt, elle peut s’effondrer en trou noir : "
+            "un astre si dense que même la lumière n’en sort pas. Seul, il est invisible. "
+            "Mais s’il a une étoile compagne, Gaia la voit tourner autour de… rien. "
+            "Avec DR4, la famille de Gaia compte désormais "
+            f"{confirmed} trous noirs confirmés, plus {candidates} candidats, dont "
+            f"{weighed} ont une masse estimée et figurent sur le graphique."
+        ),
+        "count": confirmed,
+        "sourceNote": "gaiadr4.bh_two_body_orbit, masse du compagnon sombre et parallaxe",
+    }
+
+
+def dr3_black_hole_entry() -> dict[str, Any]:
+    return {
+        "id": "black_holes",
+        "release": DR3.id,
+        "path": DR3_BLACK_HOLES_PATH,
+        "tier": "C",
+        "format": "columnar",
+        "label": "Des trous noirs",
+        "helpText": (
+            "Quand une étoile très massive meurt, elle peut s’effondrer en trou noir : "
+            "un astre si dense que même la lumière n’en sort pas. Seul, il est invisible. "
+            "Mais s’il a une étoile compagne, Gaia la voit tourner autour de… rien. "
+            "Gaia DR3 ne publiait pas de catalogue de trous noirs. Mais 2 d’entre eux, "
+            "Gaia BH1 et BH2, ont été trouvés dans ses données par la suite. Ils sont "
+            "placés ici avec la masse et la distance publiées à leur découverte, en 2023."
+        ),
+        "count": 2,
+        "sourceNote": "Gaia BH1 et BH2, El-Badry et al. 2023 (MNRAS)",
+    }
+
+
 def _export_dr4_catalogue(processed_dir: Path) -> int:
     """DR4 versions of the catalogue charts, under ``data/processed/dr4/``."""
     dr4_dir = processed_dir / DR4.id
@@ -228,8 +284,29 @@ def _export_dr4_catalogue(processed_dir: Path) -> int:
             )
         ]
 
+    def black_holes() -> list[dict[str, Any]]:
+        records = fetch_black_holes(DR4)
+        axis = axis_bounds(records)
+        write_black_holes(processed_dir / BLACK_HOLES_PATH, records, axis=axis)
+        write_black_holes(
+            processed_dir / DR3_BLACK_HOLES_PATH,
+            dr3_black_holes(),
+            axis=axis,
+            release=DR3,
+            label_all=True,
+            source=DR3_SOURCE,
+        )
+        merge_release_entries(
+            processed_dir / "manifest.json",
+            DR3.id,
+            [dr3_black_hole_entry()],
+            owned=["black_holes"],
+        )
+        return [black_hole_entry(records)]
+
     steps = [
         ("summary", summary),
+        ("black holes", black_holes),
         ("galaxy distances", galaxy_distances),
         ("binary periods", binary_periods),
         ("Milky Way sample", milky_way),
@@ -488,6 +565,9 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     datasets.extend(euclid_manifest_entries(euclid_path))
+
+    if (processed_dir / DR3_BLACK_HOLES_PATH).is_file():
+        datasets.append(dr3_black_hole_entry())
 
     if milky_space_count:
         datasets.append(

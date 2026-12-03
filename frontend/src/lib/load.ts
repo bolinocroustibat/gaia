@@ -1,4 +1,6 @@
 import type {
+	BlackHole,
+	BlackHoleChart,
 	ColumnarFile,
 	ColumnarTable,
 	Manifest,
@@ -113,6 +115,47 @@ export async function loadTransits(
 	return planets
 }
 
+function bounds(value: unknown): [number, number] | null {
+	if (!Array.isArray(value) || value.length !== 2) return null
+	const [low, high] = value.map(finiteNumber)
+	return low !== null && high !== null && low > 0 ? [low, high] : null
+}
+
+export async function loadBlackHoles(
+	relativePath: string,
+): Promise<BlackHoleChart> {
+	const file = await loadJson<
+		ColumnarFile & {
+			axis?: { distance_ly?: unknown; mass_msun?: unknown }
+			label_all?: boolean
+		}
+	>(relativePath)
+	const ids = file.columns.source_id ?? []
+	const holes: BlackHole[] = []
+	for (let index = 0; index < ids.length; index += 1) {
+		const distance = finiteNumber(file.columns.distance_ly?.[index])
+		if (distance === null || distance <= 0) continue
+		holes.push({
+			id: String(ids[index] ?? ""),
+			name: String(file.columns.name?.[index] ?? ""),
+			status:
+				file.columns.status?.[index] === "confirmed"
+					? "confirmed"
+					: "candidate",
+			mass: finiteNumber(file.columns.mass_msun?.[index]),
+			distance,
+			period: finiteNumber(file.columns.period_day?.[index]),
+		})
+	}
+	const distance = bounds(file.axis?.distance_ly)
+	const mass = bounds(file.axis?.mass_msun)
+	return {
+		blackHoles: holes,
+		axis: distance && mass ? { distance, mass } : null,
+		labelAll: file.label_all === true,
+	}
+}
+
 export async function loadPanel(
 	kind: SectionKind,
 	relativePath: string,
@@ -142,6 +185,9 @@ export async function loadPanel(
 	}
 	if (kind === "euclid-overlap" || kind === "euclid-recovery") {
 		return { kind, summary: await loadJson(relativePath) }
+	}
+	if (kind === "black-holes") {
+		return { kind, chart: await loadBlackHoles(relativePath) }
 	}
 	if (kind === "transit-sizes") {
 		return { kind, planets: await loadTransits(relativePath) }

@@ -1,5 +1,6 @@
 <script lang="ts">
 import { binaryPeriodPlot, planetPeriodPlot } from "../charts/binaryPeriods"
+import { blackHolePlot } from "../charts/blackHoles"
 import { euclidOverlapPlot, euclidRecoveryPlot } from "../charts/crossmatch"
 import { funnelRows } from "../charts/funnel"
 import { galaxyDistancePlot } from "../charts/galaxyDistances"
@@ -99,6 +100,11 @@ const planetPeriodView = $derived(
 		? { bins: payload.bins, locale: localeState.value }
 		: null,
 )
+const blackHoleView = $derived(
+	payload?.kind === "black-holes"
+		? { ...payload.chart, locale: localeState.value }
+		: null,
+)
 const transitView = $derived(
 	payload?.kind === "transit-sizes"
 		? { planets: payload.planets, locale: localeState.value }
@@ -143,6 +149,8 @@ const binaryView = $derived(
     <PlotFrame data={planetPeriodView} render={planetPeriodPlot} />
   {:else if transitView}
     <PlotFrame data={transitView} render={transitSizePlot} />
+  {:else if blackHoleView}
+    <PlotFrame data={blackHoleView} render={blackHolePlot} />
   {:else if overlapView}
     <PlotFrame data={overlapView} render={euclidOverlapPlot} />
   {:else if recoveryView}

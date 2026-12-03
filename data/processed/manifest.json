@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "release": "Gaia DR3",
-  "generated_at": "2026-12-03T09:13:58.507021+00:00",
+  "generated_at": "2026-12-03T12:12:20.884883+00:00",
   "license": {
     "id": "CC BY-NC 3.0 IGO",
     "url": "https://www.cosmos.esa.int/web/gaia-users/license"
@@ -193,6 +193,28 @@
       "helpText": "En observant autant d'astres, voit-on des familles se dégager ? Oui ! La plupart des objets repérés par Gaia sont des étoiles. Pour chacune, quand c'est possible, elle mesure une luminosité et une couleur. En les plaçant sur un diagramme, trois groupes nets apparaissent : trois grandes familles, qui correspondent à trois stades de la vie des étoiles.",
       "sourceNote": "gaiadr4 absolute G magnitude for sources with a reliable parallax",
       "release": "dr4"
+    },
+    {
+      "id": "black_holes",
+      "release": "dr4",
+      "path": "dr4/points/black_holes.json",
+      "tier": "C",
+      "format": "columnar",
+      "label": "Des trous noirs",
+      "helpText": "Quand une étoile très massive meurt, elle peut s’effondrer en trou noir : un astre si dense que même la lumière n’en sort pas. Seul, il est invisible. Mais s’il a une étoile compagne, Gaia la voit tourner autour de… rien. Avec DR4, la famille de Gaia compte désormais 26 trous noirs confirmés, plus 29 candidats, dont 15 ont une masse estimée et figurent sur le graphique.",
+      "count": 26,
+      "sourceNote": "gaiadr4.bh_two_body_orbit, masse du compagnon sombre et parallaxe"
+    },
+    {
+      "id": "black_holes",
+      "release": "dr3",
+      "path": "points/black_holes.json",
+      "tier": "C",
+      "format": "columnar",
+      "label": "Des trous noirs",
+      "helpText": "Quand une étoile très massive meurt, elle peut s’effondrer en trou noir : un astre si dense que même la lumière n’en sort pas. Seul, il est invisible. Mais s’il a une étoile compagne, Gaia la voit tourner autour de… rien. Gaia DR3 ne publiait pas de catalogue de trous noirs. Mais 2 d’entre eux, Gaia BH1 et BH2, ont été trouvés dans ses données par la suite. Ils sont placés ici avec la masse et la distance publiées à leur découverte, en 2023.",
+      "count": 2,
+      "sourceNote": "Gaia BH1 et BH2, El-Badry et al. 2023 (MNRAS)"
     }
   ]
 }
