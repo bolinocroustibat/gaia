@@ -117,6 +117,7 @@ export const messages = {
 		kpiShareTitle: "Répartition du catalogue",
 		kpiShareHint:
 			"Cette bande représente le catalogue des objets recensés par Gaia.",
+		kpiSolarSystem: "Et dans notre Système solaire\u202f:",
 		funnelShare: "soit {share}",
 		galaxyDistanceAxis: "Milliards d'années-lumière",
 		galaxyRedshiftAxis: "Décalage vers le rouge",
@@ -248,6 +249,7 @@ export const messages = {
 		footerExported: "Data last updated on",
 		kpiShareTitle: "Share of the catalogue",
 		kpiShareHint: "This strip is the catalogue of objects listed by Gaia.",
+		kpiSolarSystem: "And in our Solar System:",
 		funnelShare: "{share} of them",
 		galaxyDistanceAxis: "Billions of light-years",
 		galaxyRedshiftAxis: "Stretch toward red",

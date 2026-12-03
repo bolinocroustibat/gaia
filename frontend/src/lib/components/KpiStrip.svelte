@@ -35,7 +35,11 @@ const SEG_ICON: Record<string, IconKind> = {
 const ROW_ICON: Record<string, IconKind> = {
 	exoplanet_candidates: "exoplanet",
 	black_holes: "blackhole",
+	asteroids: "asteroid",
+	comets: "comet",
 }
+
+const SOLAR_SYSTEM = new Set(["asteroids", "comets"])
 
 type Connector = { key: string; d: string; color: string }
 
@@ -101,8 +105,13 @@ const extraRows = $derived(
 		(row) =>
 			row.id &&
 			row.id !== "objects_total" &&
+			!SOLAR_SYSTEM.has(row.id) &&
 			!segments.some((seg) => seg.key === row.id),
 	),
+)
+
+const solarRows = $derived(
+	rows.filter((row) => row.id && SOLAR_SYSTEM.has(row.id)),
 )
 
 function measureConnectors() {
@@ -253,6 +262,28 @@ $effect(() => {
       {/each}
     </ul>
   </div>
+
+  {#if solarRows.length > 0}
+    <div class="solar">
+      <p class="solar-title">{t(localeState.value, "kpiSolarSystem")}</p>
+      <ul class="legend">
+        {#each solarRows as row (row.id)}
+          <li class="extra">
+            <span></span>
+            <div class="body">
+              <div class="figure">
+                <p class="value">{formatCount(row.count, localeState.value)}</p>
+                {#if row.id && ROW_ICON[row.id]}
+                  <ObjectIcon kind={ROW_ICON[row.id]} width={ICON_WIDTH} />
+                {/if}
+              </div>
+              <p class="label">{row.label}</p>
+            </div>
+          </li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -309,6 +340,20 @@ $effect(() => {
     height: 100%;
     pointer-events: none;
     overflow: visible;
+  }
+
+  .solar {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 1.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .solar-title {
+    margin: 0;
+    color: var(--paper);
+    font-size: 1.05rem;
   }
 
   .legend {

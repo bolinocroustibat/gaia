@@ -9,8 +9,8 @@ a DR3 result.
 ``disk_stars`` stays on DR3: it filters on ``non_single_star``, which DR4 moved to
 ``all_source_flags``, and no chart on the site uses it.
 
-DR2 has the columns of the HR diagram and the Milky Way sample, and a catalogue
-total. It has no non-single stars, galaxy or quasar candidates, exoplanets or
+DR2 has the columns of the HR diagram and the Milky Way sample, a catalogue
+total and its asteroids. It has no non-single stars, galaxy or quasar candidates, exoplanets or
 black holes.
 
 DR1 has no colours, so no HR diagram, and parallaxes only for the two million
@@ -33,6 +33,7 @@ DR3_EXTRACTS = frozenset(
         "binary_periods",
         "qso_pure",
         "catalog_counts",
+        "solar_system",
     }
 )
 
@@ -49,11 +50,14 @@ DR4_EXTRACTS = frozenset(
         "companions_transits",
         "companions_radial",
         "prerelease_epoch",
+        "solar_system",
     }
 )
 
 
-DR2_EXTRACTS = frozenset({"hr_diagram", "milky_way_disk", "catalog_total"})
+DR2_EXTRACTS = frozenset(
+    {"hr_diagram", "milky_way_disk", "catalog_total", "solar_system"}
+)
 DR1_EXTRACTS = frozenset({"milky_way_disk", "catalog_total"})
 
 

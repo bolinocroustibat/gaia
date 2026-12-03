@@ -7,6 +7,8 @@ export type IconKind =
 	| "exoplanet"
 	| "blackhole"
 	| "milkyway"
+	| "asteroid"
+	| "comet"
 
 const COLORS: Record<IconKind, string> = {
 	galaxy: "var(--kpi-galaxy)",
@@ -16,6 +18,8 @@ const COLORS: Record<IconKind, string> = {
 	exoplanet: "var(--muted)",
 	blackhole: "var(--muted)",
 	milkyway: "var(--accent)",
+	asteroid: "var(--muted)",
+	comet: "var(--muted)",
 }
 
 let { kind, width }: { kind: IconKind; width: string } = $props()
@@ -72,6 +76,16 @@ let { kind, width }: { kind: IconKind; width: string } = $props()
     <ellipse cx="48" cy="32" rx="28" ry="3.2" fill="currentColor" opacity="0.45" />
     <ellipse cx="48" cy="32" rx="9" ry="6" fill="currentColor" />
     <circle cx="70" cy="31" r="2.6" class="paper" />
+  {:else if kind === "asteroid"}
+    <ellipse cx="48" cy="32" rx="40" ry="14" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
+    <circle cx="48" cy="32" r="6" fill="currentColor" opacity="0.85" />
+    <path d="M76 22 l5 -2 4 3 -1 5 -5 2 -4 -3 z" class="paper" />
+    <circle cx="18" cy="40" r="1.6" class="paper" />
+    <circle cx="30" cy="20" r="1.2" class="paper" />
+  {:else if kind === "comet"}
+    <path d="M70 18 L16 44 M70 18 L22 52 M70 18 L12 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+    <circle cx="70" cy="18" r="8" fill="currentColor" opacity="0.18" />
+    <circle cx="70" cy="18" r="4.2" class="paper" />
   {/if}
 </svg>
 

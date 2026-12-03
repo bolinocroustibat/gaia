@@ -14,11 +14,13 @@ from gaia_export.constants import (
     LICENSE_ID,
     LICENSE_URL,
     SNAPSHOT_CATALOG_TOTALS,
+    SNAPSHOT_DR3_SOLAR_SYSTEM,
     SNAPSHOT_GALAXY_FUNNEL,
     SNAPSHOT_QSO_PURE_SUBSAMPLE_TOTAL,
 )
 from gaia_export.quasars import count_pure_qso_candidates
 from gaia_export.release import DR3, DR4, Release
+from gaia_export.solar_system import fetch_solar_system_counts, solar_system_rows
 
 
 def _meta(*, source: str, release: Release = DR3) -> dict[str, Any]:
@@ -70,6 +72,7 @@ def write_catalog_totals(
     source: str,
     release: Release = DR3,
     black_holes: int | None = None,
+    solar_system: dict[str, int] | None = None,
 ) -> None:
     payload = {
         **_meta(source=source, release=release),
@@ -113,6 +116,7 @@ def write_catalog_totals(
         payload["rows"].append(
             {"id": "black_holes", "label": BLACK_HOLE_LABEL, "count": black_holes}
         )
+    payload["rows"].extend(solar_system_rows(solar_system or {}))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -265,6 +269,7 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
     funnel = dict(SNAPSHOT_GALAXY_FUNNEL)
     qso_candidates_total = SNAPSHOT_QSO_PURE_SUBSAMPLE_TOTAL
     group_counts: dict[int | None, int] | None = None
+    solar_system = dict(SNAPSHOT_DR3_SOLAR_SYSTEM)
 
     if fetch_gaia:
         try:
@@ -275,6 +280,7 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
             ) + group_counts.get(0, 0)
             totals["strict_galaxies_nss"] = group_counts.get(3, 0)
             qso_candidates_total = count_pure_qso_candidates()
+            solar_system = fetch_solar_system_counts(DR3)
         except Exception as exc:  # noqa: BLE001 — fall back to snapshot
             source = f"snapshot:explore_gaia_archive.ipynb (Gaia fetch failed: {exc})"
             group_counts = None
@@ -313,6 +319,7 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
         bar_rows=object_rows,
         source=source,
         black_holes=DR3_BLACK_HOLES,
+        solar_system=solar_system,
     )
     write_galaxy_funnel(summary_dir / "galaxy_funnel.json", funnel, source=source)
 
@@ -382,6 +389,7 @@ def export_summary_live(summary_dir: Path, release: Release = DR4) -> dict[str, 
         source=source,
         release=release,
         black_holes=fetch_confirmed_count(release),
+        solar_system=fetch_solar_system_counts(release),
     )
     write_galaxy_funnel(
         summary_dir / "galaxy_funnel.json", funnel, source=source, release=release
@@ -465,6 +473,8 @@ def export_summary_reference(summary_dir: Path, release: Release) -> dict[str, i
             {"id": "qso_reference", "label": QSO_REFERENCE_LABEL, "count": quasars},
         ],
     }
+    if "solar_system" in release.extracts:
+        payload["rows"].extend(solar_system_rows(fetch_solar_system_counts(release)))
     path = summary_dir / "catalog_totals.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(

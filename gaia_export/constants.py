@@ -31,6 +31,9 @@ SNAPSHOT_GALAXY_FUNNEL = {
 # the rows of gaiadr4.gaia_exoplanet_candidates (DR4 data model, section 25.11.5).
 EXOPLANET_CANDIDATES = {"dr3": 297, "dr4": 9_595}
 
+# gaiadr3.sso_source without its 31 natural satellites, for a run without the archive.
+SNAPSHOT_DR3_SOLAR_SYSTEM = {"asteroids": 158_121}
+
 # Gaia BH1 and BH2, found in Gaia DR3 data and named by the Gaia collaboration.
 DR3_BLACK_HOLES = 2
 

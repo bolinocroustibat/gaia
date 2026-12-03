@@ -123,6 +123,10 @@ const rowEn: Record<string, string> = {
 		"black holes\n(dead stars so dense that not even light escapes, spotted through the star orbiting them)",
 	exoplanet_candidates:
 		"exoplanet candidates\n(planets orbiting other stars, spotted through their effect on their star)",
+	asteroids:
+		"asteroids\n(small rocky bodies orbiting the Sun, whose paths Gaia measured)",
+	comets:
+		"comets\n(bodies of ice and dust from the far reaches of the Solar System)",
 	galaxy_candidates_total:
 		"Likely galaxies\nThe ones Gaia tells apart from stars.",
 	galaxy_candidates_with_redshift:
