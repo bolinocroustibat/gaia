@@ -8,6 +8,7 @@ from typing import Any
 from gaia_export.archive import run_query
 from gaia_export.constants import (
     CREDIT,
+    EXOPLANET_CANDIDATES,
     LICENSE_ID,
     LICENSE_URL,
     SNAPSHOT_CATALOG_TOTALS,
@@ -41,6 +42,12 @@ def is_likely_binary(code: int | None) -> bool:
 
 def count_likely_binary_stars(group_counts: dict[int | None, int]) -> int:
     return sum(count for code, count in group_counts.items() if is_likely_binary(code))
+
+
+EXOPLANET_LABEL = (
+    "exoplanètes candidates\n"
+    "(des planètes qui tournent autour d’autres étoiles, repérées par leur effet sur leur étoile)"
+)
 
 
 def write_catalog_totals(
@@ -84,6 +91,11 @@ def write_catalog_totals(
                     "(deux étoiles liées par la gravité, qui tournent l’une autour de l’autre)"
                 ),
                 "count": binary_stars_total,
+            },
+            {
+                "id": "exoplanet_candidates",
+                "label": EXOPLANET_LABEL,
+                "count": EXOPLANET_CANDIDATES[release.id],
             },
         ],
     }

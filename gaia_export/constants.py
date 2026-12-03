@@ -27,6 +27,10 @@ SNAPSHOT_GALAXY_FUNNEL = {
     "galaxy_candidates_with_shape": 388_552,
 }
 
+# Published exoplanet candidates: the ESA Gaia DR3 candidate list (297 ids) and
+# the rows of gaiadr4.gaia_exoplanet_candidates (DR4 data model, section 25.11.5).
+EXOPLANET_CANDIDATES = {"dr3": 297, "dr4": 9_595}
+
 # gaiadr3.qso_candidates, Table 11 purer subsample (~95% estimated purity).
 SNAPSHOT_QSO_PURE_SUBSAMPLE_TOTAL = 1_942_825
 

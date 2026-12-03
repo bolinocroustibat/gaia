@@ -49,6 +49,11 @@
       "id": "binary_stars",
       "label": "étoiles binaires probables\n(deux étoiles liées par la gravité, qui tournent l’une autour de l’autre)",
       "count": 9036564
+    },
+    {
+      "id": "exoplanet_candidates",
+      "label": "exoplanètes candidates\n(des planètes qui tournent autour d’autres étoiles, repérées par leur effet sur leur étoile)",
+      "count": 9595
     }
   ]
 }

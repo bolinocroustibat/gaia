@@ -80,6 +80,15 @@ const segments = $derived.by(() => {
 	}))
 })
 
+const extraRows = $derived(
+	rows.filter(
+		(row) =>
+			row.id &&
+			row.id !== "objects_total" &&
+			!segments.some((seg) => seg.key === row.id),
+	),
+)
+
 function measureConnectors() {
 	const chart = chartEl
 	if (!chart || segments.length === 0) {
@@ -248,6 +257,24 @@ $effect(() => {
           </div>
         </li>
       {/each}
+      {#each extraRows as row (row.id)}
+        <li class="extra">
+          <span></span>
+          <div class="body">
+            <div class="figure">
+              <p class="value">{formatCount(row.count, localeState.value)}</p>
+              {#if row.id === "exoplanet_candidates"}
+                <svg class="mark" viewBox="0 0 96 64" aria-hidden="true">
+                  <ellipse cx="48" cy="32" rx="34" ry="12" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
+                  <circle cx="48" cy="32" r="9" fill="currentColor" opacity="0.85" />
+                  <circle cx="80" cy="27" r="3.2" class="paper" />
+                </svg>
+              {/if}
+            </div>
+            <p class="label">{row.label}</p>
+          </div>
+        </li>
+      {/each}
     </ul>
   </div>
 </div>
@@ -365,6 +392,10 @@ $effect(() => {
 
   .value.accent {
     color: var(--accent);
+  }
+
+  .extra .figure {
+    color: var(--muted);
   }
 
   .label {

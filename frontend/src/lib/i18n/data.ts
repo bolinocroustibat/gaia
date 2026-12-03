@@ -104,6 +104,8 @@ const rowEn: Record<string, string> = {
 	binary_stars:
 		"likely binary stars\n(two stars bound by gravity, orbiting each other)",
 	other_sources: "likely single stars and other objects",
+	exoplanet_candidates:
+		"exoplanet candidates\n(planets orbiting other stars, spotted through their effect on their star)",
 	galaxy_candidates_total:
 		"Likely galaxies\nThe ones Gaia tells apart from stars.",
 	galaxy_candidates_with_redshift:
