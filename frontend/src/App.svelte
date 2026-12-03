@@ -53,6 +53,7 @@ function pick(id: string): DatasetMeta | undefined {
 	const list = variants.get(id) ?? []
 	return (
 		list.find((dataset) => dataset.release === selected[id]) ??
+		list.find((dataset) => dataset.release === "dr4") ??
 		list.find((dataset) => dataset.release === "dr3") ??
 		list[0]
 	)
@@ -152,6 +153,7 @@ $effect(() => {
           >
             {#snippet controls()}
               <ReleaseSwitch
+                label={t(localeState.value, "viewSwitch")}
                 options={viewOptions(item)}
                 available={viewsAvailable(item)}
                 value={view}

@@ -6,7 +6,7 @@ export const messages = {
 		siteIntro1:
 			"Depuis 2013, le télescope Gaia tourne autour de la Terre pour accomplir la plus grande mission de cartographie de l’histoire de l’humanité. Comme tous les explorateurs avant elle, elle répond à une envie très ancienne : dresser la carte de notre voisinage, de l’univers, à une échelle que personne n’avait encore atteinte avant.",
 		siteIntro2:
-			"Ses mesures sont publiques, et de nouvelles données sont publiées régulièrement. Voici ce qu’on peut y voir aujourd’hui.",
+			"Ses mesures sont publiques. Avec Gaia DR4, publiée le 2\u00a0décembre 2026, le télescope livre sa plus grande moisson : plus de 2\u00a0milliards d’objets, suivis pendant plus de cinq ans. Voici ce qu’on y découvre.",
 		siteHeroAlt:
 			"Le télescope spatial Gaia, vu de trois quarts sur fond d’étoiles",
 		sectionGalaxies: "Des galaxies",
@@ -32,7 +32,7 @@ export const messages = {
 		crossRecoveryLegend:
 			"{uncertain} correspondances gardent un doute. Un doute peut avoir plusieurs causes : {crowded} fois plusieurs objets Euclid à moins d’une seconde d’arc, {link} fois un lien que l’équipe d’Euclid n’a pas fait (ou a fait plusieurs fois), {magnitude} fois une brillance qui diffère de plus d’une magnitude.",
 		ledeFallback:
-			"Ses mesures sont publiques, et de nouvelles données sont publiées régulièrement. Voici ce qu’on peut y voir aujourd’hui.",
+			"Ses mesures sont publiques. La dernière version, Gaia DR4, publiée le 2\u00a0décembre 2026, est la plus complète à ce jour : elle repose sur 66 mois d’observations. Voici ce qu’on peut y voir.",
 		catalogLoadFailed: "Le catalogue n’a pas pu être chargé.",
 		panelLoadFailed: "Ces données n’ont pas pu être chargées.",
 		galaxyCanvasLabel:
@@ -90,6 +90,7 @@ export const messages = {
 		langFr: "Français",
 		langEn: "English",
 		releaseSwitch: "Version du catalogue Gaia",
+		viewSwitch: "Source des données",
 		releaseUnavailable: "Pas de données {release} pour cette visualisation.",
 		releaseDr4Pending:
 			"Les données Gaia DR4 ne sont pas encore publiées. Elles le seront à partir de décembre 2026.",
@@ -125,7 +126,7 @@ export const messages = {
 		siteIntro1:
 			"Since 2013, the Gaia telescope has orbited Earth to carry out the greatest mapping mission in human history. Like all explorers before it, it answers an old drive: to map our cosmic neighborhood and the universe at a scale no one had reached before.",
 		siteIntro2:
-			"Its measurements are public, and new data is published regularly. Here is what we can see in them today.",
+			"Its measurements are public. With Gaia DR4, published on 2\u00a0December 2026, the telescope delivers its biggest harvest yet: more than 2\u00a0billion objects, followed for more than five years. Here is what we discover in it.",
 		siteHeroAlt:
 			"The Gaia space telescope, seen from an angle against a star field",
 		sectionGalaxies: "Galaxies",
@@ -151,7 +152,7 @@ export const messages = {
 		crossRecoveryLegend:
 			"{uncertain} matches keep a doubt. One doubt can have several causes: {crowded} times several Euclid objects within one arcsecond, {link} times a link the Euclid team did not make (or made more than once), {magnitude} times a brightness that differs by more than one magnitude.",
 		ledeFallback:
-			"Its measurements are public, and new data is published regularly. Here is what we can see in them today.",
+			"Its measurements are public. The latest release, Gaia DR4, published on 2\u00a0December 2026, is the most complete to date: it rests on 66 months of observations. Here is what we can see in it.",
 		catalogLoadFailed: "The catalogue could not be loaded.",
 		panelLoadFailed: "This data could not be loaded.",
 		galaxyCanvasLabel:
@@ -208,6 +209,7 @@ export const messages = {
 		langFr: "Français",
 		langEn: "English",
 		releaseSwitch: "Gaia catalogue release",
+		viewSwitch: "Data source",
 		releaseUnavailable: "No {release} data for this visualization.",
 		releaseDr4Pending:
 			"Gaia DR4 data is not published yet. It will be from December 2026.",

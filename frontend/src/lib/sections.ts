@@ -43,8 +43,8 @@ export const storyItems: StoryItem[] = [
 		titleKey: "sectionExoplanets",
 		helpKey: "exoplanetsHelp",
 		options: [
-			{ id: "nasa", labelKey: "viewNasa", hintKey: "viewNasaHint" },
 			{ id: "dr4", labelKey: "viewDr4" },
+			{ id: "nasa", labelKey: "viewNasa", hintKey: "viewNasaHint" },
 		],
 		views: {
 			nasa: [{ id: "giant_orbits", kind: "orbits" }],
