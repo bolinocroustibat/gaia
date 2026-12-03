@@ -77,7 +77,7 @@ export const messages = {
 			"Pas de version Gaia DR3 : elle ne reposait que sur 34 mois d’observations, trop peu pour voir une planète lointaine faire un tour complet autour de son étoile. Elle n’avait publié que près de 300 candidates.",
 		planetMass: "{mass} masses de Jupiter",
 		planetTransit:
-			"La planète passe devant son étoile et la lumière baisse (transit)",
+			"Par transit (la planète passe devant son étoile et la lumière baisse)",
 		planetTransitName: "Lumière qui baisse",
 		planetCountAxis: "Nombre de planètes",
 		bhDistanceAxis: "Distance (années-lumière)",
@@ -126,11 +126,12 @@ export const messages = {
 		binaryPeriodAxis: "Durée d’un tour",
 		binaryCountAxis: "Nombre d’orbites",
 		binaryEclipse:
-			"Une étoile passe devant l’autre et la lumière baisse (éclipse)",
+			"Par éclipse (une étoile passe devant l’autre et la lumière baisse)",
 		binarySpectrum:
-			"L’étoile s’approche puis s’éloigne de nous (spectroscopie)",
+			"Par spectroscopie (l’étoile s’approche puis s’éloigne de nous)",
 		binaryBoth: "Plusieurs de ces signes à la fois",
-		binaryPosition: "L’étoile se déplace de côté dans le ciel (astrométrie)",
+		binaryPosition:
+			"Par astrométrie (l’étoile se déplace de côté dans le ciel)",
 		binaryEclipseName: "Lumière qui baisse",
 		binarySpectrumName: "Approche et éloignement",
 		binaryBothName: "Plusieurs signes",
@@ -211,7 +212,7 @@ export const messages = {
 			"No Gaia DR3 version: it rested on only 34 months of observations, too few to see a distant planet go once around its star. It published only about 300 candidates.",
 		planetMass: "{mass} Jupiter masses",
 		planetTransit:
-			"The planet passes in front of its star and the light dips (transit)",
+			"By transit (the planet passes in front of its star and the light dips)",
 		planetTransitName: "Light dip",
 		planetCountAxis: "Number of planets",
 		bhDistanceAxis: "Distance (light-years)",
@@ -259,11 +260,11 @@ export const messages = {
 		binaryPeriodAxis: "Time for one orbit",
 		binaryCountAxis: "Number of orbits",
 		binaryEclipse:
-			"One star passes in front of the other and the light dips (eclipse)",
+			"By eclipse (one star passes in front of the other and the light dips)",
 		binarySpectrum:
-			"The star moves toward and then away from us (spectroscopy)",
+			"By spectroscopy (the star moves toward and then away from us)",
 		binaryBoth: "Several of these signs at once",
-		binaryPosition: "The star shifts sideways across the sky (astrometry)",
+		binaryPosition: "By astrometry (the star shifts sideways across the sky)",
 		binaryEclipseName: "Light dip",
 		binarySpectrumName: "Toward and away",
 		binaryBothName: "Several signs",
