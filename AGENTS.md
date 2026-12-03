@@ -50,6 +50,8 @@ uv run python scripts/fetch_qso_pure_subsample.py --count-only
 uv run python scripts/fetch_qso_pure_subsample.py -o data/qso_candidates_pure_dr3.csv
 ```
 
+Gaia Archive exports log in when `GAIA_USER` and `GAIA_PASSWORD` are set (ESA Cosmos account); anonymous jobs share a queue that is often full. Never commit credentials.
+
 When entry points exist, prefer `uv run export-processed` and `uv run fetch-qso-pure-subsample` (see README).
 
 ## Frontend

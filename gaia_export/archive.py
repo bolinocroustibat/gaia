@@ -1,14 +1,48 @@
-"""Single entry point for Gaia Archive ADQL jobs."""
+"""Single entry point for Gaia Archive ADQL jobs.
 
+Anonymous jobs share one queue of 50 jobs for every anonymous user, which fills up
+after a release. Set ``GAIA_USER`` and ``GAIA_PASSWORD`` (an ESA Cosmos account) to
+run jobs in your own queue.
+"""
+
+import os
 import time
 from pathlib import Path
 from typing import Any
 
 _DONE = {"COMPLETED", "ERROR", "ABORTED"}
+USER_ENV = "GAIA_USER"
+PASSWORD_ENV = "GAIA_PASSWORD"
+# The archive resets connections under load, as on release day.
+LOGIN_ATTEMPTS = 4
+
+_logged_in = False
 
 
 class ArchiveError(RuntimeError):
     """The Gaia Archive rejected a job or could not be reached."""
+
+
+def _login(gaia: Any) -> None:
+    """Log in once per process when credentials are set in the environment."""
+    global _logged_in
+    if _logged_in:
+        return
+    user = os.environ.get(USER_ENV)
+    password = os.environ.get(PASSWORD_ENV)
+    if not user or not password:
+        return
+    for attempt in range(1, LOGIN_ATTEMPTS + 1):
+        try:
+            gaia.login(user=user, password=password)
+        except Exception as exc:
+            if attempt == LOGIN_ATTEMPTS:
+                msg = f"Gaia archive login failed for {user}: {exc}"
+                raise ArchiveError(msg) from exc
+            time.sleep(10 * attempt)
+            continue
+        _logged_in = True
+        return
 
 
 def run_query(
@@ -22,6 +56,7 @@ def run_query(
     """Run one async ADQL job and return its table, or a path when dumping to disk."""
     from astroquery.gaia import Gaia
 
+    _login(Gaia)
     if main_table is not None:
         Gaia.MAIN_GAIA_TABLE = main_table
     previous_limit = Gaia.ROW_LIMIT
