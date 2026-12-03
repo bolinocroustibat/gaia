@@ -64,3 +64,71 @@ h3[id] {
 	color: inherit;
 	text-decoration: none;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	.reveal-pending.reveal-fade {
+		opacity: 0;
+	}
+
+	.reveal-pending.reveal-rise {
+		clip-path: inset(100% -20rem -20rem -20rem);
+	}
+
+	.reveal-pending.reveal-down {
+		clip-path: inset(-20rem -20rem 100% -20rem);
+	}
+
+	.reveal-pending.reveal-right {
+		clip-path: inset(-20rem 100% -20rem -20rem);
+	}
+
+	.reveal-play.reveal-fade {
+		animation: reveal-fade 0.6s ease-out both;
+	}
+
+	.reveal-play.reveal-rise {
+		animation: reveal-rise 0.7s ease-out both;
+	}
+
+	.reveal-play.reveal-down {
+		animation: reveal-down 0.7s ease-out both;
+	}
+
+	.reveal-play.reveal-right {
+		animation: reveal-right 0.7s ease-out both;
+	}
+}
+
+@keyframes reveal-fade {
+	from {
+		opacity: 0;
+		transform: translateY(0.5rem);
+	}
+}
+
+@keyframes reveal-rise {
+	from {
+		clip-path: inset(100% -20rem -20rem -20rem);
+	}
+	to {
+		clip-path: inset(0 -20rem -20rem -20rem);
+	}
+}
+
+@keyframes reveal-down {
+	from {
+		clip-path: inset(-20rem -20rem 100% -20rem);
+	}
+	to {
+		clip-path: inset(-20rem -20rem 0 -20rem);
+	}
+}
+
+@keyframes reveal-right {
+	from {
+		clip-path: inset(-20rem 100% -20rem -20rem);
+	}
+	to {
+		clip-path: inset(-20rem 0 -20rem -20rem);
+	}
+}

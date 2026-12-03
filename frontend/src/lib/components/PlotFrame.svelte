@@ -1,10 +1,16 @@
 <script lang="ts" generics="T">
+import { armReveal, type RevealKind } from "../reveal"
+
 let {
 	data,
 	render,
+	entrance,
+	revealKey,
 }: {
 	data: T
 	render: (data: T, width: number) => HTMLElement
+	entrance?: RevealKind
+	revealKey?: string
 } = $props()
 
 let host = $state<HTMLDivElement | undefined>()
@@ -35,7 +41,17 @@ $effect(() => {
 	if (!node || nextWidth < 32) return
 	const plot = render(value, nextWidth)
 	node.replaceChildren(plot)
+	let disarm = () => {}
+	if (entrance && revealKey) {
+		const svg = plot instanceof SVGSVGElement ? plot : plot.querySelector("svg")
+		disarm = armReveal(
+			entrance === "fade" ? node : (svg ?? node),
+			entrance,
+			revealKey,
+		)
+	}
 	return () => {
+		disarm()
 		plot.remove()
 	}
 })

@@ -2,9 +2,10 @@
 import { formatCount } from "../format"
 import { localeState } from "../i18n/locale.svelte"
 import { t } from "../i18n/messages"
+import { reveal } from "../reveal"
 import type { CountRow } from "../types"
 
-let { rows }: { rows: CountRow[] } = $props()
+let { rows, revealKey }: { rows: CountRow[]; revealKey?: string } = $props()
 
 const BAND = 9.25
 const TAPER = 6
@@ -90,7 +91,7 @@ const ghost = $derived.by(() => {
 
 <div class="funnel">
   {#if outline}
-    <svg class="shape" viewBox="0 0 {VB} {VB}" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="shape" use:reveal={{ kind: "down", key: revealKey }} viewBox="0 0 {VB} {VB}" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="galaxy-funnel-fill" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#c984a6" />

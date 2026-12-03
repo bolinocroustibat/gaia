@@ -161,7 +161,7 @@ function groupHints(item: StoryGroup): Record<string, string> {
             {#snippet controls()}
               {@render releaseControls(item.id, meta)}
             {/snippet}
-            <StoryPanel kind={item.kind} path={meta.path} />
+            <StoryPanel id={item.id} kind={item.kind} path={meta.path} />
           </Section>
         {/if}
       {:else}
@@ -183,7 +183,7 @@ function groupHints(item: StoryGroup): Record<string, string> {
               {@const copy = localizedDataset(localeState.value, label)}
               <Subsection id={child.id} title={copy.label} help={meta ? copy.helpText : ""}>
                 {#if meta}
-                  <StoryPanel kind={child.kind} path={meta.path} comparePath={meta.comparePath} />
+                  <StoryPanel id={child.id} kind={child.kind} path={meta.path} comparePath={meta.comparePath} />
                 {:else if release}
                   <p class="missing">{hintText(release, MISSING_HINTS[child.id]?.[release])}</p>
                 {/if}

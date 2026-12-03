@@ -20,10 +20,12 @@ import KpiStrip from "./KpiStrip.svelte"
 import PlotFrame from "./PlotFrame.svelte"
 
 let {
+	id,
 	kind,
 	path,
 	comparePath,
-}: { kind: SectionKind; path: string; comparePath?: string } = $props()
+}: { id: string; kind: SectionKind; path: string; comparePath?: string } =
+	$props()
 
 let host = $state<HTMLDivElement | undefined>()
 let payload = $state.raw<PanelPayload | null>(null)
@@ -141,31 +143,31 @@ const binaryView = $derived(
 
 <div bind:this={host}>
   {#if payload?.kind === "kpi"}
-    <KpiStrip rows={kpiRows} barRows={kpiBarRows} />
+    <KpiStrip rows={kpiRows} barRows={kpiBarRows} revealKey={id} />
   {:else if payload?.kind === "funnel"}
-    <Funnel rows={funnel} />
+    <Funnel rows={funnel} revealKey={id} />
   {:else if hrView}
     <PlotFrame data={hrView} render={hrPlot} />
   {:else if payload?.kind === "asteroid-orbits"}
     <AsteroidOrbits orbits={payload.orbits} />
   {:else if asteroidTypesView}
-    <PlotFrame data={asteroidTypesView} render={asteroidTypesPlot} />
+    <PlotFrame data={asteroidTypesView} render={asteroidTypesPlot} entrance="rise" revealKey={id} />
   {:else if orbitView}
-    <PlotFrame data={orbitView} render={orbitPlot} />
+    <PlotFrame data={orbitView} render={orbitPlot} entrance="fade" revealKey={id} />
   {:else if distanceView}
-    <PlotFrame data={distanceView} render={galaxyDistancePlot} />
+    <PlotFrame data={distanceView} render={galaxyDistancePlot} entrance="rise" revealKey={id} />
   {:else if binaryView}
-    <PlotFrame data={binaryView} render={binaryPeriodPlot} />
+    <PlotFrame data={binaryView} render={binaryPeriodPlot} entrance="rise" revealKey={id} />
   {:else if planetPeriodView}
-    <PlotFrame data={planetPeriodView} render={planetPeriodPlot} />
+    <PlotFrame data={planetPeriodView} render={planetPeriodPlot} entrance="rise" revealKey={id} />
   {:else if transitView}
-    <PlotFrame data={transitView} render={transitSizePlot} />
+    <PlotFrame data={transitView} render={transitSizePlot} entrance="fade" revealKey={id} />
   {:else if blackHoleView}
-    <PlotFrame data={blackHoleView} render={blackHolePlot} />
+    <PlotFrame data={blackHoleView} render={blackHolePlot} entrance="fade" revealKey={id} />
   {:else if overlapView}
-    <PlotFrame data={overlapView} render={euclidOverlapPlot} />
+    <PlotFrame data={overlapView} render={euclidOverlapPlot} entrance="fade" revealKey={id} />
   {:else if recoveryView}
-    <PlotFrame data={recoveryView} render={euclidRecoveryPlot} />
+    <PlotFrame data={recoveryView} render={euclidRecoveryPlot} entrance="fade" revealKey={id} />
   {:else if payload?.kind === "galaxy-3d"}
     <GalaxyCloud table={payload.table} />
   {:else if failed}

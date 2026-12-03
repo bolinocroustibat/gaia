@@ -2,11 +2,15 @@
 import { formatCount } from "../format"
 import { localeState } from "../i18n/locale.svelte"
 import { t } from "../i18n/messages"
+import { reveal } from "../reveal"
 import type { CountRow } from "../types"
 import ObjectIcon, { type IconKind } from "./ObjectIcon.svelte"
 
-let { rows, barRows = [] }: { rows: CountRow[]; barRows?: CountRow[] } =
-	$props()
+let {
+	rows,
+	barRows = [],
+	revealKey,
+}: { rows: CountRow[]; barRows?: CountRow[]; revealKey?: string } = $props()
 
 const ORDER = [
 	"galaxy_candidates",
@@ -220,7 +224,7 @@ $effect(() => {
     {#if segments.length > 0}
       <div class="strip-wrap">
         <p class="hint">{t(localeState.value, "kpiShareHint")}</p>
-        <div class="strip" role="img" aria-label={t(localeState.value, "kpiShareTitle")}>
+        <div class="strip" use:reveal={{ kind: "right", key: revealKey }} role="img" aria-label={t(localeState.value, "kpiShareTitle")}>
           {#each segments as seg (seg.key)}
             <span
               class="seg"
