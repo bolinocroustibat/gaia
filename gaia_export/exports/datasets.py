@@ -198,9 +198,7 @@ def giant_orbits(path: str, count: int) -> dict[str, Any]:
     }
 
 
-def asteroid_positions(
-    release: Release, path: str, count: int, shown: int
-) -> dict[str, Any]:
+def asteroid_positions(release: Release, path: str, count: int) -> dict[str, Any]:
     return {
         "id": "asteroid_positions",
         "release": release.id,
@@ -213,9 +211,9 @@ def asteroid_positions(
             "croise aussi des centaines de milliers de petits corps qui tournent autour "
             "du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia "
             "peut suivre leur trajet et calculer leur orbite.\n\n"
-            f"Voici, vus de dessus et en mouvement, {french_count(shown)} des "
-            f"{french_count(count)} astéroïdes dont {release.label} donne la "
-            "position et la vitesse, tirés au hasard. La plupart tournent dans une "
+            "Voici, vus de dessus et en mouvement, un astéroïde sur dix, pris au "
+            f"hasard parmi les {french_count(count)} dont {release.label} donne la "
+            "position et la vitesse. La plupart tournent dans une "
             "large ceinture "
             "entre Mars et Jupiter, d’autant plus vite qu’ils sont proches du Soleil. "
             "Mais certains voyagent en groupe : les Troyens accompagnent Jupiter, en "

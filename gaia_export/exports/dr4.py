@@ -11,7 +11,6 @@ from typing import Any
 
 from gaia_export.asteroids import (
     asteroid_count,
-    asteroid_shown,
     fetch_state_vectors,
     fetch_typed_states,
     write_asteroid_orbits,
@@ -203,14 +202,7 @@ def export_dr4(processed_dir: Path, *, fetch_gaia: bool, fetch_companions: bool)
         entries = []
         count = asteroid_count(positions)
         if count:
-            entries.append(
-                datasets.asteroid_positions(
-                    DR4,
-                    ASTEROID_POSITIONS,
-                    count,
-                    asteroid_shown(positions),
-                )
-            )
+            entries.append(datasets.asteroid_positions(DR4, ASTEROID_POSITIONS, count))
         typed = asteroid_count(processed_dir / ASTEROID_TYPES)
         if typed:
             entries.append(datasets.asteroid_types(DR4, ASTEROID_TYPES, typed))

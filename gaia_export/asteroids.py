@@ -31,7 +31,7 @@ OBLIQUITY = np.radians(23.439291)
 J2010_JD = 2455197.5
 
 POSITION_EXTENT = 6.0
-ORBIT_SAMPLE = 25_000
+ORBIT_FRACTION = 0.1
 
 TYPE_A = (2.0, 3.4)
 TYPE_A_STEP = 0.01
@@ -227,10 +227,6 @@ def asteroid_count(path: Path) -> int:
     return int(json.loads(path.read_text(encoding="utf-8")).get("asteroids", 0))
 
 
-def asteroid_shown(path: Path) -> int:
-    return int(json.loads(path.read_text(encoding="utf-8"))["shown"])
-
-
 def _orbit_columns(
     states: np.ndarray, epochs: np.ndarray, target: float
 ) -> dict[str, np.ndarray]:
@@ -255,7 +251,7 @@ def _rounded(columns: dict[str, np.ndarray]) -> dict[str, list[float]]:
 def write_asteroid_orbits(
     path: Path, epochs: np.ndarray, states: np.ndarray, *, release: Release
 ) -> int:
-    """A random sample of orbits, seen from above, for the page to animate.
+    """One orbit in ten, drawn at random, seen from above, for the page to animate.
 
     Each orbit gives its semi-major axis ``a``, eccentricity ``e``, mean
     anomaly ``m`` on ``date``, and the ecliptic x, y of its perihelion (``px``,
@@ -266,7 +262,8 @@ def write_asteroid_orbits(
     aphelion = columns["a"] * (1 + columns["e"])
     kept = np.flatnonzero(np.isfinite(columns["a"]) & (aphelion < POSITION_EXTENT))
     rng = np.random.default_rng(0)
-    sample = np.sort(rng.choice(kept, size=min(ORBIT_SAMPLE, kept.size), replace=False))
+    size = round(kept.size * ORBIT_FRACTION)
+    sample = np.sort(rng.choice(kept, size=size, replace=False))
     planets = _orbit_columns(
         planet_states(target), np.full(len(PLANETS), target), target
     )

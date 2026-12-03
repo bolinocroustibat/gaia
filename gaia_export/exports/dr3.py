@@ -9,7 +9,6 @@ from pathlib import Path
 
 from gaia_export.asteroids import (
     asteroid_count,
-    asteroid_shown,
     fetch_state_vectors,
     write_asteroid_orbits,
 )
@@ -120,14 +119,7 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool, galaxies_csv: Path) -> 
         entries = []
         count = asteroid_count(positions)
         if count:
-            entries.append(
-                datasets.asteroid_positions(
-                    DR3,
-                    ASTEROID_POSITIONS,
-                    count,
-                    asteroid_shown(positions),
-                )
-            )
+            entries.append(datasets.asteroid_positions(DR3, ASTEROID_POSITIONS, count))
         return entries
 
     steps: list[Step] = [
