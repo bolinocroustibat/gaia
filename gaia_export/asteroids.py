@@ -54,8 +54,8 @@ TYPE_GROUPS = {
 PLANETS = ("earth", "mars", "jupiter")
 
 
-def positions_query(release: Release) -> str:
-    release.require("asteroid_positions")
+def orbits_query(release: Release) -> str:
+    release.require("asteroid_orbits")
     if release.id == "dr4":
         return (
             "SELECT epoch_state_vector AS epoch, h_state_vector AS sv "
@@ -85,7 +85,7 @@ def _vector(value: Any) -> np.ndarray:
 
 def fetch_state_vectors(release: Release) -> tuple[np.ndarray, np.ndarray]:
     """Epochs (days from J2010.0) and state vectors, one row per asteroid."""
-    table = run_query(positions_query(release))
+    table = run_query(orbits_query(release))
     states = np.array([_vector(value) for value in table["sv"]])
     return np.asarray(table["epoch"], dtype=float), states
 
@@ -272,7 +272,7 @@ def write_asteroid_orbits(
         {
             **_meta(
                 source=(
-                    f"{positions_query(release)}; two-body elements of a random "
+                    f"{orbits_query(release)}; two-body elements of a random "
                     f"sample of {sample.size} orbits on one date, in the ecliptic plane"
                 ),
                 release=release,

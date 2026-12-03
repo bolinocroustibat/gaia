@@ -43,7 +43,7 @@ HR_DIAGRAM = catalogue_path(DR3, "binned", "hr_diagram_bins.json")
 GALAXY_DISTANCES = catalogue_path(DR3, "binned", "galaxy_distances.json")
 BINARY_PERIODS = catalogue_path(DR3, "binned", "binary_periods.json")
 MILKY_WAY = catalogue_path(DR3, "points", "milky_way_space3d.json")
-ASTEROID_POSITIONS = catalogue_path(DR3, "points", "asteroid_orbits.json")
+ASTEROID_ORBITS = catalogue_path(DR3, "points", "asteroid_orbits.json")
 
 
 def funnel_total(path: Path) -> int:
@@ -105,14 +105,14 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool) -> int:
         return [datasets.black_holes_found_in_dr3(DR3, DR3_BLACK_HOLES_PATH)]
 
     def asteroids() -> Entries:
-        positions = processed_dir / ASTEROID_POSITIONS
+        orbits = processed_dir / ASTEROID_ORBITS
         if fetch_gaia:
             epochs, states = fetch_state_vectors(DR3)
-            write_asteroid_orbits(positions, epochs, states, release=DR3)
+            write_asteroid_orbits(orbits, epochs, states, release=DR3)
         entries = []
-        count = asteroid_count(positions)
+        count = asteroid_count(orbits)
         if count:
-            entries.append(datasets.asteroid_positions(DR3, ASTEROID_POSITIONS, count))
+            entries.append(datasets.asteroid_orbits(DR3, ASTEROID_ORBITS, count))
         return entries
 
     steps: list[Step] = [
@@ -121,7 +121,7 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool) -> int:
         ("DR3 galaxy distances", ["galaxy_distances"], galaxy_distances),
         ("DR3 binary periods", ["binary_periods"], binary_periods),
         ("DR3 Milky Way sample", ["milky_way_space3d"], milky_way),
-        ("DR3 asteroids", ["asteroid_positions"], asteroids),
+        ("DR3 asteroids", ["asteroid_orbits"], asteroids),
         ("DR3 black holes", ["black_holes"], black_holes),
     ]
     code = run_steps(processed_dir, DR3.id, steps, refreshed=fetch_gaia)

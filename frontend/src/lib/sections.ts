@@ -77,7 +77,7 @@ export const storyItems: StoryItem[] = [
 		titleKey: "sectionAsteroids",
 		icon: "asteroid",
 		children: [
-			{ id: "asteroid_positions", kind: "asteroid-orbits" },
+			{ id: "asteroid_orbits", kind: "asteroid-orbits" },
 			{ id: "asteroid_types", kind: "asteroid-types" },
 		],
 	},

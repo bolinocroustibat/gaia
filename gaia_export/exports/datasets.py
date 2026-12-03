@@ -198,9 +198,9 @@ def giant_orbits(path: str, count: int) -> dict[str, Any]:
     }
 
 
-def asteroid_positions(release: Release, path: str, count: int) -> dict[str, Any]:
+def asteroid_orbits(release: Release, path: str, count: int) -> dict[str, Any]:
     return {
-        "id": "asteroid_positions",
+        "id": "asteroid_orbits",
         "release": release.id,
         "path": path,
         "tier": "B",

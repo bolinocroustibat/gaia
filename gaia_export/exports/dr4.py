@@ -67,7 +67,7 @@ HR_DIAGRAM = catalogue_path(DR4, "binned", "hr_diagram_bins.json")
 GALAXY_DISTANCES = catalogue_path(DR4, "binned", "galaxy_distances.json")
 BINARY_PERIODS = catalogue_path(DR4, "binned", "binary_periods.json")
 MILKY_WAY = catalogue_path(DR4, "points", "milky_way_space3d.json")
-ASTEROID_POSITIONS = catalogue_path(DR4, "points", "asteroid_orbits.json")
+ASTEROID_ORBITS = catalogue_path(DR4, "points", "asteroid_orbits.json")
 ASTEROID_TYPES = catalogue_path(DR4, "binned", "asteroid_types.json")
 COMPANIONS = catalogue_path(DR4, "companions")
 EXOPLANET_IDS = ["planet_distances", "planet_periods", "transit_sizes"]
@@ -191,18 +191,18 @@ def export_dr4(processed_dir: Path, *, fetch_gaia: bool, fetch_companions: bool)
         )
 
     def asteroids() -> Entries:
-        positions = processed_dir / ASTEROID_POSITIONS
+        orbits = processed_dir / ASTEROID_ORBITS
         if fetch_gaia:
             epochs, states = fetch_state_vectors(DR4)
-            write_asteroid_orbits(positions, epochs, states, release=DR4)
+            write_asteroid_orbits(orbits, epochs, states, release=DR4)
             classes, typed = fetch_typed_states(DR4)
             write_asteroid_types(
                 processed_dir / ASTEROID_TYPES, classes, typed, release=DR4
             )
         entries = []
-        count = asteroid_count(positions)
+        count = asteroid_count(orbits)
         if count:
-            entries.append(datasets.asteroid_positions(DR4, ASTEROID_POSITIONS, count))
+            entries.append(datasets.asteroid_orbits(DR4, ASTEROID_ORBITS, count))
         typed = asteroid_count(processed_dir / ASTEROID_TYPES)
         if typed:
             entries.append(datasets.asteroid_types(DR4, ASTEROID_TYPES, typed))
@@ -214,7 +214,7 @@ def export_dr4(processed_dir: Path, *, fetch_gaia: bool, fetch_companions: bool)
         ("DR4 galaxy distances", ["galaxy_distances"], galaxy_distances),
         ("DR4 binary periods", ["binary_periods"], binary_periods),
         ("DR4 Milky Way sample", ["milky_way_space3d"], milky_way),
-        ("DR4 asteroids", ["asteroid_positions", "asteroid_types"], asteroids),
+        ("DR4 asteroids", ["asteroid_orbits", "asteroid_types"], asteroids),
         ("DR4 exoplanets", EXOPLANET_IDS, exoplanets),
         # Last: about twenty archive jobs over the whole catalogue.
         ("DR4 HR diagram", ["hr_diagram_bins"], hr_diagram),

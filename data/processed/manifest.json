@@ -143,7 +143,7 @@
       "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets dont Gaia mesure bien la distance, presque tous à moins de 12 000 années-lumière, on voit la forme de la Voie lactée, notre galaxie, émerger."
     },
     {
-      "id": "asteroid_positions",
+      "id": "asteroid_orbits",
       "release": "dr4",
       "path": "dr4/points/asteroid_orbits.json",
       "tier": "B",
@@ -275,7 +275,7 @@
       "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets dont Gaia mesure bien la distance, presque tous à moins de 12 000 années-lumière, on voit la forme de la Voie lactée, notre galaxie, émerger."
     },
     {
-      "id": "asteroid_positions",
+      "id": "asteroid_orbits",
       "release": "dr3",
       "path": "dr3/points/asteroid_orbits.json",
       "tier": "B",

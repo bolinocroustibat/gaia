@@ -6,7 +6,7 @@ import pytest
 from gaia_export.asteroids import (
     GM_SUN,
     orbital_elements,
-    positions_query,
+    orbits_query,
     propagate,
     semi_major_axis,
     to_ecliptic,
@@ -49,13 +49,13 @@ def test_ecliptic_pole_lands_on_z() -> None:
 
 
 def test_queries_follow_each_release() -> None:
-    assert "gaiadr4.sso_source" in positions_query(DR4)
-    assert "gaiadr3.sso_orbits" in positions_query(DR3)
+    assert "gaiadr4.sso_source" in orbits_query(DR4)
+    assert "gaiadr3.sso_orbits" in orbits_query(DR3)
     assert "taxonomic_class" in types_query(DR4)
     with pytest.raises(UnmappedExtract):
         types_query(DR3)
     with pytest.raises(UnmappedExtract):
-        positions_query(DR2)
+        orbits_query(DR2)
 
 
 def test_semi_major_axis_of_a_circular_orbit_is_its_radius() -> None:

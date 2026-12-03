@@ -50,14 +50,14 @@ const datasetEn: Record<
 			"When a very massive star dies, it can collapse into a black hole: a body so dense that not even light escapes. On its own, it is invisible. But if it has a companion star, Gaia sees that star orbit around… nothing.\n\nWith DR4, Gaia’s family now counts 26 confirmed black holes, plus 29 candidates, 15 of which have an estimated mass and appear on the chart.",
 		sourceNote: "gaiadr4.bh_two_body_orbit, dark companion mass and parallax",
 	},
-	asteroid_positions: {
+	asteroid_orbits: {
 		label: "Where are they?",
 		helpText:
 			"When it scans the sky, Gaia does not only see distant stars: it also crosses hundreds of thousands of small bodies orbiting the Sun, as we do. Since they move from one observation to the next, Gaia can follow their path and work out their orbit.\n\nHere, seen from above and in motion, is one asteroid in ten, picked at random among the 276,714 whose position and speed Gaia DR4 gives. Most orbit in a wide belt between Mars and Jupiter, the faster the closer they are to the Sun. But some travel in groups: the Trojans go along with Jupiter, in two swarms, one ahead of it, the other behind, never catching up.",
 		sourceNote:
 			"gaiadr4 h_state_vector, two-body orbits computed on one date, ecliptic plane",
 	},
-	"asteroid_positions@dr3": {
+	"asteroid_orbits@dr3": {
 		label: "Where are they?",
 		helpText:
 			"When it scans the sky, Gaia does not only see distant stars: it also crosses hundreds of thousands of small bodies orbiting the Sun, as we do. Since they move from one observation to the next, Gaia can follow their path and work out their orbit.\n\nHere, seen from above and in motion, is one asteroid in ten, picked at random among the 154,659 whose position and speed Gaia DR3 gives. Most orbit in a wide belt between Mars and Jupiter, the faster the closer they are to the Sun. But some travel in groups: the Trojans go along with Jupiter, in two swarms, one ahead of it, the other behind, never catching up.",
