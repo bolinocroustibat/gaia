@@ -6,8 +6,10 @@ from pathlib import Path
 from typing import Any
 
 from gaia_export.archive import run_query
+from gaia_export.black_holes import fetch_confirmed_count
 from gaia_export.constants import (
     CREDIT,
+    DR3_BLACK_HOLES,
     EXOPLANET_CANDIDATES,
     LICENSE_ID,
     LICENSE_URL,
@@ -50,6 +52,13 @@ EXOPLANET_LABEL = (
 )
 
 
+BLACK_HOLE_LABEL = (
+    "trous noirs\n"
+    "(des étoiles mortes si denses que même la lumière n’en sort pas, "
+    "repérés par l’étoile qui tourne autour)"
+)
+
+
 def write_catalog_totals(
     path: Path,
     totals: dict[str, int],
@@ -60,6 +69,7 @@ def write_catalog_totals(
     bar_rows: list[dict[str, Any]],
     source: str,
     release: Release = DR3,
+    black_holes: int | None = None,
 ) -> None:
     payload = {
         **_meta(source=source, release=release),
@@ -99,6 +109,10 @@ def write_catalog_totals(
             },
         ],
     }
+    if black_holes is not None:
+        payload["rows"].append(
+            {"id": "black_holes", "label": BLACK_HOLE_LABEL, "count": black_holes}
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -298,6 +312,7 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
         binary_stars_total=binary_stars_total,
         bar_rows=object_rows,
         source=source,
+        black_holes=DR3_BLACK_HOLES,
     )
     write_galaxy_funnel(summary_dir / "galaxy_funnel.json", funnel, source=source)
 
@@ -366,6 +381,7 @@ def export_summary_live(summary_dir: Path, release: Release = DR4) -> dict[str, 
         ),
         source=source,
         release=release,
+        black_holes=fetch_confirmed_count(release),
     )
     write_galaxy_funnel(
         summary_dir / "galaxy_funnel.json", funnel, source=source, release=release

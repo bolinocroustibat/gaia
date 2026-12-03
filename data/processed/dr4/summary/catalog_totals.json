@@ -54,6 +54,11 @@
       "id": "exoplanet_candidates",
       "label": "exoplanètes candidates\n(des planètes qui tournent autour d’autres étoiles, repérées par leur effet sur leur étoile)",
       "count": 9595
+    },
+    {
+      "id": "black_holes",
+      "label": "trous noirs\n(des étoiles mortes si denses que même la lumière n’en sort pas, repérés par l’étoile qui tourne autour)",
+      "count": 26
     }
   ]
 }

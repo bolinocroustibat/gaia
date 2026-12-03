@@ -269,6 +269,13 @@ $effect(() => {
                   <circle cx="48" cy="32" r="9" fill="currentColor" opacity="0.85" />
                   <circle cx="80" cy="27" r="3.2" class="paper" />
                 </svg>
+              {:else if row.id === "black_holes"}
+                <svg class="mark" viewBox="0 0 96 64" aria-hidden="true">
+                  <ellipse cx="48" cy="32" rx="34" ry="12" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
+                  <circle cx="48" cy="32" r="11" fill="currentColor" opacity="0.18" />
+                  <circle cx="48" cy="32" r="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" />
+                  <circle cx="16" cy="36" r="3.6" class="paper" />
+                </svg>
               {/if}
             </div>
             <p class="label">{row.label}</p>
