@@ -2,13 +2,14 @@
 import { localeState } from "../i18n/locale.svelte"
 import { type MessageKey, t } from "../i18n/messages"
 
-type SwitchOption = { id: string; label: string }
+type SwitchOption = { id: string; label: string; year: number }
 
+/** In time order, read left to right like a timeline. */
 const RELEASES: SwitchOption[] = [
-	{ id: "dr4", label: "DR4" },
-	{ id: "dr3", label: "DR3" },
-	{ id: "dr2", label: "DR2" },
-	{ id: "dr1", label: "DR1" },
+	{ id: "dr1", label: "DR1", year: 2016 },
+	{ id: "dr2", label: "DR2", year: 2018 },
+	{ id: "dr3", label: "DR3", year: 2022 },
+	{ id: "dr4", label: "DR4", year: 2026 },
 ]
 
 let {
@@ -76,7 +77,9 @@ function tooltipText(
         if (tapped === option.id) tapped = null
       }}
     >
-      {option.label}
+      <span class="dot" aria-hidden="true"></span>
+      <span class="name">{option.label}</span>
+      <span class="year">{option.year}</span>
       {#if tip}
         <span class="tooltip" role="tooltip" id={tipId}>{tip}</span>
       {/if}
@@ -86,32 +89,82 @@ function tooltipText(
 
 <style>
   .release-switch {
+    --step: 4rem;
+    --dot: 0.7rem;
     position: relative;
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: repeat(4, var(--step));
     margin-top: 0.9rem;
-    border: 1px solid var(--line);
+  }
+
+  /* The timeline, from the first dot to the last. */
+  .release-switch::before {
+    content: "";
+    position: absolute;
+    top: calc(0.4rem + var(--dot) / 2);
+    left: calc(var(--step) / 2);
+    right: calc(var(--step) / 2);
+    height: 1px;
+    background: var(--line);
   }
 
   button {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
     margin: 0;
-    padding: 0.5rem 0.85rem;
+    padding: 0.4rem 0 0.3rem;
     border: none;
     background: transparent;
     color: var(--muted);
     font-family: var(--font-mono);
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+
+  .dot {
+    position: relative;
+    width: var(--dot);
+    height: var(--dot);
+    margin-bottom: 0.25rem;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    background: var(--bg);
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .name {
     font-size: 0.74rem;
     letter-spacing: 0.02em;
-    cursor: pointer;
-    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .year {
+    font-size: 0.66rem;
+    color: color-mix(in srgb, var(--muted) 75%, transparent);
   }
 
   button:hover:not([aria-disabled="true"]) {
     color: var(--paper);
   }
 
+  button:hover:not([aria-disabled="true"]) .dot {
+    border-color: var(--paper);
+  }
+
+  button:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   button.active {
-    background: var(--line);
     color: var(--accent);
+    cursor: default;
+  }
+
+  button.active .dot {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
   }
 
   button[aria-disabled="true"] {
@@ -119,8 +172,9 @@ function tooltipText(
     cursor: not-allowed;
   }
 
-  button + button {
-    border-left: 1px solid var(--line);
+  button[aria-disabled="true"] .dot {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--muted) 50%, transparent);
   }
 
   /* Anchored to the switch's left edge so it never overflows a narrow screen. */
