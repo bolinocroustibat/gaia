@@ -99,3 +99,12 @@ def test_resolved_pairs_alone_are_not_counted_as_binaries() -> None:
     }
     assert rows["binary_stars"] == 15
     assert rows["other_sources"] == 160 - 15 - 7 - 3
+
+
+def test_env_file_lines(tmp_path) -> None:
+    from gaia_export.archive import read_env_file
+
+    path = tmp_path / ".env"
+    path.write_text("# comment\nGAIA_USER=someone\n\nGAIA_PASSWORD='a=b!'\nbroken\n")
+    assert read_env_file(path) == {"GAIA_USER": "someone", "GAIA_PASSWORD": "a=b!"}
+    assert read_env_file(tmp_path / "missing") == {}

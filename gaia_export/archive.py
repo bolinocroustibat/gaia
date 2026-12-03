@@ -1,8 +1,9 @@
 """Single entry point for Gaia Archive ADQL jobs.
 
 Anonymous jobs share one queue of 50 jobs for every anonymous user, which fills up
-after a release. Set ``GAIA_USER`` and ``GAIA_PASSWORD`` (an ESA Cosmos account) to
-run jobs in your own queue.
+after a release. Set ``GAIA_USER`` and ``GAIA_PASSWORD`` (an ESA Cosmos account),
+in the environment or in the repository's ``.env`` file, to run jobs in your own
+queue.
 """
 
 import os
@@ -13,6 +14,7 @@ from typing import Any
 _DONE = {"COMPLETED", "ERROR", "ABORTED"}
 USER_ENV = "GAIA_USER"
 PASSWORD_ENV = "GAIA_PASSWORD"
+ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 # The archive resets connections under load, as on release day.
 LOGIN_ATTEMPTS = 4
 
@@ -23,13 +25,28 @@ class ArchiveError(RuntimeError):
     """The Gaia Archive rejected a job or could not be reached."""
 
 
+def read_env_file(path: Path) -> dict[str, str]:
+    """``KEY=value`` lines of a .env file; blank lines and ``#`` comments skipped."""
+    if not path.is_file():
+        return {}
+    values: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip().strip("'\"")
+    return values
+
+
 def _login(gaia: Any) -> None:
     """Log in once per process when credentials are set in the environment."""
     global _logged_in
     if _logged_in:
         return
-    user = os.environ.get(USER_ENV)
-    password = os.environ.get(PASSWORD_ENV)
+    settings = {**read_env_file(ENV_FILE), **os.environ}
+    user = settings.get(USER_ENV)
+    password = settings.get(PASSWORD_ENV)
     if not user or not password:
         return
     for attempt in range(1, LOGIN_ATTEMPTS + 1):

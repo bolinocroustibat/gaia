@@ -15,7 +15,7 @@ wheels/
 node_modules/
 
 # Interrupted archive histogram; safe to delete
-data/processed/binned/*.partial.json
+data/processed/**/*.partial.json
 
 # Downloaded Gaia pre-release zip and extracted VOTable
 data/cache/
