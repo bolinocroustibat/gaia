@@ -75,96 +75,6 @@
     },
     {
       "id": "catalog_totals",
-      "release": "dr3",
-      "path": "dr3/summary/catalog_totals.json",
-      "tier": "A",
-      "format": "summary",
-      "label": "Surtout des étoiles",
-      "helpText": "Presque tout ce que Gaia a recensé, ce sont des étoiles. Le reste n’en représente qu’une infime fraction."
-    },
-    {
-      "id": "galaxy_funnel",
-      "release": "dr3",
-      "path": "dr3/summary/galaxy_funnel.json",
-      "tier": "A",
-      "format": "summary",
-      "label": "Que sait Gaia de ces millions de galaxies ?",
-      "helpText": "Pour une partie des presque 5 millions de galaxies probables que Gaia a recensées, Gaia peut estimer à quelle distance elles se trouvent. Pour certaines, elle peut mesurer aussi leur forme."
-    },
-    {
-      "id": "hr_diagram_bins",
-      "release": "dr3",
-      "path": "dr3/binned/hr_diagram_bins.json",
-      "tier": "B",
-      "format": "binned2d",
-      "label": "Trois familles d'étoiles",
-      "helpText": "En observant autant d'étoiles, voit-on des familles se dégager ?\n\nOui ! La plupart des objets repérés par Gaia sont des étoiles. Pour chacune, quand c'est possible, elle mesure une luminosité et une couleur. En les plaçant sur un diagramme, trois groupes nets apparaissent : trois grandes familles, qui correspondent à trois stades de la vie des étoiles.",
-      "sourceNote": "gaiadr3 absolute G magnitude for sources with a reliable parallax"
-    },
-    {
-      "id": "galaxy_distances",
-      "release": "dr3",
-      "path": "dr3/binned/galaxy_distances.json",
-      "tier": "B",
-      "format": "binned1d",
-      "label": "À quelle distance sont-elles ?",
-      "helpText": "Pour les 1 367 120 galaxies dont la distance est estimée. Plus la barre est à droite, plus leur lumière a été étirée vers le rouge par son long voyage jusqu’à nous.",
-      "count": 1367120,
-      "sourceNote": "redshift_ugc, distance parcourue par la lumière (Planck 2018)"
-    },
-    {
-      "id": "binary_periods",
-      "release": "dr3",
-      "path": "dr3/binned/binary_periods.json",
-      "tier": "B",
-      "format": "binned1d",
-      "label": "Comment Gaia les voit-elle tourner ?",
-      "helpText": "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la durée d’un tour : les tours courts quand une étoile passe devant l’autre et que la lumière baisse ; les tours moyens quand l’étoile s’approche puis s’éloigne de nous ; les tours longs quand elle se déplace de côté dans le ciel.\n\nParmi les 813 687 étoiles binaires probables qu’elle a repérées, Gaia a pu mesurer 442 043 orbites : ce sont celles du graphique. Les autres, elle ne les a pas encore observées assez longtemps pour voir un tour complet.",
-      "count": 442043,
-      "sourceNote": "gaiadr3.nss_two_body_orbit, période orbitale"
-    },
-    {
-      "id": "milky_way_space3d",
-      "release": "dr3",
-      "path": "dr3/points/milky_way_space3d.json",
-      "tier": "C",
-      "format": "columnar",
-      "label": "Notre Galaxie",
-      "count": 79999,
-      "tooltipFields": [
-        "source_id",
-        "x_gc",
-        "y_gc",
-        "z_gc",
-        "distance_pc",
-        "phot_g_mean_mag"
-      ],
-      "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets dont Gaia mesure bien la distance, presque tous à moins de 12 000 années-lumière, on voit la forme de la Voie lactée, notre galaxie, émerger."
-    },
-    {
-      "id": "asteroid_positions",
-      "release": "dr3",
-      "path": "dr3/binned/asteroid_positions.json",
-      "tier": "B",
-      "format": "binned2d",
-      "label": "Où sont-ils ?",
-      "helpText": "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle croise aussi des centaines de milliers de petits corps qui tournent autour du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia peut suivre leur trajet et calculer leur orbite.\n\nVoici, vus de dessus, les 154 710 astéroïdes dont Gaia DR3 donne la position et la vitesse, au 14 janvier 2016. La plupart tournent dans une large ceinture entre Mars et Jupiter. Mais certains voyagent en groupe : les Troyens partagent l’orbite de Jupiter, en deux essaims, l’un devant elle, l’autre derrière.",
-      "count": 154710,
-      "sourceNote": "gaiadr3 h_state_vector, orbites ramenées à une même date (problème à deux corps), plan de l’écliptique"
-    },
-    {
-      "id": "black_holes",
-      "release": "dr3",
-      "path": "dr3/points/black_holes.json",
-      "tier": "C",
-      "format": "columnar",
-      "label": "Des trous noirs",
-      "helpText": "Quand une étoile très massive meurt, elle peut s’effondrer en trou noir : un astre si dense que même la lumière n’en sort pas. Seul, il est invisible. Mais s’il a une étoile compagne, Gaia la voit tourner autour de… rien.\n\nGaia DR3 ne publiait pas de catalogue de trous noirs. Mais 2 d’entre eux, Gaia BH1 et BH2, ont été trouvés dans ses données par la suite. Ils sont placés ici avec la masse et la distance publiées à leur découverte, en 2023.",
-      "count": 2,
-      "sourceNote": "Gaia BH1 et BH2, El-Badry et al. 2023 (MNRAS)"
-    },
-    {
-      "id": "catalog_totals",
       "release": "dr4",
       "path": "dr4/summary/catalog_totals.json",
       "tier": "A",
@@ -235,13 +145,13 @@
     {
       "id": "asteroid_positions",
       "release": "dr4",
-      "path": "dr4/binned/asteroid_positions.json",
+      "path": "dr4/points/asteroid_orbits.json",
       "tier": "B",
-      "format": "binned2d",
+      "format": "orbits",
       "label": "Où sont-ils ?",
-      "helpText": "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle croise aussi des centaines de milliers de petits corps qui tournent autour du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia peut suivre leur trajet et calculer leur orbite.\n\nVoici, vus de dessus, les 276 820 astéroïdes dont Gaia DR4 donne la position et la vitesse, au 17 mai 2017. La plupart tournent dans une large ceinture entre Mars et Jupiter. Mais certains voyagent en groupe : les Troyens partagent l’orbite de Jupiter, en deux essaims, l’un devant elle, l’autre derrière.",
-      "count": 276820,
-      "sourceNote": "gaiadr4 h_state_vector, orbites ramenées à une même date (problème à deux corps), plan de l’écliptique"
+      "helpText": "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle croise aussi des centaines de milliers de petits corps qui tournent autour du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia peut suivre leur trajet et calculer leur orbite.\n\nVoici, vus de dessus et en mouvement, 25 000 des 276 714 astéroïdes dont Gaia DR4 donne la position et la vitesse, tirés au hasard. La plupart tournent dans une large ceinture entre Mars et Jupiter, d’autant plus vite qu’ils sont proches du Soleil. Mais certains voyagent en groupe : les Troyens accompagnent Jupiter, en deux essaims, l’un devant elle, l’autre derrière, sans jamais la rattraper.",
+      "count": 276714,
+      "sourceNote": "gaiadr4 h_state_vector, orbites à deux corps calculées à une même date, plan de l’écliptique"
     },
     {
       "id": "asteroid_types",
@@ -295,6 +205,96 @@
       "label": "Trois familles d'étoiles",
       "helpText": "En observant autant d'étoiles, voit-on des familles se dégager ?\n\nOui ! La plupart des objets repérés par Gaia sont des étoiles. Pour chacune, quand c'est possible, elle mesure une luminosité et une couleur. En les plaçant sur un diagramme, trois groupes nets apparaissent : trois grandes familles, qui correspondent à trois stades de la vie des étoiles.",
       "sourceNote": "gaiadr4 absolute G magnitude for sources with a reliable parallax"
+    },
+    {
+      "id": "catalog_totals",
+      "release": "dr3",
+      "path": "dr3/summary/catalog_totals.json",
+      "tier": "A",
+      "format": "summary",
+      "label": "Surtout des étoiles",
+      "helpText": "Presque tout ce que Gaia a recensé, ce sont des étoiles. Le reste n’en représente qu’une infime fraction."
+    },
+    {
+      "id": "galaxy_funnel",
+      "release": "dr3",
+      "path": "dr3/summary/galaxy_funnel.json",
+      "tier": "A",
+      "format": "summary",
+      "label": "Que sait Gaia de ces millions de galaxies ?",
+      "helpText": "Pour une partie des presque 5 millions de galaxies probables que Gaia a recensées, Gaia peut estimer à quelle distance elles se trouvent. Pour certaines, elle peut mesurer aussi leur forme."
+    },
+    {
+      "id": "hr_diagram_bins",
+      "release": "dr3",
+      "path": "dr3/binned/hr_diagram_bins.json",
+      "tier": "B",
+      "format": "binned2d",
+      "label": "Trois familles d'étoiles",
+      "helpText": "En observant autant d'étoiles, voit-on des familles se dégager ?\n\nOui ! La plupart des objets repérés par Gaia sont des étoiles. Pour chacune, quand c'est possible, elle mesure une luminosité et une couleur. En les plaçant sur un diagramme, trois groupes nets apparaissent : trois grandes familles, qui correspondent à trois stades de la vie des étoiles.",
+      "sourceNote": "gaiadr3 absolute G magnitude for sources with a reliable parallax"
+    },
+    {
+      "id": "galaxy_distances",
+      "release": "dr3",
+      "path": "dr3/binned/galaxy_distances.json",
+      "tier": "B",
+      "format": "binned1d",
+      "label": "À quelle distance sont-elles ?",
+      "helpText": "Pour les 1 367 120 galaxies dont la distance est estimée. Plus la barre est à droite, plus leur lumière a été étirée vers le rouge par son long voyage jusqu’à nous.",
+      "count": 1367120,
+      "sourceNote": "redshift_ugc, distance parcourue par la lumière (Planck 2018)"
+    },
+    {
+      "id": "binary_periods",
+      "release": "dr3",
+      "path": "dr3/binned/binary_periods.json",
+      "tier": "B",
+      "format": "binned1d",
+      "label": "Comment Gaia les voit-elle tourner ?",
+      "helpText": "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la durée d’un tour : les tours courts quand une étoile passe devant l’autre et que la lumière baisse ; les tours moyens quand l’étoile s’approche puis s’éloigne de nous ; les tours longs quand elle se déplace de côté dans le ciel.\n\nParmi les 813 687 étoiles binaires probables qu’elle a repérées, Gaia a pu mesurer 442 043 orbites : ce sont celles du graphique. Les autres, elle ne les a pas encore observées assez longtemps pour voir un tour complet.",
+      "count": 442043,
+      "sourceNote": "gaiadr3.nss_two_body_orbit, période orbitale"
+    },
+    {
+      "id": "milky_way_space3d",
+      "release": "dr3",
+      "path": "dr3/points/milky_way_space3d.json",
+      "tier": "C",
+      "format": "columnar",
+      "label": "Notre Galaxie",
+      "count": 79999,
+      "tooltipFields": [
+        "source_id",
+        "x_gc",
+        "y_gc",
+        "z_gc",
+        "distance_pc",
+        "phot_g_mean_mag"
+      ],
+      "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets dont Gaia mesure bien la distance, presque tous à moins de 12 000 années-lumière, on voit la forme de la Voie lactée, notre galaxie, émerger."
+    },
+    {
+      "id": "asteroid_positions",
+      "release": "dr3",
+      "path": "dr3/points/asteroid_orbits.json",
+      "tier": "B",
+      "format": "orbits",
+      "label": "Où sont-ils ?",
+      "helpText": "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle croise aussi des centaines de milliers de petits corps qui tournent autour du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia peut suivre leur trajet et calculer leur orbite.\n\nVoici, vus de dessus et en mouvement, 25 000 des 154 659 astéroïdes dont Gaia DR3 donne la position et la vitesse, tirés au hasard. La plupart tournent dans une large ceinture entre Mars et Jupiter, d’autant plus vite qu’ils sont proches du Soleil. Mais certains voyagent en groupe : les Troyens accompagnent Jupiter, en deux essaims, l’un devant elle, l’autre derrière, sans jamais la rattraper.",
+      "count": 154659,
+      "sourceNote": "gaiadr3 h_state_vector, orbites à deux corps calculées à une même date, plan de l’écliptique"
+    },
+    {
+      "id": "black_holes",
+      "release": "dr3",
+      "path": "dr3/points/black_holes.json",
+      "tier": "C",
+      "format": "columnar",
+      "label": "Des trous noirs",
+      "helpText": "Quand une étoile très massive meurt, elle peut s’effondrer en trou noir : un astre si dense que même la lumière n’en sort pas. Seul, il est invisible. Mais s’il a une étoile compagne, Gaia la voit tourner autour de… rien.\n\nGaia DR3 ne publiait pas de catalogue de trous noirs. Mais 2 d’entre eux, Gaia BH1 et BH2, ont été trouvés dans ses données par la suite. Ils sont placés ici avec la masse et la distance publiées à leur découverte, en 2023.",
+      "count": 2,
+      "sourceNote": "Gaia BH1 et BH2, El-Badry et al. 2023 (MNRAS)"
     },
     {
       "id": "giant_orbits",
