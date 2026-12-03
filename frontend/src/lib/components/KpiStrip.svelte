@@ -39,6 +39,14 @@ const ROW_ICON: Record<string, IconKind> = {
 	comets: "comet",
 }
 
+const SECTION: Record<string, string> = {
+	galaxy_candidates: "section-galaxies",
+	binary_stars: "section-binary_periods",
+	other_sources: "section-hr_diagram_bins",
+	exoplanet_candidates: "section-exoplanets",
+	black_holes: "section-black_holes",
+}
+
 const SOLAR_SYSTEM = new Set(["asteroids", "comets"])
 
 type Connector = { key: string; d: string; color: string }
@@ -176,6 +184,28 @@ $effect(() => {
 })
 </script>
 
+{#snippet content(count: number, text: string, icon: IconKind | undefined, color: string | undefined)}
+  <div class="figure" style:color={color}>
+    <p class="value">{formatCount(count, localeState.value)}</p>
+    {#if icon}
+      <ObjectIcon kind={icon} width={ICON_WIDTH} />
+    {/if}
+  </div>
+  <p class="label">{text}</p>
+{/snippet}
+
+{#snippet body(key: string, count: number, text: string, icon: IconKind | undefined, color?: string)}
+  {#if SECTION[key]}
+    <a class="body body-link" href="#{SECTION[key]}">
+      {@render content(count, text, icon, color)}
+    </a>
+  {:else}
+    <div class="body">
+      {@render content(count, text, icon, color)}
+    </div>
+  {/if}
+{/snippet}
+
 <div class="block">
   {#if totalRow}
     <div class="total">
@@ -235,29 +265,13 @@ $effect(() => {
       {#each segments as seg (seg.key)}
         <li data-legend={seg.key}>
           <span class="swatch" style:background={seg.color}></span>
-          <div class="body">
-            <div class="figure" style:color={seg.color}>
-              <p class="value">{formatCount(seg.count, localeState.value)}</p>
-              {#if SEG_ICON[seg.key]}
-                <ObjectIcon kind={SEG_ICON[seg.key]} width={ICON_WIDTH} />
-              {/if}
-            </div>
-            <p class="label">{seg.label}</p>
-          </div>
+          {@render body(seg.key, seg.count, seg.label, SEG_ICON[seg.key], seg.color)}
         </li>
       {/each}
       {#each extraRows as row (row.id)}
         <li class="extra">
           <span></span>
-          <div class="body">
-            <div class="figure">
-              <p class="value">{formatCount(row.count, localeState.value)}</p>
-              {#if row.id && ROW_ICON[row.id]}
-                <ObjectIcon kind={ROW_ICON[row.id]} width={ICON_WIDTH} />
-              {/if}
-            </div>
-            <p class="label">{row.label}</p>
-          </div>
+          {@render body(row.id ?? "", row.count, row.label, row.id ? ROW_ICON[row.id] : undefined)}
         </li>
       {/each}
     </ul>
@@ -406,6 +420,18 @@ $effect(() => {
     color: var(--accent);
   }
 
+
+  .body-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .body-link:hover,
+  .body-link:focus-visible {
+    opacity: 0.75;
+  }
 
   .label {
     margin: 0.55rem 0 0;

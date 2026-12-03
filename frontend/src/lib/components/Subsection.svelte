@@ -26,7 +26,7 @@ const paragraphs = $derived(
 
 <article aria-labelledby="subsection-{id}" class="subsection">
   <header>
-    <h3 id="subsection-{id}">{keepPunctuation(title)}</h3>
+    <h3 id="subsection-{id}"><a class="anchor" href="#subsection-{id}">{keepPunctuation(title)}</a></h3>
     {#if paragraphs.length}
       <div class="help">
         {#each paragraphs as paragraph}

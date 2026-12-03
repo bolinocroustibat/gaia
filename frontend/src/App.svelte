@@ -20,7 +20,14 @@ $effect(() => {
 	let cancelled = false
 	loadManifest()
 		.then((value) => {
-			if (!cancelled) manifest = value
+			if (cancelled) return
+			manifest = value
+			const target = decodeURIComponent(location.hash.slice(1))
+			if (target) {
+				requestAnimationFrame(() =>
+					document.getElementById(target)?.scrollIntoView(),
+				)
+			}
 		})
 		.catch(() => {
 			if (!cancelled) failed = true

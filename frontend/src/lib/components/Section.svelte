@@ -35,10 +35,10 @@ const paragraphs = $derived(
     {#if icon}
       <div class="heading">
         <ObjectIcon kind={icon} width="clamp(2.6rem, 5vw, 3.6rem)" />
-        <h2 id="section-{id}">{keepPunctuation(title)}</h2>
+        <h2 id="section-{id}"><a class="anchor" href="#section-{id}">{keepPunctuation(title)}</a></h2>
       </div>
     {:else}
-      <h2 id="section-{id}">{keepPunctuation(title)}</h2>
+      <h2 id="section-{id}"><a class="anchor" href="#section-{id}">{keepPunctuation(title)}</a></h2>
     {/if}
     <div class="help">
       {#each paragraphs as paragraph}
