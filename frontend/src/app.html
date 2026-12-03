@@ -5,6 +5,15 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#0c0c0c" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P9XC6BSF"></script>
+		<script>
+			window.dataLayer = window.dataLayer || []
+			function gtag() {
+				// biome-ignore lint/complexity/noArguments: Google reads the arguments object, not an array
+				dataLayer.push(arguments)
+			}
+			gtag("js", new Date())
+		</script>
 		%sveltekit.head%
 	</head>
 	<body>
