@@ -11,6 +11,7 @@ export type StoryPanel = {
 	titleKey?: MessageKey
 }
 
+/** Charts under one title and one release switch for the whole section. */
 export type StoryGroup = {
 	type: "group"
 	id: string
@@ -19,21 +20,13 @@ export type StoryGroup = {
 		| "sectionBinaries"
 		| "sectionEuclid"
 		| "sectionAsteroids"
+		| "sectionExoplanets"
 	icon?: IconKind
+	helpKey?: MessageKey
 	children: Omit<StoryPanel, "type">[]
 }
 
-/** Gaia charts that follow one release switch for the whole section. */
-export type StoryCompare = {
-	type: "compare"
-	id: string
-	titleKey: "sectionExoplanets"
-	icon?: IconKind
-	helpKey: MessageKey
-	children: Omit<StoryPanel, "type">[]
-}
-
-export type StoryItem = StoryPanel | StoryGroup | StoryCompare
+export type StoryItem = StoryPanel | StoryGroup
 
 export const storyItems: StoryItem[] = [
 	{ type: "panel", id: "catalog_totals", kind: "kpi" },
@@ -56,7 +49,7 @@ export const storyItems: StoryItem[] = [
 	},
 	{ type: "panel", id: "hr_diagram_bins", kind: "hr", icon: "star" },
 	{
-		type: "compare",
+		type: "group",
 		id: "exoplanets",
 		titleKey: "sectionExoplanets",
 		icon: "exoplanet",
@@ -96,8 +89,8 @@ export const storyItems: StoryItem[] = [
 ]
 
 /**
- * Why a chart has no data in a release, shown on its greyed-out button. A
- * release left out keeps the generic "no data" text.
+ * Why a chart has no data in a release, shown on its greyed-out button or in
+ * its place. A release left out keeps the generic "no data" text.
  */
 export const MISSING_HINTS: Record<
 	string,

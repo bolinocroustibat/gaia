@@ -9,8 +9,8 @@ import Subsection from "#lib/components/Subsection.svelte"
 import { formatDate } from "#lib/format.ts"
 import { localizedDataset } from "#lib/i18n/data.ts"
 import { localeState } from "#lib/i18n/locale.svelte.ts"
-import { footerLinks, t } from "#lib/i18n/messages.ts"
-import { MISSING_HINTS, type StoryCompare, storyItems } from "#lib/sections.ts"
+import { footerLinks, type MessageKey, t } from "#lib/i18n/messages.ts"
+import { MISSING_HINTS, type StoryGroup, storyItems } from "#lib/sections.ts"
 import type { DatasetMeta, ReleaseId } from "#lib/types.ts"
 import type { PageProps } from "./$types"
 
@@ -52,15 +52,35 @@ function choose(id: string, release: string): void {
 }
 
 // Section-wide switch: a release is available once one of its charts is.
-function compareReleases(item: StoryCompare): ReleaseId[] {
+function groupReleases(item: StoryGroup): ReleaseId[] {
 	return [...new Set(item.children.flatMap((child) => releasesOf(child.id)))]
 }
 
-function compareRelease(item: StoryCompare): string {
-	const available = compareReleases(item)
+function groupRelease(item: StoryGroup): ReleaseId | undefined {
+	const available = groupReleases(item)
 	const chosen = selected[item.id]
-	if (chosen && available.includes(chosen as ReleaseId)) return chosen
-	return available.includes("dr4") ? "dr4" : (available[0] ?? "dr4")
+	if (chosen && available.includes(chosen as ReleaseId))
+		return chosen as ReleaseId
+	return available.includes("dr4") ? "dr4" : available[0]
+}
+
+function groupCharts(item: StoryGroup, release: ReleaseId | undefined) {
+	return item.children.flatMap((child) => {
+		const list = variants.get(child.id) ?? []
+		if (!list.length) return []
+		const meta = release
+			? list.find((dataset) => dataset.release === release)
+			: list[0]
+		return [{ child, meta, label: meta ?? list[0] }]
+	})
+}
+
+function hintText(release: string, key: MessageKey | undefined): string {
+	if (key) return t(localeState.value, key)
+	return t(localeState.value, "releaseUnavailable").replace(
+		"{release}",
+		`Gaia ${release.toUpperCase()}`,
+	)
 }
 
 function missingHints(id: string): Record<string, string> {
@@ -69,6 +89,25 @@ function missingHints(id: string): Record<string, string> {
 			key ? [[release, t(localeState.value, key)]] : [],
 		),
 	)
+}
+
+// A section's own hint, or the one all its charts give for that release.
+function groupHints(item: StoryGroup): Record<string, string> {
+	const own = missingHints(item.id)
+	const releases = new Set(
+		item.children.flatMap((child) =>
+			Object.keys(MISSING_HINTS[child.id] ?? {}),
+		),
+	)
+	for (const release of releases) {
+		if (own[release]) continue
+		const keys = new Set(
+			item.children.map((child) => MISSING_HINTS[child.id]?.[release]),
+		)
+		const [key] = keys
+		if (keys.size === 1 && key) own[release] = t(localeState.value, key)
+	}
+	return own
 }
 </script>
 
@@ -125,64 +164,52 @@ function missingHints(id: string): Record<string, string> {
             <StoryPanel kind={item.kind} path={meta.path} />
           </Section>
         {/if}
-      {:else if item.type === "compare"}
-        {@const release = compareRelease(item)}
-        {@const children = item.children.flatMap((child) => {
-          const meta = (variants.get(child.id) ?? []).find(
-            (dataset) => dataset.release === release,
-          )
-          return meta ? [{ child, meta }] : []
-        })}
-        {#if children.length}
-          <Section
-            id={item.id}
-            title={t(localeState.value, item.titleKey)}
-            help={t(localeState.value, item.helpKey)}
-            icon={item.icon}
-          >
-            {#snippet controls()}
+      {:else}
+        {@const release = groupRelease(item)}
+        {@const charts = groupCharts(item, release)}
+        {#if charts.length}
+          {#snippet groupControls()}
+            {#if release}
               <ReleaseSwitch
-                available={compareReleases(item)}
+                available={groupReleases(item)}
                 value={release}
-                missingHints={missingHints(item.id)}
+                missingHints={groupHints(item)}
                 onchange={(next) => choose(item.id, next)}
               />
-            {/snippet}
-            <div class="views">
-              {#each children as { child, meta } (child.id)}
-                {@const copy = localizedDataset(localeState.value, meta)}
-                <Subsection id={child.id} title={copy.label} help={copy.helpText}>
-                  <StoryPanel
-                    kind={child.kind}
-                    path={meta.path}
-                    comparePath={meta.comparePath}
-                  />
-                </Subsection>
-              {/each}
-            </div>
-          </Section>
-        {/if}
-      {:else}
-        {@const children = item.children.filter((child) => variants.has(child.id))}
-        {#if children.length}
-          <SectionGroup
-            id={item.id}
-            title={t(localeState.value, item.titleKey)}
-            icon={item.icon}
-          >
-            {#each children as child (child.id)}
-              {@const meta = pick(child.id)}
-              {#if meta}
-                {@const copy = localizedDataset(localeState.value, meta)}
-                <Subsection id={child.id} title={copy.label} help={copy.helpText}>
-                  {#snippet controls()}
-                    {@render releaseControls(child.id, meta)}
-                  {/snippet}
-                  <StoryPanel kind={child.kind} path={meta.path} />
-                </Subsection>
-              {/if}
+            {/if}
+          {/snippet}
+          {#snippet chartList()}
+            {#each charts as { child, meta, label } (child.id)}
+              {@const copy = localizedDataset(localeState.value, label)}
+              <Subsection id={child.id} title={copy.label} help={meta ? copy.helpText : ""}>
+                {#if meta}
+                  <StoryPanel kind={child.kind} path={meta.path} comparePath={meta.comparePath} />
+                {:else if release}
+                  <p class="missing">{hintText(release, MISSING_HINTS[child.id]?.[release])}</p>
+                {/if}
+              </Subsection>
             {/each}
-          </SectionGroup>
+          {/snippet}
+          {#if item.helpKey}
+            <Section
+              id={item.id}
+              title={t(localeState.value, item.titleKey)}
+              help={t(localeState.value, item.helpKey)}
+              icon={item.icon}
+              controls={groupControls}
+            >
+              <div class="views">{@render chartList()}</div>
+            </Section>
+          {:else}
+            <SectionGroup
+              id={item.id}
+              title={t(localeState.value, item.titleKey)}
+              icon={item.icon}
+              controls={groupControls}
+            >
+              {@render chartList()}
+            </SectionGroup>
+          {/if}
         {/if}
       {/if}
     {/each}
@@ -303,6 +330,15 @@ function missingHints(id: string): Record<string, string> {
     color: var(--muted);
     font-family: var(--font-mono);
     letter-spacing: 0.02em;
+  }
+
+  .missing {
+    margin: 0;
+    max-width: 28rem;
+    padding: 1rem 1.1rem;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    line-height: 1.45;
   }
 
   .views {

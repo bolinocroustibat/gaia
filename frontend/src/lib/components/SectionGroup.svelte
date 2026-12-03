@@ -8,11 +8,13 @@ let {
 	id,
 	title,
 	icon,
+	controls,
 	children,
 }: {
 	id: string
 	title: string
 	icon?: IconKind
+	controls?: Snippet
 	children: Snippet
 } = $props()
 </script>
@@ -27,6 +29,7 @@ let {
     {:else}
       <h2 id="section-{id}"><a class="anchor" href="#section-{id}">{keepPunctuation(title)}</a></h2>
     {/if}
+    {@render controls?.()}
   </header>
   <div class="subsections">
     {@render children()}
@@ -51,6 +54,11 @@ let {
   .subsections {
     display: grid;
     gap: clamp(2.75rem, 6vw, 4.5rem);
+  }
+
+  header {
+    display: grid;
+    gap: 1.25rem;
   }
 
   .heading {
