@@ -9,7 +9,7 @@ Instructions for humans and automated agents working in this repository. Prefer 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
-uv sync --all-groups
+uv sync
 ```
 
 - Use **uv only** for Python (`uv sync`, `uv run …`). Do not use `pip install`.
@@ -17,17 +17,19 @@ uv sync --all-groups
 
 ## Before every commit
 
-Always lint and format **both** Python and the frontend before creating a commit, even if the change looks clean or only touches one language. CI fails if Ruff or Biome would still reformat a file.
+Always lint and format **both** Python and the frontend before creating a commit, even if the change looks clean or only touches one language. CI fails if Ruff or Biome would still reformat a file, or if ty finds a type error.
 
-Fix first, then confirm the same checks as CI pass. Do not commit with remaining lint errors or unformatted files.
+Fix first, then confirm the same checks as CI pass. Do not commit with remaining lint errors, type errors, failing tests or unformatted files.
 
-### Python (Ruff, repo root)
+### Python (repo root)
 
 ```bash
 uv run ruff check --fix .
 uv run ruff format .
 uv run ruff check .
 uv run ruff format --check .
+uv run ty check
+uv run pytest
 ```
 
 ### Frontend (Biome, `frontend/`)

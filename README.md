@@ -1,72 +1,121 @@
 # What has the Gaia space telescope seen?
 
-A dataviz site comparing the Gaia DR1 to DR4 catalogues, with the export tooling and notebooks behind it.
+A dataviz site comparing the four Gaia catalogues (DR1 to DR4), and the Python tooling that turns the Gaia Archive into the small JSON files the site reads.
 
-Contributor and agent notes: [AGENTS.md](AGENTS.md).
+Contributor and agent notes, including the checks to run before a commit: [AGENTS.md](AGENTS.md).
 
 ## 🚀 Setup
 
 ```bash
-uv sync --all-groups          # Python (uv only)
+uv sync                       # Python tooling (use uv only, never pip)
 cd frontend && bun install    # site
-cp .env.example .env          # then fill GAIA_USER and GAIA_PASSWORD
+cp .env.example .env          # then fill in GAIA_USER and GAIA_PASSWORD
 ```
 
-`.env` holds an [ESA Cosmos](https://gea.esac.esa.int/archive/) account (git ignores it). Exports then log in and get their own job queue: the anonymous one (50 jobs shared by everyone) stays full after a release. Environment variables take precedence over `.env`.
+**Gaia Archive account.** Exports query the [Gaia Archive](https://gea.esac.esa.int/archive/). Without an account, queries wait in a queue shared by every anonymous user, which stays full for days after a new release. With a free ESA Cosmos account in `.env`, they run in your own queue. Nothing else needs an account.
 
-## 🧹 Lint and format
+**Run the site.** `cd frontend && bun run dev`. The site reads the files in `data/processed/` directly, so you only need to export data again to change it.
 
-```bash
-uv run ruff check . && uv run ruff format --check .   # Python, repo root (notebooks/ excluded)
-cd frontend && bun run lint                           # Biome; bun run format to fix
-```
+## 📦 The data
 
-## 📦 Processed data
+### Where it comes from
 
-Start from [`data/processed/manifest.json`](data/processed/manifest.json): dataset index, French labels, licence.
+| Source | What we take | Access |
+|---|---|---|
+| Gaia DR1, DR2, DR3, DR4 | catalogue counts, star samples, orbits of binaries, black holes, planet candidates, asteroids | Gaia Archive (ADQL), account recommended |
+| NASA Exoplanet Archive | confirmed giant planets, to compare with Gaia's candidates | public TAP service |
+| Euclid DR1 | a comparison with Gaia DR3 on a few sky fields | NASA IRSA mirror, public |
+
+### What it looks like
+
+Every chart is one JSON file, small enough to load in a browser (15 MB at most, checked on export). There are four kinds:
+
+- **summary**: a handful of counts (catalogue totals, galaxy funnel);
+- **binned**: histograms counted in the archive or from a download (HR diagram, orbital periods, asteroid distances), so millions of sources fit in a few kilobytes;
+- **points**: a sample of sources, one row each, in a columnar layout (Milky Way, black holes, planet candidates);
+- **orbits**: two-body orbital elements that the page moves itself (asteroids).
 
 ```
 data/processed/
-  manifest.json
-  dr1/ … dr4/         one folder per Gaia catalogue: summary/, binned/, points/ (dr4/ also exoplanets/, companions/)
-  external/            data from outside Gaia: nasa/giant_orbits.json, euclid/crossmatch.json
+  manifest.json      index of every chart: file, release, French title and text, count, source
+  dr1/ … dr4/        one folder per Gaia catalogue: summary/, binned/, points/
+                     (dr4/ also has companions/ and exoplanets/ for the planet candidates)
+  external/          data from outside Gaia: nasa/, euclid/
+data/cache/          downloads kept between runs (Euclid fields, DR4 pre-release)
 ```
 
-Each Gaia dataset carries a `release` (`dr1` to `dr4`); external ones have none. The site shows a `DR4 | DR3 | DR2 | DR1` switch on each Gaia chart, opens on DR4, and enables a release when the manifest has an entry with that `id` and `release`. Button tooltips give the release date, or why there is no data.
+`manifest.json` is the entry point: the site finds every chart through it, and a chart missing from it is not shown. Texts are written in French in the export code; English versions live in the site.
 
-## 🔄 Regenerate
+### What each release has
 
-Code in [`gaia_export/exports/`](gaia_export/exports/), one module per catalogue.
+| Chart | DR4 | DR3 | DR2 | DR1 |
+|---|---|---|---|---|
+| Catalogue totals | ✓ | ✓ | ✓ | ✓ |
+| HR diagram | ✓ | ✓ | ✓ | no colours |
+| Milky Way sample | ✓ | ✓ | ✓ | TGAS stars only |
+| Galaxies (funnel, distances) | ✓ | ✓ | | |
+| Binary orbital periods | ✓ | ✓ | | |
+| Black holes | ✓ | BH1 and BH2 | | |
+| Planet candidates | ✓ | | | |
+| Asteroid orbits | ✓ | ✓ | | |
+| Asteroid types | ✓ | | | |
+
+Empty cells are not missing exports: that release has no such data.
+
+## 🔄 Regenerate the data
+
+All exports go through one script; the code is in [`gaia_export/exports/`](gaia_export/exports/), one module per catalogue.
 
 ```bash
-uv run scripts/export_processed.py                                   # DR3: rebuild manifest entries from files on disk
-uv run scripts/export_processed.py --fetch-gaia                      # DR3: download the charts again
-uv run scripts/export_processed.py --release dr4 --fetch-gaia        # DR4 charts and black holes
-uv run scripts/export_processed.py --release dr4 --fetch-companions  # DR4 exoplanet view
-uv run scripts/export_processed.py --release dr2 --fetch-gaia        # DR2: totals, HR diagram, Milky Way
-uv run scripts/export_processed.py --release dr1 --fetch-gaia        # DR1: totals, Milky Way (TGAS)
-uv run scripts/export_processed.py --fetch-exoplanets --fetch-euclid # external sources
+uv run python scripts/export_processed.py --release dr4 --fetch-gaia         # DR4 charts from the Gaia Archive
+uv run python scripts/export_processed.py --release dr4 --fetch-companions   # DR4 planet candidates
+uv run python scripts/export_processed.py --release dr3 --fetch-gaia         # same for DR3 (the default release)
+uv run python scripts/export_processed.py --release dr2 --fetch-gaia
+uv run python scripts/export_processed.py --release dr1 --fetch-gaia
+uv run python scripts/export_processed.py --fetch-exoplanets                 # NASA giant planets
+uv run python scripts/export_processed.py --fetch-euclid                     # Euclid × Gaia DR3
 ```
 
-Without `--fetch` nothing is downloaded and the manifest date (the footer's last data update) is kept. Each chart is a step that merges its own entries as soon as it is written; a failed step is reported and the others still run. Releases can be exported in any order. HR diagrams run about twenty archive jobs and resume from `*/binned/hr_diagram_bins.partial.json`.
+- **Without a `--fetch` option nothing is downloaded**: the manifest entries are rebuilt from the files on disk. Use this after changing a text or a label in the export code.
+- **Each chart is a separate step.** It writes its file and its manifest entries, then the next one runs. A failed step is reported and the others still run, so a broken query does not lose the rest.
+- **Releases are independent** and can be exported in any order.
+- **Long exports resume.** The HR diagrams count stars in about twenty archive jobs and save progress in `*/binned/hr_diagram_bins.partial.json`; Euclid fields are cached in `data/cache/euclid/`.
+- `scripts/fetch_qso_pure_subsample.py` downloads the purer DR3 quasar list (about 1.9 million sources, 95% purity), whose count appears in the totals.
 
-## 🌌 Releases
+## 🧮 Choices made in the data
 
-- **DR4**: catalogue totals, galaxy funnel and distances, binary periods, black holes (`bh_two_body_orbit`), Milky Way, HR diagram. Columns checked in TAP_SCHEMA (2 Dec 2026): `nss_solution_type` is now `solution_type` (pulsating stars and variability-induced movers left out of the binary chart), `non_single_star` moved to `all_source_flags`, FLAME masses and radii are in `ap_xp`. DR4 source ids differ from DR3: match them with `gaiadr4.dr3_neighbourhood`.
-- **DR3**: same charts except black holes, where the DR3 view shows Gaia BH1 and BH2 with their discovery values (El-Badry et al. 2023). The disk star sample is DR3 only (no chart uses it).
-- **DR2**: catalogue total with the 556,869 Gaia-CRF2 reference quasars (`aux_allwise_agn_gdr2_cross_id` ∪ `aux_iers_gdr2_cross_id`), HR diagram, Milky Way. No non-single stars, galaxy or quasar candidates, exoplanets or black holes: those charts keep DR2 greyed out.
-- **DR1**: catalogue total with the 2,191 ICRF2 reference quasars (`aux_qso_icrf2_match`), and a Milky Way sample from the two million TGAS stars (`tgas_source`, the only DR1 parallaxes). No colours, so no HR diagram: every other chart keeps DR1 greyed out.
+Some charts are not straight copies of a Gaia table. What to know before changing them:
 
-## 🪐 Exoplanets
+- **Binary stars** count the stars whose orbital motion Gaia detected (`non_single_star` bits 0 to 2). DR4's new bit for pairs seen apart is left out, so DR3 and DR4 count the same thing.
+- **Planet distances** come from Kepler's third law, with the host star's mass from `nss_masses` or, for transits, from FLAME. Transit radii come from the transit depth and the host radius.
+- **Asteroid orbits.** Gaia gives each asteroid's position and speed at its own date. The export turns them into two-body orbits on one common date, in the plane of the ecliptic, and keeps one asteroid in ten at random; the page moves them with Kepler's equation.
+- **Asteroid types.** DR4 sorts asteroids into 33 unnamed classes by the shape of their spectrum. We grouped them into four types (rocky S, carbon-rich C, in-between X, basaltic V from Vesta) from each class's median spectrum. This grouping is ours, not Gaia's; the reasoning is in [`gaia_export/asteroids.py`](gaia_export/asteroids.py).
+- **Euclid** matches are "sure" when one Euclid object sits within 1″ of the Gaia source, the Euclid pipeline linked the two, and their brightnesses agree within one magnitude. The section stays hidden until `external/euclid/crossmatch.json` exists.
+- **DR4 tables differ from DR3**: some columns moved (`non_single_star` is in `all_source_flags`, FLAME is in `ap_xp`) and source ids changed (match them with `gaiadr4.dr3_neighbourhood`). Each query is listed for a release in [`gaia_export/release.py`](gaia_export/release.py) only once its columns were checked.
 
-One `DR4 | NASA` switch for the section. Both views open on distance to the star, on the same axis: NASA confirmed giant planets, or Gaia DR4 candidates from the orbit, transit and radial-velocity tables (`--fetch-companions`, which also writes the along-scan series of the June 2026 pre-release). DR4 adds orbital period by detection method and transit radius. Distances come from Kepler's third law with the host mass (`m1` in `nss_masses`, or FLAME in `ap_xp` for transits), radii from the transit depth and the host radius.
+## 🧪 Tests
 
-## 🔭 Euclid
+```bash
+uv run pytest
+```
 
-`--fetch-euclid` compares Euclid DR1 with Gaia DR3 where both looked, from the NASA IRSA mirror (`euclid_dr1_mer_catalogue_wide_survey`, `euclid_dr1_phz_classification_wide`, `gaia_dr3_source`). Up to 32 fields of 0.2° fully inside the Wide Survey, over four bands of galactic latitude. A match is sure when exactly one Euclid object sits within 1″ of the Gaia source (moved to the Euclid epoch), the Euclid pipeline linked it (`gaia_id`, 0.3″) and G and I_E differ by less than one magnitude. Field results are cached in `data/cache/euclid/`. The section stays hidden until `external/euclid/crossmatch.json` exists.
+The tests cover the Python export only: that each query reads the right tables for its release and is refused on a release it was not checked for, the derived numbers (orbit propagation, planet distances, Euclid matches…), and that an offline rebuild gives back the published manifest. None of them calls the Gaia Archive, NASA or Euclid, so they run without an account or a network, in about a second. The site has no tests; Biome, svelte-check and the build check it.
 
-Credit: ESA Euclid/Euclid Consortium/NASA/DR1-2026, [doi:10.57780/esa-d079c51](https://doi.org/10.57780/esa-d079c51) (CC BY-NC 3.0 IGO).
+## 🤝 Contributing
 
-## 📜 Licence
+Before a commit, fix and check both languages; CI fails on anything left over.
 
-[CC BY-NC 3.0 IGO](https://www.cosmos.esa.int/web/gaia-users/license) — Credit: ESA, Gaia DPAC.
+```bash
+uv run ruff check --fix . && uv run ruff format .   # Python: lint and format
+uv run ty check                                    # Python: types
+uv run pytest                                      # Python: tests
+cd frontend && bun run format                      # site: lint and format (Biome)
+```
+
+More conventions for contributors and agents are in [AGENTS.md](AGENTS.md).
+
+## 📜 Licence and credits
+
+Gaia data: [CC BY-NC 3.0 IGO](https://www.cosmos.esa.int/web/gaia-users/license), credit ESA, Gaia DPAC.
+Euclid data: ESA Euclid/Euclid Consortium/NASA/DR1-2026, [doi:10.57780/esa-d079c51](https://doi.org/10.57780/esa-d079c51), CC BY-NC 3.0 IGO.
+Exoplanets: NASA Exoplanet Archive.

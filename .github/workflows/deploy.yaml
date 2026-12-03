@@ -54,7 +54,7 @@ jobs:
           python-version: "3.14"
 
       - name: Install Python dependencies
-        run: uv sync --all-groups
+        run: uv sync
 
       - name: Lint and format Python and sort imports
         # ruff check . : check linting, including import sorting, without fixing (to fix, use --fix)
