@@ -4,7 +4,7 @@ export const messages = {
 	fr: {
 		siteTitle: "Qu’a vu le télescope spatial Gaia ?",
 		siteIntro1:
-			"Depuis 2013, le télescope Gaia tourne autour de la Terre pour accomplir la plus grande mission de cartographie de l’histoire de l’humanité. Comme tous les explorateurs avant elle, elle répond à une envie très ancienne : dresser la carte de notre voisinage, de l’univers, à une échelle que personne n’avait encore atteinte avant.",
+			"Depuis 2013, le télescope Gaia tourne autour de la Terre pour accomplir la plus grande mission de cartographie de l’histoire de l’humanité. Comme tous les explorateurs avant elle, elle répond à une envie très ancienne : dresser la carte de notre voisinage à une échelle que personne n’avait encore atteinte avant.",
 		siteIntro2:
 			"Ses mesures sont publiques. Avec Gaia DR4, publiée le 2\u00a0décembre 2026, le télescope livre sa plus grande moisson : plus de 2\u00a0milliards d’objets, suivis pendant plus de cinq ans. Voici ce qu’on\u00a0y découvre.",
 		siteHeroAlt:
@@ -135,7 +135,7 @@ export const messages = {
 	en: {
 		siteTitle: "What has the Gaia space telescope seen?",
 		siteIntro1:
-			"Since 2013, the Gaia telescope has orbited Earth to carry out the greatest mapping mission in human history. Like all explorers before it, it answers an old drive: to map our cosmic neighborhood and the universe at a scale no one had reached before.",
+			"Since 2013, the Gaia telescope has orbited Earth to carry out the greatest mapping mission in human history. Like all explorers before it, it answers an old drive: to map our cosmic neighborhood at a scale no one had reached before.",
 		siteIntro2:
 			"Its measurements are public. With Gaia DR4, published on 2\u00a0December 2026, the telescope delivers its biggest harvest yet: more than 2\u00a0billion objects, followed for more than five years. Here is what we discover in it.",
 		siteHeroAlt:
