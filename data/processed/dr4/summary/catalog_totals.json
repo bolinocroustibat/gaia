@@ -59,6 +59,16 @@
       "id": "black_holes",
       "label": "trous noirs\n(des étoiles mortes si denses que même la lumière n’en sort pas, repérés par l’étoile qui tourne autour)",
       "count": 26
+    },
+    {
+      "id": "asteroids",
+      "label": "astéroïdes\n(des petits corps rocheux qui tournent autour du Soleil, dont Gaia a mesuré la trajectoire)",
+      "count": 436195
+    },
+    {
+      "id": "comets",
+      "label": "comètes\n(des corps de glace et de poussière venus des confins du Système solaire)",
+      "count": 314
     }
   ]
 }

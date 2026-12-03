@@ -30,6 +30,11 @@
       "id": "qso_reference",
       "label": "quasars de référence\n(des quasars très lointains dont Gaia mesure la position, pour fixer un repère immobile dans le ciel)",
       "count": 556869
+    },
+    {
+      "id": "asteroids",
+      "label": "astéroïdes\n(des petits corps rocheux qui tournent autour du Soleil, dont Gaia a mesuré la trajectoire)",
+      "count": 14099
     }
   ]
 }
