@@ -76,7 +76,8 @@ export const messages = {
 		exoplanetsDr3Hint:
 			"Pas de version Gaia DR3 : elle ne reposait que sur 34 mois d’observations, trop peu pour voir une planète lointaine faire un tour complet autour de son étoile. Elle n’avait publié que près de 300 candidates.",
 		planetMass: "{mass} masses de Jupiter",
-		planetTransit: "La planète passe devant son étoile et la lumière baisse",
+		planetTransit:
+			"La planète passe devant son étoile et la lumière baisse (transit)",
 		planetTransitName: "Lumière qui baisse",
 		planetCountAxis: "Nombre de planètes",
 		bhDistanceAxis: "Distance (années-lumière)",
@@ -124,10 +125,12 @@ export const messages = {
 			"0,2 veut dire que la lumière est étirée d'un cinquième. La foule lointaine est celle que Gaia arrive encore à situer, pas un recensement de l'Univers.",
 		binaryPeriodAxis: "Durée d’un tour",
 		binaryCountAxis: "Nombre d’orbites",
-		binaryEclipse: "Une étoile passe devant l’autre et la lumière baisse",
-		binarySpectrum: "L’étoile s’approche puis s’éloigne de nous",
+		binaryEclipse:
+			"Une étoile passe devant l’autre et la lumière baisse (éclipse)",
+		binarySpectrum:
+			"L’étoile s’approche puis s’éloigne de nous (spectroscopie)",
 		binaryBoth: "Plusieurs de ces signes à la fois",
-		binaryPosition: "L’étoile se déplace de côté dans le ciel",
+		binaryPosition: "L’étoile se déplace de côté dans le ciel (astrométrie)",
 		binaryEclipseName: "Lumière qui baisse",
 		binarySpectrumName: "Approche et éloignement",
 		binaryBothName: "Plusieurs signes",
@@ -207,7 +210,8 @@ export const messages = {
 		exoplanetsDr3Hint:
 			"No Gaia DR3 version: it rested on only 34 months of observations, too few to see a distant planet go once around its star. It published only about 300 candidates.",
 		planetMass: "{mass} Jupiter masses",
-		planetTransit: "The planet passes in front of its star and the light dips",
+		planetTransit:
+			"The planet passes in front of its star and the light dips (transit)",
 		planetTransitName: "Light dip",
 		planetCountAxis: "Number of planets",
 		bhDistanceAxis: "Distance (light-years)",
@@ -254,10 +258,12 @@ export const messages = {
 			"0.2 means the light is stretched by a fifth. The distant crowd is the one Gaia can still place, not a census of the Universe.",
 		binaryPeriodAxis: "Time for one orbit",
 		binaryCountAxis: "Number of orbits",
-		binaryEclipse: "One star passes in front of the other and the light dips",
-		binarySpectrum: "The star moves toward and then away from us",
+		binaryEclipse:
+			"One star passes in front of the other and the light dips (eclipse)",
+		binarySpectrum:
+			"The star moves toward and then away from us (spectroscopy)",
 		binaryBoth: "Several of these signs at once",
-		binaryPosition: "The star shifts sideways across the sky",
+		binaryPosition: "The star shifts sideways across the sky (astrometry)",
 		binaryEclipseName: "Light dip",
 		binarySpectrumName: "Toward and away",
 		binaryBothName: "Several signs",
