@@ -133,6 +133,7 @@ $effect(() => {
             title={copy.label}
             help={copy.helpText}
             caption={item.caption}
+            icon={item.icon}
           >
             {#snippet controls()}
               {@render releaseControls(item.id, meta)}
@@ -150,6 +151,7 @@ $effect(() => {
             id={item.id}
             title={t(localeState.value, item.titleKey)}
             help={t(localeState.value, item.helpKey)}
+            icon={item.icon}
           >
             {#snippet controls()}
               <ReleaseSwitch
@@ -180,7 +182,11 @@ $effect(() => {
       {:else}
         {@const children = item.children.filter((child) => variants.has(child.id))}
         {#if children.length}
-          <SectionGroup id={item.id} title={t(localeState.value, item.titleKey)}>
+          <SectionGroup
+            id={item.id}
+            title={t(localeState.value, item.titleKey)}
+            icon={item.icon}
+          >
             {#each children as child (child.id)}
               {@const meta = pick(child.id)}
               {#if meta}

@@ -1,21 +1,32 @@
 <script lang="ts">
 import type { Snippet } from "svelte"
 import { keepPunctuation } from "../format"
+import type { IconKind } from "./ObjectIcon.svelte"
+import ObjectIcon from "./ObjectIcon.svelte"
 
 let {
 	id,
 	title,
+	icon,
 	children,
 }: {
 	id: string
 	title: string
+	icon?: IconKind
 	children: Snippet
 } = $props()
 </script>
 
 <section aria-labelledby="section-{id}" class="group">
   <header>
-    <h2 id="section-{id}">{keepPunctuation(title)}</h2>
+    {#if icon}
+      <div class="heading">
+        <ObjectIcon kind={icon} width="clamp(2.6rem, 5vw, 3.6rem)" />
+        <h2 id="section-{id}">{keepPunctuation(title)}</h2>
+      </div>
+    {:else}
+      <h2 id="section-{id}">{keepPunctuation(title)}</h2>
+    {/if}
   </header>
   <div class="subsections">
     {@render children()}
@@ -40,5 +51,15 @@ let {
   .subsections {
     display: grid;
     gap: clamp(2.75rem, 6vw, 4.5rem);
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.7rem, 2vw, 1.1rem);
+  }
+
+  .heading h2 {
+    margin-bottom: 0;
   }
 </style>

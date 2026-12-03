@@ -3,6 +3,7 @@ import { formatCount } from "../format"
 import { localeState } from "../i18n/locale.svelte"
 import { t } from "../i18n/messages"
 import type { CountRow } from "../types"
+import ObjectIcon, { type IconKind } from "./ObjectIcon.svelte"
 
 let { rows, barRows = [] }: { rows: CountRow[]; barRows?: CountRow[] } =
 	$props()
@@ -19,6 +20,18 @@ const SWATCH: Record<string, string> = {
 	qso_candidates: "var(--kpi-qso)",
 	binary_stars: "var(--kpi-binary)",
 	other_sources: "var(--kpi-other)",
+}
+
+const ICON_WIDTH = "clamp(3rem, 9vw, 5.6rem)"
+const SEG_ICON: Record<string, IconKind> = {
+	galaxy_candidates: "galaxy",
+	qso_candidates: "qso",
+	binary_stars: "binary",
+	other_sources: "star",
+}
+const ROW_ICON: Record<string, IconKind> = {
+	exoplanet_candidates: "exoplanet",
+	black_holes: "blackhole",
 }
 
 type Connector = { key: string; d: string; color: string }
@@ -213,44 +226,8 @@ $effect(() => {
           <div class="body">
             <div class="figure" style:color={seg.color}>
               <p class="value">{formatCount(seg.count, localeState.value)}</p>
-              {#if seg.key === "galaxy_candidates"}
-                <svg class="mark" viewBox="0 0 96 64" aria-hidden="true">
-                  <ellipse cx="48" cy="32" rx="34" ry="16" fill="currentColor" opacity="0.12" transform="rotate(-28 48 32)" />
-                  <path d="M50 30c10-8 22-8 30-2 6 5 8 12 4 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-                  <path d="M46 34C36 42 24 42 16 36c-6-5-8-12-4-16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-                  <ellipse cx="48" cy="32" rx="6.5" ry="4" fill="currentColor" transform="rotate(-28 48 32)" />
-                  <circle cx="78" cy="22" r="1" fill="currentColor" />
-                  <circle cx="18" cy="44" r="1" fill="currentColor" />
-                  <circle cx="72" cy="46" r="0.8" fill="currentColor" opacity="0.65" />
-                </svg>
-              {:else if seg.key === "qso_candidates"}
-                <svg class="mark" viewBox="0 0 96 64" aria-hidden="true">
-                  <circle cx="48" cy="32" r="22" fill="currentColor" opacity="0.08" />
-                  <circle cx="48" cy="32" r="7" fill="currentColor" />
-                  <path d="M48 32 L8 20 M48 32 L88 20 M48 32 L8 44 M48 32 L88 44" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
-                </svg>
-              {:else if seg.key === "binary_stars"}
-                <svg class="mark" viewBox="0 0 96 64" aria-hidden="true">
-                  <ellipse cx="48" cy="34" rx="32" ry="15" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" transform="rotate(-18 48 34)" />
-                  <circle cx="34" cy="38" r="10" class="paper" />
-                  <circle cx="64" cy="28" r="6" fill="currentColor" />
-                </svg>
-              {:else if seg.key === "other_sources"}
-                <svg class="mark" viewBox="0 0 96 64" aria-hidden="true">
-                  <circle cx="48" cy="32" r="16" fill="currentColor" opacity="0.1" />
-                  <circle cx="48" cy="32" r="9" fill="currentColor" />
-                  <path
-                    d="M48 10 V18 M48 46 V54 M26 32 H34 M62 32 H70 M32 16 L37 21 M59 43 L64 48 M64 16 L59 21 M32 48 L37 43"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    opacity="0.7"
-                  />
-                  <circle cx="78" cy="18" r="1.1" fill="currentColor" opacity="0.55" />
-                  <circle cx="16" cy="46" r="0.9" fill="currentColor" opacity="0.45" />
-                  <circle cx="82" cy="42" r="0.8" fill="currentColor" opacity="0.4" />
-                </svg>
+              {#if SEG_ICON[seg.key]}
+                <ObjectIcon kind={SEG_ICON[seg.key]} width={ICON_WIDTH} />
               {/if}
             </div>
             <p class="label">{seg.label}</p>
@@ -263,19 +240,8 @@ $effect(() => {
           <div class="body">
             <div class="figure">
               <p class="value">{formatCount(row.count, localeState.value)}</p>
-              {#if row.id === "exoplanet_candidates"}
-                <svg class="mark" viewBox="0 0 96 64" aria-hidden="true">
-                  <ellipse cx="48" cy="32" rx="34" ry="12" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
-                  <circle cx="48" cy="32" r="9" fill="currentColor" opacity="0.85" />
-                  <circle cx="80" cy="27" r="3.2" class="paper" />
-                </svg>
-              {:else if row.id === "black_holes"}
-                <svg class="mark" viewBox="0 0 96 64" aria-hidden="true">
-                  <ellipse cx="48" cy="32" rx="34" ry="12" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
-                  <circle cx="48" cy="32" r="11" fill="currentColor" opacity="0.18" />
-                  <circle cx="48" cy="32" r="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" />
-                  <circle cx="16" cy="36" r="3.6" class="paper" />
-                </svg>
+              {#if row.id && ROW_ICON[row.id]}
+                <ObjectIcon kind={ROW_ICON[row.id]} width={ICON_WIDTH} />
               {/if}
             </div>
             <p class="label">{row.label}</p>
@@ -376,16 +342,7 @@ $effect(() => {
     gap: clamp(1rem, 3vw, 1.75rem);
   }
 
-  .mark {
-    width: clamp(3rem, 9vw, 5.6rem);
-    height: auto;
-    flex: none;
-    overflow: visible;
-  }
 
-  .paper {
-    fill: var(--paper);
-  }
 
   .value {
     margin: 0;
@@ -401,9 +358,6 @@ $effect(() => {
     color: var(--accent);
   }
 
-  .extra .figure {
-    color: var(--muted);
-  }
 
   .label {
     margin: 0.55rem 0 0;

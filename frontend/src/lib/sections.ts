@@ -1,3 +1,4 @@
+import type { IconKind } from "./components/ObjectIcon.svelte"
 import type { MessageKey } from "./i18n/messages"
 import type { SectionKind } from "./types"
 
@@ -6,12 +7,14 @@ export type StoryPanel = {
 	id: string
 	kind: SectionKind
 	caption?: string
+	icon?: IconKind
 }
 
 export type StoryGroup = {
 	type: "group"
 	id: string
 	titleKey: "sectionGalaxies" | "sectionBinaries" | "sectionEuclid"
+	icon?: IconKind
 	children: Omit<StoryPanel, "type">[]
 }
 
@@ -20,6 +23,7 @@ export type StoryViews = {
 	type: "views"
 	id: string
 	titleKey: "sectionExoplanets"
+	icon?: IconKind
 	/** Shared by every position, above the switch. */
 	helpKey: MessageKey
 	options: { id: string; labelKey: MessageKey; hintKey?: MessageKey }[]
@@ -30,18 +34,20 @@ export type StoryItem = StoryPanel | StoryGroup | StoryViews
 
 export const storyItems: StoryItem[] = [
 	{ type: "panel", id: "catalog_totals", kind: "kpi" },
-	{ type: "panel", id: "hr_diagram_bins", kind: "hr" },
+	{ type: "panel", id: "hr_diagram_bins", kind: "hr", icon: "star" },
 	{
 		type: "group",
 		id: "binaries",
 		titleKey: "sectionBinaries",
+		icon: "binary",
 		children: [{ id: "binary_periods", kind: "binary-periods" }],
 	},
-	{ type: "panel", id: "black_holes", kind: "black-holes" },
+	{ type: "panel", id: "black_holes", kind: "black-holes", icon: "blackhole" },
 	{
 		type: "views",
 		id: "exoplanets",
 		titleKey: "sectionExoplanets",
+		icon: "exoplanet",
 		helpKey: "exoplanetsHelp",
 		options: [
 			{ id: "dr4", labelKey: "viewDr4" },
@@ -60,12 +66,18 @@ export const storyItems: StoryItem[] = [
 		type: "group",
 		id: "galaxies",
 		titleKey: "sectionGalaxies",
+		icon: "galaxy",
 		children: [
 			{ id: "galaxy_funnel", kind: "funnel" },
 			{ id: "galaxy_distances", kind: "galaxy-distances" },
 		],
 	},
-	{ type: "panel", id: "milky_way_space3d", kind: "galaxy-3d" },
+	{
+		type: "panel",
+		id: "milky_way_space3d",
+		kind: "galaxy-3d",
+		icon: "milkyway",
+	},
 	{
 		type: "group",
 		id: "euclid",

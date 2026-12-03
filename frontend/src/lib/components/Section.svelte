@@ -1,10 +1,13 @@
 <script lang="ts">
 import type { Snippet } from "svelte"
 import { keepPunctuation, splitNumbers } from "../format"
+import type { IconKind } from "./ObjectIcon.svelte"
+import ObjectIcon from "./ObjectIcon.svelte"
 
 let {
 	id,
 	title,
+	icon,
 	help,
 	caption,
 	controls,
@@ -12,6 +15,7 @@ let {
 }: {
 	id: string
 	title: string
+	icon?: IconKind
 	help: string
 	caption?: string
 	controls?: Snippet
@@ -28,7 +32,14 @@ const paragraphs = $derived(
 
 <section aria-labelledby="section-{id}">
   <header>
-    <h2 id="section-{id}">{keepPunctuation(title)}</h2>
+    {#if icon}
+      <div class="heading">
+        <ObjectIcon kind={icon} width="clamp(2.6rem, 5vw, 3.6rem)" />
+        <h2 id="section-{id}">{keepPunctuation(title)}</h2>
+      </div>
+    {:else}
+      <h2 id="section-{id}">{keepPunctuation(title)}</h2>
+    {/if}
     <div class="help">
       {#each paragraphs as paragraph}
         <p>{#each splitNumbers(keepPunctuation(paragraph)) as part}{#if part.number}<strong class="num">{part.text}</strong>{:else}{part.text}{/if}{/each}</p>
@@ -85,4 +96,15 @@ const paragraphs = $derived(
     min-height: 8rem;
   }
 
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.7rem, 2vw, 1.1rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .heading h2 {
+    margin-bottom: 0;
+  }
 </style>
