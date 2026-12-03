@@ -209,7 +209,7 @@ def dr4_exoplanet_entries(
                 "comparePath": GIANT_ORBITS_PATH,
                 "tier": "C",
                 "format": "columnar",
-                "label": "À quelle distance de leur étoile ?",
+                "label": "Les candidates de Gaia",
                 "helpText": (
                     "Gaia DR4 publie près de 9\u202f600 candidates, que d’autres télescopes devront "
                     f"encore confirmer : le graphique montre les {_french_count(distances)} "

@@ -30,6 +30,8 @@ export type OrbitPlotInput = {
 	planets: OrbitPlanet[]
 	/** When given, only they are drawn; NASA planets then only set the axis. */
 	candidates?: OrbitCandidate[]
+	/** Extra distances that only widen the axis, to line up with another chart. */
+	extent?: number[]
 	locale: Locale
 }
 
@@ -131,7 +133,7 @@ function tip(planet: OrbitPlanet, locale: Locale): string {
 }
 
 export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
-	const { planets, candidates, locale } = input
+	const { planets, candidates, extent = [], locale } = input
 	const gaia = candidates !== undefined
 	const dots = planets.map((planet) => ({ ...planet, y: jitter(planet.name) }))
 	const gaiaDots = (candidates ?? []).map((candidate) => ({
@@ -141,6 +143,7 @@ export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
 	}))
 	const distances = [...planets, ...(candidates ?? [])]
 		.map((planet) => planet.au)
+		.concat(extent)
 		.filter((au) => au > 0)
 	const lowest = Math.min(...distances, landmarks[0].au)
 	const highest = Math.max(...distances, landmarks[landmarks.length - 1].au)

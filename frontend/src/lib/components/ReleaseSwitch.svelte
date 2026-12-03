@@ -2,8 +2,7 @@
 import { localeState } from "../i18n/locale.svelte"
 import { type MessageKey, t } from "../i18n/messages"
 
-/** One position of the switch. `hint` is shown on hover even when enabled. */
-export type SwitchOption = { id: string; label: string; hint?: string }
+type SwitchOption = { id: string; label: string }
 
 const RELEASES: SwitchOption[] = [
 	{ id: "dr4", label: "DR4" },
@@ -13,22 +12,19 @@ const RELEASES: SwitchOption[] = [
 ]
 
 let {
-	label,
-	options = RELEASES,
+	missingHints = {},
 	available,
 	value,
 	onchange,
 }: {
-	/** Name read by screen readers; the release name by default. */
-	label?: string
-	options?: SwitchOption[]
+	/** Replaces the "no data" tooltip of a release, to say why. */
+	missingHints?: Record<string, string>
 	available: string[]
 	value: string
 	onchange: (id: string) => void
 } = $props()
 
 const uid = $props.id()
-const caption = $derived(label ?? t(localeState.value, "releaseSwitch"))
 
 // Tooltip opened by a tap, for touch screens without hover.
 let tapped = $state<string | null>(null)
@@ -51,14 +47,14 @@ function tooltipText(
 	option: SwitchOption,
 	enabled: boolean,
 ): string | undefined {
-	if (!enabled) return unavailableText(option)
+	if (!enabled) return missingHints[option.id] ?? unavailableText(option)
 	const about = ABOUT[option.id]
-	return option.hint ?? (about ? t(localeState.value, about) : undefined)
+	return about ? t(localeState.value, about) : undefined
 }
 </script>
 
-<div class="release-switch" role="group" aria-label={caption}>
-  {#each options as option (option.id)}
+<div class="release-switch" role="group" aria-label={t(localeState.value, "releaseSwitch")}>
+  {#each RELEASES as option (option.id)}
     {@const enabled = available.includes(option.id)}
     {@const tip = tooltipText(option, enabled)}
     {@const tipId = `${uid}-${option.id}-tip`}

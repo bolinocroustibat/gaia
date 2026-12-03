@@ -186,14 +186,11 @@ def giant_orbits(path: str, count: int) -> dict[str, Any]:
         "path": path,
         "tier": "C",
         "format": "columnar",
-        "label": "À quelle distance de leur étoile ?",
+        "label": "Déjà confirmées par les autres télescopes",
         "helpText": (
-            "Les planètes géantes déjà confirmées par l’ensemble des télescopes, "
-            "d’après le catalogue de la NASA. On peut les comparer aux candidates de "
-            "Gaia, sur le même axe. Pourquoi pas de version DR3 ? Gaia DR3 ne reposait "
-            "que sur 34 mois d’observations : trop peu pour voir une planète lointaine "
-            "faire un tour complet autour de son étoile. Elle n’avait publié que près "
-            "de 300 candidates."
+            "Les planètes géantes déjà confirmées, d’après le catalogue de la NASA. "
+            "Elles sont placées sur le même axe que les candidates de Gaia, juste en "
+            "dessous."
         ),
         "count": count,
         "credit": NASA_CREDIT,

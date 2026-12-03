@@ -86,7 +86,11 @@ const hrView = $derived(
 )
 const orbitView = $derived(
 	payload?.kind === "orbits"
-		? { planets: payload.planets, locale: localeState.value }
+		? {
+				planets: payload.planets,
+				extent: payload.extent,
+				locale: localeState.value,
+			}
 		: payload?.kind === "planet-distances"
 			? {
 					planets: payload.planets,

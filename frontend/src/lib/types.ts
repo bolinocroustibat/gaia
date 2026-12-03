@@ -185,7 +185,7 @@ export type PanelPayload =
 	| { kind: "kpi" | "funnel"; summary: SummaryFile }
 	| { kind: "hr"; bins: Binned2d }
 	| { kind: "galaxy-3d"; table: ColumnarTable }
-	| { kind: "orbits"; planets: OrbitPlanet[] }
+	| { kind: "orbits"; planets: OrbitPlanet[]; extent: number[] }
 	| { kind: "galaxy-distances"; bins: DistanceHistogram }
 	| { kind: "binary-periods"; bins: PeriodHistogram }
 	| {

@@ -10,7 +10,7 @@ import { localizedDataset } from "./lib/i18n/data"
 import { localeState } from "./lib/i18n/locale.svelte"
 import { footerLinks, t } from "./lib/i18n/messages"
 import { loadManifest } from "./lib/load"
-import { type StoryViews, storyItems } from "./lib/sections"
+import { type StoryCompare, storyItems } from "./lib/sections"
 import type { DatasetMeta, Manifest, ReleaseId } from "./lib/types"
 
 let manifest = $state.raw<Manifest | null>(null)
@@ -63,28 +63,25 @@ function choose(id: string, release: string): void {
 	selected = { ...selected, [id]: release }
 }
 
-// Section-wide switch: a position is available once one of its charts is.
-function viewsAvailable(item: StoryViews): string[] {
-	return item.options
-		.filter((option) =>
-			(item.views[option.id] ?? []).some((child) => variants.has(child.id)),
-		)
-		.map((option) => option.id)
+// Section-wide switch: a release is available once one of its charts is.
+function compareReleases(item: StoryCompare): ReleaseId[] {
+	return [...new Set(item.children.flatMap((child) => releasesOf(child.id)))]
 }
 
-function currentView(item: StoryViews): string {
-	const available = viewsAvailable(item)
+function compareRelease(item: StoryCompare): string {
+	const available = compareReleases(item)
 	const chosen = selected[item.id]
-	if (chosen && available.includes(chosen)) return chosen
-	return available[0] ?? item.options[0]?.id ?? ""
+	if (chosen && available.includes(chosen as ReleaseId)) return chosen
+	return available.includes("dr4") ? "dr4" : (available[0] ?? "dr4")
 }
 
-function viewOptions(item: StoryViews) {
-	return item.options.map((option) => ({
-		id: option.id,
-		label: t(localeState.value, option.labelKey),
-		hint: option.hintKey ? t(localeState.value, option.hintKey) : undefined,
-	}))
+function missingHints(item: StoryCompare): Record<string, string> {
+	return Object.fromEntries(
+		Object.entries(item.missingHints ?? {}).map(([release, key]) => [
+			release,
+			t(localeState.value, key),
+		]),
+	)
 }
 
 $effect(() => {
@@ -141,12 +138,16 @@ $effect(() => {
             <StoryPanel kind={item.kind} path={meta.path} />
           </Section>
         {/if}
-      {:else if item.type === "views"}
-        {@const view = currentView(item)}
-        {@const children = (item.views[view] ?? []).filter((child) =>
-          variants.has(child.id),
-        )}
-        {#if children.length}
+      {:else if item.type === "compare"}
+        {@const release = compareRelease(item)}
+        {@const reference = pick(item.reference.id)}
+        {@const children = item.children.flatMap((child) => {
+          const meta = (variants.get(child.id) ?? []).find(
+            (dataset) => dataset.release === release,
+          )
+          return meta ? [{ child, meta }] : []
+        })}
+        {#if reference || children.length}
           <Section
             id={item.id}
             title={t(localeState.value, item.titleKey)}
@@ -155,26 +156,32 @@ $effect(() => {
           >
             {#snippet controls()}
               <ReleaseSwitch
-                label={t(localeState.value, "viewSwitch")}
-                options={viewOptions(item)}
-                available={viewsAvailable(item)}
-                value={view}
+                available={compareReleases(item)}
+                value={release}
+                missingHints={missingHints(item)}
                 onchange={(next) => choose(item.id, next)}
               />
             {/snippet}
             <div class="views">
-              {#each children as child (child.id)}
-                {@const meta = pick(child.id)}
-                {#if meta}
-                  {@const copy = localizedDataset(localeState.value, meta)}
-                  <Subsection id={child.id} title={copy.label} help={copy.helpText}>
-                    <StoryPanel
-                      kind={child.kind}
-                      path={meta.path}
-                      comparePath={meta.comparePath}
-                    />
-                  </Subsection>
-                {/if}
+              {#if reference}
+                {@const copy = localizedDataset(localeState.value, reference)}
+                <Subsection id={item.reference.id} title={copy.label} help={copy.helpText}>
+                  <StoryPanel
+                    kind={item.reference.kind}
+                    path={reference.path}
+                    comparePath={children.find(({ meta }) => meta.comparePath)?.meta.path}
+                  />
+                </Subsection>
+              {/if}
+              {#each children as { child, meta } (child.id)}
+                {@const copy = localizedDataset(localeState.value, meta)}
+                <Subsection id={child.id} title={copy.label} help={copy.helpText}>
+                  <StoryPanel
+                    kind={child.kind}
+                    path={meta.path}
+                    comparePath={meta.comparePath}
+                  />
+                </Subsection>
               {/each}
             </div>
           </Section>

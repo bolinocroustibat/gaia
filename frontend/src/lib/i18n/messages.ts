@@ -69,13 +69,11 @@ export const messages = {
 		orbitLegend:
 			"La foule proche de l’étoile est celle qu’on découvre le plus facilement, pas un recensement du ciel.",
 		orbitCredit: "NASA Exoplanet Archive",
-		viewNasa: "NASA",
-		viewNasaHint:
-			"Planètes confirmées par tous les télescopes, d’après le NASA Exoplanet Archive",
-		viewDr4: "DR4",
 		sectionExoplanets: "Des exoplanètes",
 		exoplanetsHelp:
-			"Une exoplanète, c’est une planète qui tourne autour d’une autre étoile que le Soleil. Elle est bien trop petite et trop sombre pour que Gaia la voie. Mais Gaia peut repérer son effet sur l’étoile : la planète la fait bouger un peu dans le ciel, la rapproche et l’éloigne de nous, ou cache un peu de sa lumière en passant devant. Cet effet n’est assez fort que pour les planètes géantes : les plus petites, comme la Terre, échappent presque toutes à Gaia.",
+			"Une exoplanète, c’est une planète qui tourne autour d’une autre étoile que le Soleil. Elle est bien trop petite et trop sombre pour que Gaia la voie. Mais Gaia peut repérer son effet sur l’étoile : la planète la fait bouger un peu dans le ciel, la rapproche et l’éloigne de nous, ou cache un peu de sa lumière en passant devant. Cet effet n’est assez fort que pour les planètes géantes : les plus petites, comme la Terre, échappent presque toutes à Gaia.\n\nEn haut, les planètes géantes que les autres télescopes ont déjà confirmées ; en dessous, les candidates de Gaia, sur le même axe.",
+		exoplanetsDr3Hint:
+			"Pas de version Gaia DR3 : elle ne reposait que sur 34 mois d’observations, trop peu pour voir une planète lointaine faire un tour complet autour de son étoile. Elle n’avait publié que près de 300 candidates.",
 		planetMass: "{mass} masses de Jupiter",
 		planetTransit: "La planète passe devant son étoile et la lumière baisse",
 		planetTransitName: "Lumière qui baisse",
@@ -100,7 +98,6 @@ export const messages = {
 		langFr: "Français",
 		langEn: "English",
 		releaseSwitch: "Version du catalogue Gaia",
-		viewSwitch: "Source des données",
 		releaseAboutDr4:
 			"Gaia DR4 : publiée le 2\u00a0décembre 2026, 66 mois d’observations.",
 		releaseAboutDr3:
@@ -202,13 +199,11 @@ export const messages = {
 		orbitLegend:
 			"The crowd close to the star is the one we find most easily, not a census of the sky.",
 		orbitCredit: "NASA Exoplanet Archive",
-		viewNasa: "NASA",
-		viewNasaHint:
-			"Planets confirmed by all telescopes, from the NASA Exoplanet Archive",
-		viewDr4: "DR4",
 		sectionExoplanets: "Exoplanets",
 		exoplanetsHelp:
-			"An exoplanet is a planet that orbits a star other than the Sun. It is far too small and too dark for Gaia to see. But Gaia can spot its effect on the star: the planet makes it move a little across the sky, brings it toward and away from us, or hides a little of its light as it passes in front. The effect is only strong enough for giant planets: the smaller ones, like Earth, almost all escape Gaia.",
+			"An exoplanet is a planet that orbits a star other than the Sun. It is far too small and too dark for Gaia to see. But Gaia can spot its effect on the star: the planet makes it move a little across the sky, brings it toward and away from us, or hides a little of its light as it passes in front. The effect is only strong enough for giant planets: the smaller ones, like Earth, almost all escape Gaia.\n\nAt the top, the giant planets other telescopes have already confirmed; below, Gaia’s candidates, on the same axis.",
+		exoplanetsDr3Hint:
+			"No Gaia DR3 version: it rested on only 34 months of observations, too few to see a distant planet go once around its star. It published only about 300 candidates.",
 		planetMass: "{mass} Jupiter masses",
 		planetTransit: "The planet passes in front of its star and the light dips",
 		planetTransitName: "Light dip",
@@ -233,7 +228,6 @@ export const messages = {
 		langFr: "Français",
 		langEn: "English",
 		releaseSwitch: "Gaia catalogue release",
-		viewSwitch: "Data source",
 		releaseAboutDr4:
 			"Gaia DR4: published on 2\u00a0December 2026, 66 months of observations.",
 		releaseAboutDr3:

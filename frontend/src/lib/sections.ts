@@ -19,19 +19,20 @@ export type StoryGroup = {
 	children: Omit<StoryPanel, "type">[]
 }
 
-/** One switch for a whole section: each position shows its own charts. */
-export type StoryViews = {
-	type: "views"
+/** A fixed reference chart above Gaia charts that follow one release switch. */
+export type StoryCompare = {
+	type: "compare"
 	id: string
 	titleKey: "sectionExoplanets"
 	icon?: IconKind
-	/** Shared by every position, above the switch. */
 	helpKey: MessageKey
-	options: { id: string; labelKey: MessageKey; hintKey?: MessageKey }[]
-	views: Record<string, Omit<StoryPanel, "type">[]>
+	reference: Omit<StoryPanel, "type">
+	children: Omit<StoryPanel, "type">[]
+	/** Shown on a release the section has no data for. */
+	missingHints?: Record<string, MessageKey>
 }
 
-export type StoryItem = StoryPanel | StoryGroup | StoryViews
+export type StoryItem = StoryPanel | StoryGroup | StoryCompare
 
 export const storyItems: StoryItem[] = [
 	{ type: "panel", id: "catalog_totals", kind: "kpi" },
@@ -45,23 +46,18 @@ export const storyItems: StoryItem[] = [
 	},
 	{ type: "panel", id: "black_holes", kind: "black-holes", icon: "blackhole" },
 	{
-		type: "views",
+		type: "compare",
 		id: "exoplanets",
 		titleKey: "sectionExoplanets",
 		icon: "exoplanet",
 		helpKey: "exoplanetsHelp",
-		options: [
-			{ id: "dr4", labelKey: "viewDr4" },
-			{ id: "nasa", labelKey: "viewNasa", hintKey: "viewNasaHint" },
+		reference: { id: "giant_orbits", kind: "orbits" },
+		children: [
+			{ id: "planet_distances", kind: "planet-distances" },
+			{ id: "planet_periods", kind: "planet-periods" },
+			{ id: "transit_sizes", kind: "transit-sizes" },
 		],
-		views: {
-			nasa: [{ id: "giant_orbits", kind: "orbits" }],
-			dr4: [
-				{ id: "planet_distances", kind: "planet-distances" },
-				{ id: "planet_periods", kind: "planet-periods" },
-				{ id: "transit_sizes", kind: "transit-sizes" },
-			],
-		},
+		missingHints: { dr3: "exoplanetsDr3Hint" },
 	},
 	{
 		type: "group",
