@@ -24,7 +24,8 @@ const SWATCH: Record<string, string> = {
 	other_sources: "var(--kpi-other)",
 }
 
-const ICON_WIDTH = "clamp(3rem, 9vw, 5.6rem)"
+const ICON_WIDTH = "clamp(2.4rem, 6vw, 3.6rem)"
+const SOLAR_ICON_WIDTH = "clamp(2rem, 4.5vw, 2.8rem)"
 const SEG_ICON: Record<string, IconKind> = {
 	galaxy_candidates: "galaxy",
 	qso_candidates: "qso",
@@ -288,7 +289,7 @@ $effect(() => {
               <div class="figure">
                 <p class="value">{formatCount(row.count, localeState.value)}</p>
                 {#if row.id && ROW_ICON[row.id]}
-                  <ObjectIcon kind={ROW_ICON[row.id]} width={ICON_WIDTH} />
+                  <ObjectIcon kind={ROW_ICON[row.id]} width={SOLAR_ICON_WIDTH} />
                 {/if}
               </div>
               <p class="label">{row.label}</p>
@@ -408,12 +409,20 @@ $effect(() => {
 
   .value {
     margin: 0;
-    font-size: clamp(2.1rem, 7vw, 5rem);
+    font-size: clamp(1.7rem, 4.5vw, 3.2rem);
     font-weight: 500;
     letter-spacing: -0.055em;
     line-height: 0.9;
     font-variant-numeric: tabular-nums;
     color: var(--paper);
+  }
+
+  .total .value {
+    font-size: clamp(2.1rem, 7vw, 5rem);
+  }
+
+  .solar .value {
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
   }
 
   .value.accent {
