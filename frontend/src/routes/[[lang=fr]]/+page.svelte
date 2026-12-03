@@ -10,7 +10,7 @@ import { formatDate } from "#lib/format.ts"
 import { localizedDataset } from "#lib/i18n/data.ts"
 import { localeState } from "#lib/i18n/locale.svelte.ts"
 import { footerLinks, t } from "#lib/i18n/messages.ts"
-import { type StoryCompare, storyItems } from "#lib/sections.ts"
+import { MISSING_HINTS, type StoryCompare, storyItems } from "#lib/sections.ts"
 import type { DatasetMeta, ReleaseId } from "#lib/types.ts"
 import type { PageProps } from "./$types"
 
@@ -63,12 +63,11 @@ function compareRelease(item: StoryCompare): string {
 	return available.includes("dr4") ? "dr4" : (available[0] ?? "dr4")
 }
 
-function missingHints(item: StoryCompare): Record<string, string> {
+function missingHints(id: string): Record<string, string> {
 	return Object.fromEntries(
-		Object.entries(item.missingHints ?? {}).map(([release, key]) => [
-			release,
-			t(localeState.value, key),
-		]),
+		Object.entries(MISSING_HINTS[id] ?? {}).flatMap(([release, key]) =>
+			key ? [[release, t(localeState.value, key)]] : [],
+		),
 	)
 }
 </script>
@@ -80,6 +79,7 @@ function missingHints(item: StoryCompare): Record<string, string> {
     <ReleaseSwitch
       available={releasesOf(id)}
       value={meta.release}
+      missingHints={missingHints(id)}
       onchange={(release) => choose(id, release)}
     />
   {/if}
@@ -144,7 +144,7 @@ function missingHints(item: StoryCompare): Record<string, string> {
               <ReleaseSwitch
                 available={compareReleases(item)}
                 value={release}
-                missingHints={missingHints(item)}
+                missingHints={missingHints(item.id)}
                 onchange={(next) => choose(item.id, next)}
               />
             {/snippet}

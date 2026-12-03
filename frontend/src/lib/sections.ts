@@ -31,8 +31,6 @@ export type StoryCompare = {
 	icon?: IconKind
 	helpKey: MessageKey
 	children: Omit<StoryPanel, "type">[]
-	/** Shown on a release the section has no data for. */
-	missingHints?: Record<string, MessageKey>
 }
 
 export type StoryItem = StoryPanel | StoryGroup | StoryCompare
@@ -68,7 +66,6 @@ export const storyItems: StoryItem[] = [
 			{ id: "planet_periods", kind: "planet-periods" },
 			{ id: "transit_sizes", kind: "transit-sizes" },
 		],
-		missingHints: { dr3: "exoplanetsDr3Hint" },
 	},
 	{ type: "panel", id: "black_holes", kind: "black-holes", icon: "blackhole" },
 	{
@@ -97,3 +94,25 @@ export const storyItems: StoryItem[] = [
 		icon: "milkyway",
 	},
 ]
+
+/**
+ * Why a chart has no data in a release, shown on its greyed-out button. A
+ * release left out keeps the generic "no data" text.
+ */
+export const MISSING_HINTS: Record<
+	string,
+	Partial<Record<string, MessageKey>>
+> = {
+	hr_diagram_bins: { dr1: "missingHrDr1" },
+	galaxy_funnel: { dr1: "missingGalaxies", dr2: "missingGalaxies" },
+	galaxy_distances: { dr1: "missingGalaxies", dr2: "missingGalaxies" },
+	binary_periods: { dr1: "missingOrbits", dr2: "missingOrbits" },
+	black_holes: { dr1: "missingBlackHoles", dr2: "missingBlackHoles" },
+	exoplanets: {
+		dr1: "missingPlanets",
+		dr2: "missingPlanets",
+		dr3: "exoplanetsDr3Hint",
+	},
+	asteroid_orbits: { dr1: "missingSolarSystem" },
+	asteroid_types: { dr1: "missingSolarSystem", dr3: "missingAsteroidTypes" },
+}

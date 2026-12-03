@@ -88,6 +88,19 @@ export const messages = {
 		sectionExoplanets: "Des exoplanètes",
 		exoplanetsHelp:
 			"Une exoplanète, c’est une planète qui tourne autour d’une autre étoile que le Soleil. Elle est bien trop petite et trop sombre pour que Gaia la voie. Mais Gaia peut repérer son effet sur l’étoile : la planète la fait bouger un peu dans le ciel, la rapproche et l’éloigne de nous, ou cache un peu de sa lumière en passant devant. Cet effet n’est assez fort que pour les planètes géantes : les plus petites, comme la Terre, échappent presque toutes à Gaia.",
+		missingHrDr1:
+			"Gaia DR1 ne donnait pas encore la couleur des étoiles, seulement leur éclat : impossible de les placer sur ce diagramme.",
+		missingGalaxies:
+			"Gaia n’a commencé à repérer les galaxies qu’avec DR3, en analysant la lumière de chaque objet pour la distinguer de celle d’une étoile.",
+		missingOrbits:
+			"Pour mesurer une orbite, il faut voir les deux étoiles tourner assez longtemps : le premier catalogue d’orbites est arrivé avec Gaia DR3.",
+		missingBlackHoles:
+			"On trouve ces trous noirs par l’orbite de leur étoile compagne, et Gaia ne publiait pas encore d’orbites.",
+		missingPlanets:
+			"Gaia repère ces planètes par leur effet sur leur étoile, et ne publiait pas encore les orbites ni les transits qui le révèlent.",
+		missingSolarSystem: "Gaia DR1 ne contenait aucun objet du Système solaire.",
+		missingAsteroidTypes:
+			"Gaia DR3 publiait déjà la lumière de 60 518 astéroïdes, mais sans les classer par type.",
 		exoplanetsDr3Hint:
 			"Pas de version Gaia DR3 : elle ne reposait que sur 34 mois d’observations, trop peu pour voir une planète lointaine faire un tour complet autour de son étoile. Elle n’avait publié que près de 300 candidates.",
 		planetMass: "{mass} masses de Jupiter",
@@ -238,6 +251,19 @@ export const messages = {
 		sectionExoplanets: "Exoplanets",
 		exoplanetsHelp:
 			"An exoplanet is a planet that orbits a star other than the Sun. It is far too small and too dark for Gaia to see. But Gaia can spot its effect on the star: the planet makes it move a little across the sky, brings it toward and away from us, or hides a little of its light as it passes in front. The effect is only strong enough for giant planets: the smaller ones, like Earth, almost all escape Gaia.",
+		missingHrDr1:
+			"Gaia DR1 did not yet give the colour of stars, only their brightness: they cannot be placed on this diagram.",
+		missingGalaxies:
+			"Gaia only began to spot galaxies with DR3, by analysing each object’s light to tell it from a star’s.",
+		missingOrbits:
+			"Measuring an orbit takes watching the two stars go round long enough: the first catalogue of orbits came with Gaia DR3.",
+		missingBlackHoles:
+			"These black holes are found through the orbit of their companion star, and Gaia did not publish orbits yet.",
+		missingPlanets:
+			"Gaia spots these planets through their effect on their star, and did not yet publish the orbits or transits that reveal it.",
+		missingSolarSystem: "Gaia DR1 held no Solar System objects.",
+		missingAsteroidTypes:
+			"Gaia DR3 already published the light of 60,518 asteroids, but did not sort them by type.",
 		exoplanetsDr3Hint:
 			"No Gaia DR3 version: it rested on only 34 months of observations, too few to see a distant planet go once around its star. It published only about 300 candidates.",
 		planetMass: "{mass} Jupiter masses",
