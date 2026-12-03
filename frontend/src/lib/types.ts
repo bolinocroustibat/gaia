@@ -1,6 +1,6 @@
 export type DatasetFormat = "summary" | "binned2d" | "columnar"
 
-export type ReleaseId = "dr2" | "dr3" | "dr4"
+export type ReleaseId = "dr1" | "dr2" | "dr3" | "dr4"
 
 export type DatasetMeta = {
 	id: string

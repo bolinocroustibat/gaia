@@ -118,7 +118,7 @@ const rowEn: Record<string, string> = {
 	binary_stars:
 		"likely binary stars\n(two stars bound by gravity, orbiting each other)",
 	other_sources: "likely single stars and other objects",
-	other_sources_dr2: "stars and other objects",
+	other_sources_all: "stars and other objects",
 	black_holes:
 		"black holes\n(dead stars so dense that not even light escapes, spotted through the star orbiting them)",
 	exoplanet_candidates:

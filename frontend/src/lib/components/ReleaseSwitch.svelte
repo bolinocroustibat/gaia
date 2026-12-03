@@ -9,6 +9,7 @@ const RELEASES: SwitchOption[] = [
 	{ id: "dr4", label: "DR4" },
 	{ id: "dr3", label: "DR3" },
 	{ id: "dr2", label: "DR2" },
+	{ id: "dr1", label: "DR1" },
 ]
 
 let {
@@ -36,6 +37,7 @@ const ABOUT: Record<string, MessageKey> = {
 	dr4: "releaseAboutDr4",
 	dr3: "releaseAboutDr3",
 	dr2: "releaseAboutDr2",
+	dr1: "releaseAboutDr1",
 }
 
 function unavailableText(option: SwitchOption): string {

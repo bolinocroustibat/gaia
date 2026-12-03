@@ -107,6 +107,8 @@ export const messages = {
 			"Gaia DR3 : publiée le 13\u00a0juin 2022, 34 mois d’observations.",
 		releaseAboutDr2:
 			"Gaia DR2 : publiée le 25\u00a0avril 2018, 22 mois d’observations.",
+		releaseAboutDr1:
+			"Gaia DR1 : publiée le 14\u00a0septembre 2016, 14 mois d’observations.",
 		releaseUnavailable: "Pas de données {release} pour cette visualisation.",
 		footerSourceCode: "Code source",
 		footerGaiaCatalog: "Catalogue Gaia",
@@ -237,6 +239,8 @@ export const messages = {
 			"Gaia DR3: published on 13\u00a0June 2022, 34 months of observations.",
 		releaseAboutDr2:
 			"Gaia DR2: published on 25\u00a0April 2018, 22 months of observations.",
+		releaseAboutDr1:
+			"Gaia DR1: published on 14\u00a0September 2016, 14 months of observations.",
 		releaseUnavailable: "No {release} data for this visualization.",
 		footerSourceCode: "Source code",
 		footerGaiaCatalog: "Gaia catalogue",
