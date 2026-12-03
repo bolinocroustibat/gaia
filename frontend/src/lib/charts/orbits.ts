@@ -203,7 +203,7 @@ export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
 				y: "y",
 				r: width < 560 ? 2.1 : 2.5,
 				fill: gaia ? theme.muted : theme.accent,
-				fillOpacity: gaia ? 0.3 : 0.42,
+				fillOpacity: gaia ? 0.2 : 0.42,
 				title: (planet: OrbitPlanet) => tip(planet, locale),
 			}),
 			...(gaia
@@ -272,6 +272,8 @@ export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
 		const nasaSwatch = document.createElement("span")
 		nasaSwatch.className = "binary-swatch"
 		nasaSwatch.style.background = theme.muted
+		nasaSwatch.style.opacity = "0.2"
+		nasa.style.fontStyle = "italic"
 		nasa.append(
 			nasaSwatch,
 			document.createTextNode(t(locale, "orbitNasaSeries")),
