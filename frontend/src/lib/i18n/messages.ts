@@ -58,6 +58,7 @@ export const messages = {
 			"Cœurs d’étoiles mortes ultra-denses qui ne fusionnent plus rien et se refroidissent lentement au fil des milliards d’années.",
 		orbitDistance: "Distance à l’étoile (ua)",
 		orbitStar: "étoile",
+		orbitNasaSeries: "Déjà confirmées par les autres télescopes (NASA)",
 		orbitMercury: "Mercure",
 		orbitVenus: "Vénus",
 		orbitEarth: "Terre",
@@ -71,8 +72,7 @@ export const messages = {
 		orbitCredit: "NASA Exoplanet Archive",
 		sectionExoplanets: "Des exoplanètes",
 		exoplanetsHelp:
-			"Une exoplanète, c’est une planète qui tourne autour d’une autre étoile que le Soleil. Elle est bien trop petite et trop sombre pour que Gaia la voie. Mais Gaia peut repérer son effet sur l’étoile : la planète la fait bouger un peu dans le ciel, la rapproche et l’éloigne de nous, ou cache un peu de sa lumière en passant devant. Cet effet n’est assez fort que pour les planètes géantes : les plus petites, comme la Terre, échappent presque toutes à Gaia.\n\nEn haut, les planètes géantes que les autres télescopes ont déjà confirmées ; en dessous, les candidates de Gaia, sur le même axe.",
-		exoplanetsGaiaCaption: "Candidates de Gaia {release}",
+			"Une exoplanète, c’est une planète qui tourne autour d’une autre étoile que le Soleil. Elle est bien trop petite et trop sombre pour que Gaia la voie. Mais Gaia peut repérer son effet sur l’étoile : la planète la fait bouger un peu dans le ciel, la rapproche et l’éloigne de nous, ou cache un peu de sa lumière en passant devant. Cet effet n’est assez fort que pour les planètes géantes : les plus petites, comme la Terre, échappent presque toutes à Gaia.\n\nSur le graphique des distances, les planètes géantes que les autres télescopes ont déjà confirmées apparaissent en gris, derrière les candidates de Gaia.",
 		exoplanetsDr3Hint:
 			"Pas de version Gaia DR3 : elle ne reposait que sur 34 mois d’observations, trop peu pour voir une planète lointaine faire un tour complet autour de son étoile. Elle n’avait publié que près de 300 candidates.",
 		planetMass: "{mass} masses de Jupiter",
@@ -189,6 +189,7 @@ export const messages = {
 			"Ultra-dense cores of dead stars. They no longer fuse anything and cool slowly over billions of years.",
 		orbitDistance: "Distance from the star (AU)",
 		orbitStar: "star",
+		orbitNasaSeries: "Already confirmed by other telescopes (NASA)",
 		orbitMercury: "Mercury",
 		orbitVenus: "Venus",
 		orbitEarth: "Earth",
@@ -202,8 +203,7 @@ export const messages = {
 		orbitCredit: "NASA Exoplanet Archive",
 		sectionExoplanets: "Exoplanets",
 		exoplanetsHelp:
-			"An exoplanet is a planet that orbits a star other than the Sun. It is far too small and too dark for Gaia to see. But Gaia can spot its effect on the star: the planet makes it move a little across the sky, brings it toward and away from us, or hides a little of its light as it passes in front. The effect is only strong enough for giant planets: the smaller ones, like Earth, almost all escape Gaia.\n\nAt the top, the giant planets other telescopes have already confirmed; below, Gaia’s candidates, on the same axis.",
-		exoplanetsGaiaCaption: "Gaia {release} candidates",
+			"An exoplanet is a planet that orbits a star other than the Sun. It is far too small and too dark for Gaia to see. But Gaia can spot its effect on the star: the planet makes it move a little across the sky, brings it toward and away from us, or hides a little of its light as it passes in front. The effect is only strong enough for giant planets: the smaller ones, like Earth, almost all escape Gaia.\n\nOn the distance chart, the giant planets other telescopes have already confirmed appear in grey, behind Gaia’s candidates.",
 		exoplanetsDr3Hint:
 			"No Gaia DR3 version: it rested on only 34 months of observations, too few to see a distant planet go once around its star. It published only about 300 candidates.",
 		planetMass: "{mass} Jupiter masses",

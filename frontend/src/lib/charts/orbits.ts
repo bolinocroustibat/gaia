@@ -28,10 +28,8 @@ const monoWidth = 6.6
 
 export type OrbitPlotInput = {
 	planets: OrbitPlanet[]
-	/** When given, only they are drawn; NASA planets then only set the axis. */
+	/** When given, they are drawn in a band below the NASA planets. */
 	candidates?: OrbitCandidate[]
-	/** Extra distances that only widen the axis, to line up with another chart. */
-	extent?: number[]
 	locale: Locale
 }
 
@@ -133,7 +131,7 @@ function tip(planet: OrbitPlanet, locale: Locale): string {
 }
 
 export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
-	const { planets, candidates, extent = [], locale } = input
+	const { planets, candidates, locale } = input
 	const gaia = candidates !== undefined
 	const dots = planets.map((planet) => ({ ...planet, y: jitter(planet.name) }))
 	const gaiaDots = (candidates ?? []).map((candidate) => ({
@@ -143,7 +141,6 @@ export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
 	}))
 	const distances = [...planets, ...(candidates ?? [])]
 		.map((planet) => planet.au)
-		.concat(extent)
 		.filter((au) => au > 0)
 	const lowest = Math.min(...distances, landmarks[0].au)
 	const highest = Math.max(...distances, landmarks[landmarks.length - 1].au)
@@ -201,24 +198,27 @@ export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
 				strokeOpacity: 0.55,
 				strokeWidth: 1,
 			}),
-			gaia
-				? Plot.dot(gaiaDots, {
-						x: "au",
-						y: "y",
-						r: width < 560 ? 2.1 : 2.5,
-						fill: "fill",
-						fillOpacity: 0.75,
-						title: (candidate: OrbitCandidate) =>
-							candidateTip(candidate, locale),
-					})
-				: Plot.dot(dots, {
-						x: "au",
-						y: "y",
-						r: width < 560 ? 2.1 : 2.5,
-						fill: theme.accent,
-						fillOpacity: 0.42,
-						title: (planet: OrbitPlanet) => tip(planet, locale),
-					}),
+			Plot.dot(dots, {
+				x: "au",
+				y: "y",
+				r: width < 560 ? 2.1 : 2.5,
+				fill: gaia ? theme.muted : theme.accent,
+				fillOpacity: gaia ? 0.3 : 0.42,
+				title: (planet: OrbitPlanet) => tip(planet, locale),
+			}),
+			...(gaia
+				? [
+						Plot.dot(gaiaDots, {
+							x: "au",
+							y: "y",
+							r: width < 560 ? 2.1 : 2.5,
+							fill: "fill",
+							fillOpacity: 0.75,
+							title: (candidate: OrbitCandidate) =>
+								candidateTip(candidate, locale),
+						}),
+					]
+				: []),
 			...marks.map((mark) =>
 				Plot.text([mark], {
 					x: "au",
@@ -268,6 +268,15 @@ export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
 			item.append(swatch, document.createTextNode(t(locale, series.labelKey)))
 			legend.append(item)
 		}
+		const nasa = document.createElement("li")
+		const nasaSwatch = document.createElement("span")
+		nasaSwatch.className = "binary-swatch"
+		nasaSwatch.style.background = theme.muted
+		nasa.append(
+			nasaSwatch,
+			document.createTextNode(t(locale, "orbitNasaSeries")),
+		)
+		legend.append(nasa)
 		figure.append(svg, legend)
 		return figure
 	}

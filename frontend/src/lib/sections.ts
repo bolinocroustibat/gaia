@@ -19,14 +19,13 @@ export type StoryGroup = {
 	children: Omit<StoryPanel, "type">[]
 }
 
-/** A fixed reference chart above Gaia charts that follow one release switch. */
+/** Gaia charts that follow one release switch for the whole section. */
 export type StoryCompare = {
 	type: "compare"
 	id: string
 	titleKey: "sectionExoplanets"
 	icon?: IconKind
 	helpKey: MessageKey
-	reference: Omit<StoryPanel, "type">
 	children: Omit<StoryPanel, "type">[]
 	/** Shown on a release the section has no data for. */
 	missingHints?: Record<string, MessageKey>
@@ -51,7 +50,6 @@ export const storyItems: StoryItem[] = [
 		titleKey: "sectionExoplanets",
 		icon: "exoplanet",
 		helpKey: "exoplanetsHelp",
-		reference: { id: "giant_orbits", kind: "orbits" },
 		children: [
 			{ id: "planet_distances", kind: "planet-distances" },
 			{ id: "planet_periods", kind: "planet-periods" },

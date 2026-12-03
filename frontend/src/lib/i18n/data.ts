@@ -53,7 +53,7 @@ const datasetEn: Record<
 	giant_orbits: {
 		label: "Already confirmed by other telescopes (NASA)",
 		helpText:
-			"Giant planets already confirmed, from NASA’s catalogue. They sit on the same axis as Gaia’s candidates, just below.",
+			"Giant planets already confirmed, from NASA’s catalogue. They appear in grey behind Gaia’s candidates.",
 		sourceNote: "NASA Exoplanet Archive, confirmed planets (pscomppars)",
 	},
 	planet_distances: {

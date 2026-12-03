@@ -168,11 +168,7 @@ export async function loadPanel(
 		return { kind, bins: await loadJson(relativePath) }
 	}
 	if (kind === "orbits") {
-		const [planets, candidates] = await Promise.all([
-			loadOrbits(relativePath),
-			comparePath ? loadCandidates(comparePath) : Promise.resolve([]),
-		])
-		return { kind, planets, extent: candidates.map((planet) => planet.au) }
+		return { kind, planets: await loadOrbits(relativePath) }
 	}
 	if (kind === "galaxy-distances") {
 		return { kind, bins: await loadJson(relativePath) }

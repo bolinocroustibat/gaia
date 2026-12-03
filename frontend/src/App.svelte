@@ -140,7 +140,6 @@ $effect(() => {
         {/if}
       {:else if item.type === "compare"}
         {@const release = compareRelease(item)}
-        {@const reference = pick(item.reference.id)}
         {@const children = item.children.flatMap((child) => {
           const meta = (variants.get(child.id) ?? []).find(
             (dataset) => dataset.release === release,
@@ -166,35 +165,11 @@ $effect(() => {
               {#each children as { child, meta } (child.id)}
                 {@const copy = localizedDataset(localeState.value, meta)}
                 <Subsection id={child.id} title={copy.label} help={copy.helpText}>
-                  {#if reference && meta.comparePath}
-                    <div class="stacked">
-                      <p class="stack-caption">
-                        {localizedDataset(localeState.value, reference).label}
-                      </p>
-                      <StoryPanel
-                        kind={item.reference.kind}
-                        path={reference.path}
-                        comparePath={meta.path}
-                      />
-                      <p class="stack-caption second">
-                        {t(localeState.value, "exoplanetsGaiaCaption").replace(
-                          "{release}",
-                          release.toUpperCase(),
-                        )}
-                      </p>
-                      <StoryPanel
-                        kind={child.kind}
-                        path={meta.path}
-                        comparePath={meta.comparePath}
-                      />
-                    </div>
-                  {:else}
-                    <StoryPanel
-                      kind={child.kind}
-                      path={meta.path}
-                      comparePath={meta.comparePath}
-                    />
-                  {/if}
+                  <StoryPanel
+                    kind={child.kind}
+                    path={meta.path}
+                    comparePath={meta.comparePath}
+                  />
                 </Subsection>
               {/each}
             </div>
@@ -346,21 +321,6 @@ $effect(() => {
   .views {
     display: grid;
     gap: clamp(3rem, 7vw, 4.5rem);
-  }
-
-  .stacked {
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  .stack-caption {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-
-  .stack-caption.second {
-    margin-top: 0.6rem;
   }
 
   footer {
