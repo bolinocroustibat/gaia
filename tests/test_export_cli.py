@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-_SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "export_processed.py"
-_SPEC = importlib.util.spec_from_file_location("export_processed_under_test", _SCRIPT)
+_SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "export_data.py"
+_SPEC = importlib.util.spec_from_file_location("export_data_under_test", _SCRIPT)
 assert _SPEC is not None and _SPEC.loader is not None
 _MODULE = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_MODULE)

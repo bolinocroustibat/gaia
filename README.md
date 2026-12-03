@@ -67,13 +67,13 @@ Empty cells are not missing exports: that release has no such data.
 All exports go through one script; the code is in [`gaia_export/exports/`](gaia_export/exports/), one module per catalogue.
 
 ```bash
-uv run python scripts/export_processed.py --release dr4 --fetch-gaia         # DR4 charts from the Gaia Archive
-uv run python scripts/export_processed.py --release dr4 --fetch-companions   # DR4 planet candidates
-uv run python scripts/export_processed.py --release dr3 --fetch-gaia         # same for DR3 (the default release)
-uv run python scripts/export_processed.py --release dr2 --fetch-gaia
-uv run python scripts/export_processed.py --release dr1 --fetch-gaia
-uv run python scripts/export_processed.py --fetch-exoplanets                 # NASA giant planets
-uv run python scripts/export_processed.py --fetch-euclid                     # Euclid × Gaia DR3
+uv run scripts/export_data.py --release dr4 --fetch-gaia         # DR4 charts from the Gaia Archive
+uv run scripts/export_data.py --release dr4 --fetch-companions   # DR4 planet candidates
+uv run scripts/export_data.py --release dr3 --fetch-gaia         # same for DR3 (the default release)
+uv run scripts/export_data.py --release dr2 --fetch-gaia
+uv run scripts/export_data.py --release dr1 --fetch-gaia
+uv run scripts/export_data.py --fetch-exoplanets                 # NASA giant planets
+uv run scripts/export_data.py --fetch-euclid                     # Euclid × Gaia DR3
 ```
 
 - **Without a `--fetch` option nothing is downloaded**: the manifest entries are rebuilt from the files on disk. Use this after changing a text or a label in the export code.

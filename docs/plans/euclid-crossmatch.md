@@ -5,7 +5,7 @@
 ## Ce qui est fait
 
 - `gaia_export/euclid.py` : choix des zones, requêtes IRSA, classement de chaque objet, écriture du JSON et des entrées du manifeste.
-- `scripts/export_processed.py` : option `--fetch-euclid`.
+- `scripts/export_data.py` : option `--fetch-euclid`.
 - `tests/test_euclid.py` : 15 tests sur les règles d'appariement, le choix des zones et le format de sortie.
 - Frontend : groupe « Et le télescope Euclid ? » avec deux graphiques en barres empilées à 100 % (`frontend/src/lib/charts/crossmatch.ts`), textes en français et en anglais.
 - README et AGENTS mis à jour.
@@ -38,7 +38,7 @@ Tables IRSA (noms vérifiés dans TAP_SCHEMA) : `euclid_dr1_mer_catalogue_wide_s
    ```
 2. Lancer l'export :
    ```bash
-   uv run python scripts/export_processed.py --fetch-euclid
+   uv run scripts/export_data.py --fetch-euclid
    ```
    Les résultats de chaque zone sont mis en cache dans `data/cache/euclid/`. Une relance reprend là où l'export s'est arrêté. Il faut supprimer ce dossier pour tout retélécharger.
 3. Remettre les fichiers que l'export DR3 réécrit avec seulement une nouvelle date d'export (`git diff data/` puis `git checkout --` sur ces fichiers). Ne garder que `summary/euclid_crossmatch.json` et les deux nouvelles entrées du manifeste.
