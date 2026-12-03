@@ -39,7 +39,16 @@ export type StoryItem = StoryPanel | StoryGroup | StoryCompare
 
 export const storyItems: StoryItem[] = [
 	{ type: "panel", id: "catalog_totals", kind: "kpi" },
-	{ type: "panel", id: "hr_diagram_bins", kind: "hr", icon: "star" },
+	{
+		type: "group",
+		id: "galaxies",
+		titleKey: "sectionGalaxies",
+		icon: "galaxy",
+		children: [
+			{ id: "galaxy_funnel", kind: "funnel" },
+			{ id: "galaxy_distances", kind: "galaxy-distances" },
+		],
+	},
 	{
 		type: "panel",
 		id: "binary_periods",
@@ -47,7 +56,13 @@ export const storyItems: StoryItem[] = [
 		icon: "binary",
 		titleKey: "sectionBinaries",
 	},
-	{ type: "panel", id: "black_holes", kind: "black-holes", icon: "blackhole" },
+	{ type: "panel", id: "hr_diagram_bins", kind: "hr", icon: "star" },
+	{
+		type: "panel",
+		id: "milky_way_space3d",
+		kind: "galaxy-3d",
+		icon: "milkyway",
+	},
 	{
 		type: "compare",
 		id: "exoplanets",
@@ -61,6 +76,7 @@ export const storyItems: StoryItem[] = [
 		],
 		missingHints: { dr3: "exoplanetsDr3Hint" },
 	},
+	{ type: "panel", id: "black_holes", kind: "black-holes", icon: "blackhole" },
 	{
 		type: "group",
 		id: "asteroids",
@@ -70,22 +86,6 @@ export const storyItems: StoryItem[] = [
 			{ id: "asteroid_positions", kind: "asteroid-map" },
 			{ id: "asteroid_types", kind: "asteroid-types" },
 		],
-	},
-	{
-		type: "group",
-		id: "galaxies",
-		titleKey: "sectionGalaxies",
-		icon: "galaxy",
-		children: [
-			{ id: "galaxy_funnel", kind: "funnel" },
-			{ id: "galaxy_distances", kind: "galaxy-distances" },
-		],
-	},
-	{
-		type: "panel",
-		id: "milky_way_space3d",
-		kind: "galaxy-3d",
-		icon: "milkyway",
 	},
 	{
 		type: "group",
