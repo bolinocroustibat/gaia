@@ -317,7 +317,7 @@ $effect(() => {
     padding: 0 clamp(1.25rem, 6vw, 5.5rem) 4rem;
     color: var(--muted);
     font-family: var(--font-mono);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.02em;
   }
 
   .views {
@@ -334,8 +334,7 @@ $effect(() => {
     color: var(--muted);
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   footer p {

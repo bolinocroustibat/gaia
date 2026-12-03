@@ -43,7 +43,7 @@ const options: { value: Locale; labelKey: "langFr" | "langEn" }[] = [
     color: var(--muted);
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.02em;
     cursor: pointer;
     transition: color 0.15s ease, background 0.15s ease;
   }

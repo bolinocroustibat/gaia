@@ -177,7 +177,7 @@ const ghost = $derived.by(() => {
     margin-top: 0.4rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
     color: var(--muted);
   }
 

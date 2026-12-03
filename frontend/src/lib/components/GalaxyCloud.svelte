@@ -99,9 +99,8 @@ $effect(() => {
     color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.02em;
     line-height: 1.2;
-    text-transform: uppercase;
     white-space: nowrap;
     pointer-events: none;
   }

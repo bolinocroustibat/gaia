@@ -99,8 +99,7 @@ $effect(() => {
   .plot-host :global(.orbit-credit) {
     margin-top: 0.35rem;
     font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .plot-host :global(svg) {
@@ -156,8 +155,7 @@ $effect(() => {
 
   .plot-host :global(.family-name) {
     color: var(--accent);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .plot-host :global(.hr-figure:not(.is-visible) .hr-mark),

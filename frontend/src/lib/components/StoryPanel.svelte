@@ -161,6 +161,6 @@ const binaryView = $derived(
     margin: 0;
     color: var(--muted);
     font-family: var(--font-mono);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.02em;
   }
 </style>
