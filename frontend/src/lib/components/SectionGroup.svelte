@@ -27,7 +27,6 @@ let {
     display: grid;
     gap: clamp(2rem, 5vw, 3.25rem);
     padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 6vw, 5.5rem);
-    border-top: 1px solid var(--line);
   }
 
   h2 {

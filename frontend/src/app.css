@@ -3,6 +3,7 @@
 	--paper: #f4f1ea;
 	--muted: #8a8680;
 	--line: #2a2a28;
+	--band: #1b1b19;
 	--accent: #d6ff4a;
 	--kpi-galaxy: #a78bfa;
 	--kpi-qso: #4ec4ff;
@@ -48,4 +49,8 @@ strong.num {
 	font-weight: inherit;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
+}
+
+main > section:nth-of-type(even) {
+	background: var(--band);
 }
