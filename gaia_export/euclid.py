@@ -718,12 +718,11 @@ def crossmatch_count(path: Path) -> int:
     return crossmatch_total(json.loads(path.read_text(encoding="utf-8")))
 
 
-def manifest_entries(path: Path) -> list[dict[str, Any]]:
+def manifest_entries(path: Path, relative: str) -> list[dict[str, Any]]:
     """Manifest entries for both charts, once the summary exists."""
     count = crossmatch_count(path)
     if not count:
         return []
-    relative = f"summary/{path.name}"
     common = {
         "path": relative,
         "tier": "A",

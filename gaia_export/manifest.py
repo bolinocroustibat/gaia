@@ -46,16 +46,19 @@ def entries_of_other_releases(path: Path, release_id: str) -> list[dict[str, Any
 
 def merge_release_entries(
     path: Path,
-    release_id: str,
+    release_id: str | None,
     entries: list[dict[str, Any]],
     *,
     owned: Iterable[str] | None = None,
+    refreshed: bool = True,
 ) -> dict[str, Any]:
     """Replace this export's entries for one release and keep every other entry.
 
     ``owned`` names the dataset ids this export writes, including ids it left out
     because their file is empty. It defaults to the ids in ``entries``. Two DR4
     exports (companions and catalogue charts) thus keep each other's entries.
+    The manifest date, shown as the last data update, moves only when
+    ``refreshed``: rebuilding entries from files on disk keeps it.
     """
     replaced = set(owned) if owned is not None else set()
     replaced.update(str(entry["id"]) for entry in entries)
@@ -65,7 +68,8 @@ def merge_release_entries(
         for dataset in manifest["datasets"]
         if not (dataset.get("release") == release_id and dataset.get("id") in replaced)
     ] + entries
-    manifest["generated_at"] = datetime.now(UTC).isoformat()
+    if refreshed:
+        manifest["generated_at"] = datetime.now(UTC).isoformat()
     write_manifest(path, manifest)
     return manifest
 

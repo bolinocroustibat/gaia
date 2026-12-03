@@ -18,7 +18,7 @@ from gaia_export.release import DR4, Release
 from gaia_export.validate import check_file_size
 
 BLACK_HOLES_PATH = "dr4/points/black_holes.json"
-DR3_BLACK_HOLES_PATH = "points/black_holes.json"
+DR3_BLACK_HOLES_PATH = "dr3/points/black_holes.json"
 
 
 # Values published at discovery, from Gaia DR3 astrometry and ground spectroscopy:

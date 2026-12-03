@@ -30,7 +30,7 @@ _METHOD_SERIES = {
 PLANET_DISTANCES_PATH = "dr4/exoplanets/planet_distances.json"
 PLANET_PERIODS_PATH = "dr4/binned/planet_periods.json"
 TRANSIT_SIZES_PATH = "dr4/exoplanets/transit_sizes.json"
-GIANT_ORBITS_PATH = "exoplanets/giant_orbits.json"
+GIANT_ORBITS_PATH = "external/nasa/giant_orbits.json"
 
 
 def _first(rows: Sequence[Mapping[str, Any]], name: str) -> Any:

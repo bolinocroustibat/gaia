@@ -1,9 +1,11 @@
-"""DR4 export must not relabel the DR3 manifest."""
+"""Release exports: one folder per catalogue, manifest merged per release."""
 
 import importlib.util
 import json
 import shutil
 from pathlib import Path
+
+import pytest
 
 _SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "export_processed.py"
 _SPEC = importlib.util.spec_from_file_location("export_processed_under_test", _SCRIPT)
@@ -11,12 +13,23 @@ assert _SPEC is not None and _SPEC.loader is not None
 _MODULE = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_MODULE)
 
+_PROCESSED = _SCRIPT.parents[1] / "data" / "processed"
 
-def test_dr4_leaves_the_manifest_unchanged(tmp_path, capsys) -> None:
-    code = _MODULE.main(["--release", "dr4", "--processed-dir", str(tmp_path)])
-    assert code == 0
-    assert not (tmp_path / "manifest.json").exists()
-    assert "--fetch-gaia" in capsys.readouterr().out
+
+@pytest.fixture(autouse=True)
+def no_archive(monkeypatch) -> None:
+    def refuse(*args, **kwargs):
+        raise AssertionError("an offline export must not query the archive")
+
+    from astroquery.gaia import Gaia
+
+    monkeypatch.setattr(Gaia, "launch_job_async", refuse)
+
+
+def _datasets(folder: Path) -> list[dict]:
+    return json.loads((folder / "manifest.json").read_text(encoding="utf-8"))[
+        "datasets"
+    ]
 
 
 def test_companion_flag_requires_dr4(tmp_path, capsys) -> None:
@@ -26,35 +39,37 @@ def test_companion_flag_requires_dr4(tmp_path, capsys) -> None:
     assert "Pass --release dr4" in capsys.readouterr().err
 
 
-def test_dr3_manifest_tags_gaia_datasets(tmp_path) -> None:
-    orbits = (
-        _SCRIPT.parents[1] / "data" / "processed" / "exoplanets" / "giant_orbits.json"
+def test_dr3_export_writes_its_folder_and_tags_entries(tmp_path) -> None:
+    (tmp_path / "external" / "nasa").mkdir(parents=True)
+    shutil.copy(
+        _PROCESSED / "external" / "nasa" / "giant_orbits.json",
+        tmp_path / "external" / "nasa" / "giant_orbits.json",
     )
-    (tmp_path / "exoplanets").mkdir()
-    shutil.copy(orbits, tmp_path / "exoplanets" / "giant_orbits.json")
-
-    code = _MODULE.main(["--processed-dir", str(tmp_path)])
+    missing_csv = tmp_path / "none.csv"
+    code = _MODULE.main(
+        ["--processed-dir", str(tmp_path), "--galaxies-csv", str(missing_csv)]
+    )
     assert code == 0
-    manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schemaVersion"] == 2
-    releases = {
-        dataset["id"]: dataset.get("release") for dataset in manifest["datasets"]
-    }
+    assert (tmp_path / "dr3" / "summary" / "catalog_totals.json").is_file()
+    releases = {d["id"]: d.get("release") for d in _datasets(tmp_path)}
     assert releases.pop("giant_orbits") is None
-    assert releases
     assert set(releases.values()) == {"dr3"}
+    paths = [d["path"] for d in _datasets(tmp_path)]
+    assert all(p.startswith(("dr3/", "external/")) for p in paths)
 
 
-def test_dr3_export_keeps_dr4_entries(tmp_path) -> None:
-    orbits = (
-        _SCRIPT.parents[1] / "data" / "processed" / "exoplanets" / "giant_orbits.json"
+def test_offline_rebuild_matches_the_published_manifest(tmp_path) -> None:
+    shutil.copytree(_PROCESSED, tmp_path, dirs_exist_ok=True)
+    before = {(d.get("release"), d["id"]) for d in _datasets(tmp_path)}
+    missing_csv = tmp_path / "none.csv"
+    assert (
+        _MODULE.main(
+            ["--processed-dir", str(tmp_path), "--galaxies-csv", str(missing_csv)]
+        )
+        == 0
     )
-    (tmp_path / "exoplanets").mkdir()
-    shutil.copy(orbits, tmp_path / "exoplanets" / "giant_orbits.json")
-    dr4 = {"id": "planet_periods", "release": "dr4", "path": "dr4/x.json"}
-    (tmp_path / "manifest.json").write_text(json.dumps({"datasets": [dr4]}))
-
-    assert _MODULE.main(["--processed-dir", str(tmp_path)]) == 0
-    manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
-    assert dr4 in manifest["datasets"]
-    assert any(d["id"] == "giant_orbits" for d in manifest["datasets"])
+    assert _MODULE.main(["--release", "dr4", "--processed-dir", str(tmp_path)]) == 0
+    after = _datasets(tmp_path)
+    assert {(d.get("release"), d["id"]) for d in after} == before
+    for dataset in after:
+        assert (tmp_path / dataset["path"]).is_file()

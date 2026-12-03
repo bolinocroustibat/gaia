@@ -161,7 +161,7 @@ def test_site_files_and_manifest_entries(tmp_path) -> None:
         "transit_sizes",
     ]
     assert {entry["release"] for entry in entries} == {"dr4"}
-    assert entries[0]["comparePath"] == "exoplanets/giant_orbits.json"
+    assert entries[0]["comparePath"] == "external/nasa/giant_orbits.json"
     assert dr4_exoplanet_entries(distances=0, periods=0, sizes=0) == []
 
 
@@ -205,3 +205,14 @@ def test_manifest_merge_dates_the_manifest(tmp_path) -> None:
     )
     merge_release_entries(path, "dr4", [{"id": "planet_periods", "release": "dr4"}])
     assert json.loads(path.read_text())["generated_at"] > "2000-01-01T00:00:00+00:00"
+
+
+def test_manifest_rebuild_keeps_the_date(tmp_path) -> None:
+    path = tmp_path / "manifest.json"
+    write_manifest(
+        path, build_manifest(datasets=[], generated_at="2000-01-01T00:00:00+00:00")
+    )
+    merge_release_entries(
+        path, "dr4", [{"id": "planet_periods", "release": "dr4"}], refreshed=False
+    )
+    assert json.loads(path.read_text())["generated_at"] == "2000-01-01T00:00:00+00:00"

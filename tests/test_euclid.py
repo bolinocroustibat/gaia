@@ -260,8 +260,9 @@ def test_summary_round_trip(tmp_path) -> None:
         "both_uncertain": 0,
         "euclid_only": 0,
     }
-    entries = manifest_entries(path)
+    entries = manifest_entries(path, "external/euclid/crossmatch.json")
     assert [entry["id"] for entry in entries] == ["euclid_overlap", "euclid_recovery"]
+    assert entries[0]["path"] == "external/euclid/crossmatch.json"
     assert stored["gaia_rows"][0]["counts"] == {
         "both_sure": 1,
         "both_uncertain": 0,
@@ -271,4 +272,4 @@ def test_summary_round_trip(tmp_path) -> None:
 
 
 def test_no_manifest_entry_without_data(tmp_path) -> None:
-    assert manifest_entries(tmp_path / "missing.json") == []
+    assert manifest_entries(tmp_path / "missing.json", "external/euclid/x.json") == []
