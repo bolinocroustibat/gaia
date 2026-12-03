@@ -59,3 +59,43 @@ export function formatField(
 export function keepPunctuation(text: string): string {
 	return text.replace(/ ([?!:;])/g, "\u202f$1")
 }
+
+export type TextPart = { text: string; number: boolean }
+
+const NUMBER =
+	/(?<![\p{L}\p{N}-])\d+(?:[\u202f\u00a0 ,.]\d{1,3})*(?:[\u202f\u00a0 ]?%)?(?: (?:millions?|milliards?|billions?))?(?![\p{L}\p{N}])/gu
+const SCALE = / (?:millions?|milliards?|billions?)$/
+const YEAR = /^(?:1[89]|20)\d{2}$/
+
+function isHighlighted(figure: string): boolean {
+	if (YEAR.test(figure) || figure.endsWith("%")) return false
+	if (SCALE.test(figure)) return true
+	return Number(figure.replace(/[^\d]/g, "")) >= 100
+}
+
+export function splitNumbers(text: string): TextPart[] {
+	const parts: TextPart[] = []
+	let last = 0
+	for (const match of text.matchAll(NUMBER)) {
+		const start = match.index ?? 0
+		if (!isHighlighted(match[0])) continue
+		if (start > last)
+			parts.push({ text: text.slice(last, start), number: false })
+		parts.push({ text: match[0], number: true })
+		last = start + match[0].length
+	}
+	if (last < text.length) parts.push({ text: text.slice(last), number: false })
+	return parts
+}
+
+export function setHighlightedText(element: HTMLElement, text: string): void {
+	element.replaceChildren(
+		...splitNumbers(text).map((part) => {
+			if (!part.number) return document.createTextNode(part.text)
+			const strong = document.createElement("strong")
+			strong.className = "num"
+			strong.textContent = part.text
+			return strong
+		}),
+	)
+}

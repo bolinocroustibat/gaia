@@ -1,5 +1,5 @@
 import * as Plot from "@observablehq/plot"
-import { formatCompact, formatCount } from "../format"
+import { formatCompact, formatCount, setHighlightedText } from "../format"
 import type { Locale } from "../i18n/locale.svelte"
 import { type MessageKey, t } from "../i18n/messages"
 import { plotStyle, theme } from "../theme"
@@ -277,9 +277,12 @@ function stackedPeriodPlot(
 	figure.append(svg, legend)
 	if (config.captionKey) {
 		const caption = document.createElement("figcaption")
-		caption.textContent = t(locale, config.captionKey)
-			.replace("{count}", formatCount(bins.solutions, locale))
-			.replace("{binaries}", formatCount(bins.binaries ?? 0, locale))
+		setHighlightedText(
+			caption,
+			t(locale, config.captionKey)
+				.replace("{count}", formatCount(bins.solutions, locale))
+				.replace("{binaries}", formatCount(bins.binaries ?? 0, locale)),
+		)
 		figure.append(caption)
 	}
 	return figure

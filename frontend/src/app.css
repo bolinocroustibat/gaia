@@ -42,3 +42,10 @@ h1,
 h2 {
 	text-wrap: pretty;
 }
+
+strong.num {
+	color: var(--accent);
+	font-weight: inherit;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}

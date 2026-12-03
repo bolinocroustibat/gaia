@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { Snippet } from "svelte"
-import { keepPunctuation } from "../format"
+import { keepPunctuation, splitNumbers } from "../format"
 
 let {
 	id,
@@ -31,7 +31,7 @@ const paragraphs = $derived(
     <h2 id="section-{id}">{keepPunctuation(title)}</h2>
     <div class="help">
       {#each paragraphs as paragraph}
-        <p>{keepPunctuation(paragraph)}</p>
+        <p>{#each splitNumbers(keepPunctuation(paragraph)) as part}{#if part.number}<strong class="num">{part.text}</strong>{:else}{part.text}{/if}{/each}</p>
       {/each}
     </div>
     {#if caption}

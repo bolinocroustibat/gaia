@@ -1,5 +1,5 @@
 import * as Plot from "@observablehq/plot"
-import { formatCompact, formatCount } from "../format"
+import { formatCompact, formatCount, setHighlightedText } from "../format"
 import type { Locale } from "../i18n/locale.svelte"
 import { type MessageKey, t } from "../i18n/messages"
 import { plotStyle, theme } from "../theme"
@@ -225,7 +225,7 @@ function stackedShares(
 		legend.append(item)
 	}
 	const note = document.createElement("figcaption")
-	note.textContent = caption
+	setHighlightedText(note, caption)
 	figure.append(svg, legend, note)
 	return figure
 }
