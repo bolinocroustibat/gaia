@@ -506,7 +506,7 @@ def main(argv: list[str] | None = None) -> int:
                     "distance_pc",
                     "phot_g_mean_mag",
                 ],
-                "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets qui sont assez proches, on voit la forme de la Voie lactée, notre galaxie, émerger.",
+                "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets dont Gaia mesure bien la distance, presque tous à moins de 12\u00a0000 années-lumière, on voit la forme de la Voie lactée, notre galaxie, émerger.",
             }
         )
 

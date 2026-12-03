@@ -115,7 +115,7 @@ export function mountGalaxyCloud(
 	const camera = new THREE.PerspectiveCamera(42, 1, span / 200, span * 20)
 	// Galactic height is z. Keep that axis upright so the disk lies flat, edge-on as a horizontal band.
 	camera.up.set(0, 0, 1)
-	camera.position.set(cx + span * 0.15, cy - span * 0.95, cz + span * 0.42)
+	camera.position.set(cx + span * 0.262, cy - span * 1.659, cz)
 
 	const renderer = new THREE.WebGLRenderer({
 		canvas,

@@ -88,7 +88,7 @@ const datasetEn: Record<
 	milky_way_space3d: {
 		label: "Our Galaxy",
 		helpText:
-			"When you observe this many celestial bodies, does a shape emerge?\n\nIf we keep only the objects that are close enough, the shape of the Milky Way, our galaxy, emerges.",
+			"When you observe this many celestial bodies, does a shape emerge?\n\nIf we keep only the objects whose distance Gaia measures well, almost all within 12,000 light-years, the shape of the Milky Way, our galaxy, emerges.",
 	},
 	disk_stars_sample: {
 		label: "Disk star sample",

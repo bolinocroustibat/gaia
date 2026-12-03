@@ -128,11 +128,11 @@ $effect(() => {
   }
 
   .hint {
-    margin: 0.85rem 0 0;
+    margin: 0.9rem 0 0;
+    max-width: 36rem;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.78rem;
+    line-height: 1.45;
   }
 </style>

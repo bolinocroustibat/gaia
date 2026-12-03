@@ -91,7 +91,7 @@
         "distance_pc",
         "phot_g_mean_mag"
       ],
-      "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets qui sont assez proches, on voit la forme de la Voie lactée, notre galaxie, émerger.",
+      "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets dont Gaia mesure bien la distance, presque tous à moins de 12 000 années-lumière, on voit la forme de la Voie lactée, notre galaxie, émerger.",
       "release": "dr3"
     },
     {
@@ -164,6 +164,24 @@
       "helpText": "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la durée d’un tour : les tours courts par les éclipses, quand la lumière baisse ; les tours moyens par la spectroscopie, quand l’étoile s’approche et s’éloigne de nous ; les tours longs par l’astrométrie, quand l’étoile se déplace de côté dans le ciel.",
       "count": 5223315,
       "sourceNote": "gaiadr4.nss_two_body_orbit, période orbitale",
+      "release": "dr4"
+    },
+    {
+      "id": "milky_way_space3d",
+      "path": "dr4/points/milky_way_space3d.json",
+      "tier": "C",
+      "format": "columnar",
+      "label": "Notre Galaxie",
+      "count": 79993,
+      "tooltipFields": [
+        "source_id",
+        "x_gc",
+        "y_gc",
+        "z_gc",
+        "distance_pc",
+        "phot_g_mean_mag"
+      ],
+      "helpText": "En observant autant d'astres, voit-on une forme émerger ?\n\nSi l'on prend uniquement les objets dont Gaia mesure bien la distance, presque tous à moins de 12 000 années-lumière, on voit la forme de la Voie lactée, notre galaxie, émerger.",
       "release": "dr4"
     },
     {
