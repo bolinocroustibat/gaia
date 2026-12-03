@@ -1,0 +1,35 @@
+{
+  "release": "Gaia DR2",
+  "generated_at": "2026-12-03T13:25:38.451390+00:00",
+  "source": "gaiadr2.gaia_source, Gaia-CRF2 quasars (AllWISE AGN and IERS cross-matches) via astroquery",
+  "license": {
+    "id": "CC BY-NC 3.0 IGO",
+    "url": "https://www.cosmos.esa.int/web/gaia-users/license"
+  },
+  "credit": "ESA, Gaia DPAC",
+  "bar_rows": [
+    {
+      "object_type": "qso_reference",
+      "label": "Quasars de référence",
+      "count": 556869
+    },
+    {
+      "id": "other_sources_dr2",
+      "object_type": "other_sources",
+      "label": "étoiles et autres objets",
+      "count": 1692362266
+    }
+  ],
+  "rows": [
+    {
+      "id": "objects_total",
+      "label": "Objets recensés par Gaia, dont…",
+      "count": 1692919135
+    },
+    {
+      "id": "qso_reference",
+      "label": "quasars de référence\n(des quasars très lointains dont Gaia mesure la position, pour fixer un repère immobile dans le ciel)",
+      "count": 556869
+    }
+  ]
+}
