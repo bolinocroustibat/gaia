@@ -58,37 +58,34 @@ function tooltipText(
 </script>
 
 <div class="release-switch" role="group" aria-label={caption}>
-  <div class="options">
-    {#each options as option (option.id)}
-      {@const enabled = available.includes(option.id)}
-      {@const tip = tooltipText(option, enabled)}
-      {@const tipId = `${uid}-${option.id}-tip`}
-      <button
-        type="button"
-        class:active={value === option.id}
-        class:tapped={tapped === option.id}
-        aria-pressed={value === option.id}
-        aria-disabled={enabled ? undefined : "true"}
-        aria-describedby={tip ? tipId : undefined}
-        onclick={() => {
-          if (!enabled) {
-            tapped = tapped === option.id ? null : option.id
-            return
-          }
-          if (option.id !== value) onchange(option.id)
-        }}
-        onblur={() => {
-          if (tapped === option.id) tapped = null
-        }}
-      >
-        <span class="tick" aria-hidden="true"></span>
-        {option.label}
-        {#if tip}
-          <span class="tooltip" role="tooltip" id={tipId}>{tip}</span>
-        {/if}
-      </button>
-    {/each}
-  </div>
+  {#each options as option (option.id)}
+    {@const enabled = available.includes(option.id)}
+    {@const tip = tooltipText(option, enabled)}
+    {@const tipId = `${uid}-${option.id}-tip`}
+    <button
+      type="button"
+      class:active={value === option.id}
+      class:tapped={tapped === option.id}
+      aria-pressed={value === option.id}
+      aria-disabled={enabled ? undefined : "true"}
+      aria-describedby={tip ? tipId : undefined}
+      onclick={() => {
+        if (!enabled) {
+          tapped = tapped === option.id ? null : option.id
+          return
+        }
+        if (option.id !== value) onchange(option.id)
+      }}
+      onblur={() => {
+        if (tapped === option.id) tapped = null
+      }}
+    >
+      {option.label}
+      {#if tip}
+        <span class="tooltip" role="tooltip" id={tipId}>{tip}</span>
+      {/if}
+    </button>
+  {/each}
 </div>
 
 <style>
@@ -96,17 +93,10 @@ function tooltipText(
     position: relative;
     display: inline-flex;
     margin-top: 0.9rem;
-  }
-
-  .options {
-    display: inline-flex;
     border: 1px solid var(--line);
   }
 
   button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
     margin: 0;
     padding: 0.5rem 0.85rem;
     border: none;
@@ -116,45 +106,16 @@ function tooltipText(
     font-size: 0.74rem;
     letter-spacing: 0.02em;
     cursor: pointer;
-    transition:
-      color 0.15s ease,
-      background 0.15s ease,
-      box-shadow 0.15s ease;
+    transition: color 0.15s ease, background 0.15s ease;
   }
 
-  .tick {
-    width: 0.55rem;
-    height: 0.55rem;
-    border: 1px solid currentColor;
-    transition:
-      background 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-
-  button:hover:not([aria-disabled="true"]):not(.active) {
-    background: color-mix(in srgb, var(--paper) 5%, transparent);
+  button:hover:not([aria-disabled="true"]) {
     color: var(--paper);
   }
 
-  button:hover:not([aria-disabled="true"]):not(.active) .tick {
-    border-color: var(--accent);
-  }
-
-  button:focus-visible {
-    outline: 1px solid var(--accent);
-    outline-offset: 2px;
-  }
-
   button.active {
-    box-shadow: inset 0 0 0 1px var(--accent);
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    background: var(--line);
     color: var(--accent);
-    cursor: default;
-  }
-
-  button.active .tick {
-    background: var(--accent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
   }
 
   button[aria-disabled="true"] {
