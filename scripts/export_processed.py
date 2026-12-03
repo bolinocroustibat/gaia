@@ -40,6 +40,13 @@ from gaia_export.companions.site import (
     write_planet_periods,
     write_transit_sizes,
 )
+from gaia_export.euclid import (
+    EuclidArchiveError,
+    export_euclid_crossmatch,
+)
+from gaia_export.euclid import (
+    manifest_entries as euclid_manifest_entries,
+)
 from gaia_export.exoplanets import NASA_CREDIT, export_giant_orbits, giant_orbits_count
 from gaia_export.galaxies import export_local_galaxies
 from gaia_export.galaxy_distances import export_galaxy_distances, galaxy_distance_count
@@ -59,8 +66,8 @@ from gaia_export.stars import (
 from gaia_export.summary import export_summary
 from gaia_export.validate import check_file_size
 
-# Datasets that do not come from a Gaia catalogue, so they carry no release.
-NON_GAIA_DATASETS = frozenset({"giant_orbits"})
+# Datasets that do not come from a Gaia catalogue alone, so they carry no release.
+NON_GAIA_DATASETS = frozenset({"giant_orbits", "euclid_overlap", "euclid_recovery"})
 
 
 def _columnar_count(path: Path) -> int:
@@ -137,6 +144,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Refresh confirmed giant-planet orbits from the NASA Exoplanet Archive",
     )
     parser.add_argument(
+        "--fetch-euclid",
+        action="store_true",
+        help="Refresh the Euclid DR1 × Gaia DR3 comparison from the NASA IRSA mirror",
+    )
+    parser.add_argument(
         "--fetch-companions",
         action="store_true",
         help="Refresh DR4 planet candidates and the pre-release along-scan series",
@@ -154,10 +166,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     release = get_release(args.release)
     if release.id == "dr4":
-        if args.fetch_gaia or args.fetch_exoplanets:
+        if args.fetch_gaia or args.fetch_exoplanets or args.fetch_euclid:
             print(
-                "Ignoring --fetch-gaia and --fetch-exoplanets on DR4. "
-                "Those extracts still read DR3 tables or the NASA archive."
+                "Ignoring --fetch-gaia, --fetch-exoplanets and --fetch-euclid on DR4. "
+                "Those extracts still read DR3 tables or other archives."
             )
         return _export_dr4(args.processed_dir, fetch_companions=args.fetch_companions)
     if args.fetch_companions:
@@ -198,6 +210,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.fetch_exoplanets:
         orbit_count = export_giant_orbits(orbits_path)
         print(f"Giant exoplanet orbits: {orbit_count:,}")
+
+    euclid_path = processed_dir / "summary" / "euclid_crossmatch.json"
+    if args.fetch_euclid:
+        try:
+            export_euclid_crossmatch(
+                euclid_path, cache_dir=processed_dir.parent / "cache" / "euclid"
+            )
+        except EuclidArchiveError as exc:
+            print(
+                f"Euclid comparison not refreshed, the file on disk is kept: {exc}",
+                file=sys.stderr,
+            )
 
     for path in processed_dir.rglob("*.json"):
         if path.name == "manifest.json":
@@ -291,6 +315,8 @@ def main(argv: list[str] | None = None) -> int:
                 "tooltipFields": ["pl_name", "hostname", "pl_orbsmax", "pl_orbper"],
             }
         )
+
+    datasets.extend(euclid_manifest_entries(euclid_path))
 
     if milky_space_count:
         datasets.append(

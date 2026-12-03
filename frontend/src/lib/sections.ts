@@ -11,7 +11,7 @@ export type StoryPanel = {
 export type StoryGroup = {
 	type: "group"
 	id: string
-	titleKey: "sectionGalaxies" | "sectionBinaries"
+	titleKey: "sectionGalaxies" | "sectionBinaries" | "sectionEuclid"
 	children: Omit<StoryPanel, "type">[]
 }
 
@@ -66,4 +66,13 @@ export const storyItems: StoryItem[] = [
 		],
 	},
 	{ type: "panel", id: "milky_way_space3d", kind: "galaxy-3d" },
+	{
+		type: "group",
+		id: "euclid",
+		titleKey: "sectionEuclid",
+		children: [
+			{ id: "euclid_overlap", kind: "euclid-overlap" },
+			{ id: "euclid_recovery", kind: "euclid-recovery" },
+		],
+	},
 ]
