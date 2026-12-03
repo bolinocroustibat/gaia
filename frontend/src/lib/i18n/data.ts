@@ -51,13 +51,13 @@ const datasetEn: Record<
 		sourceNote: "gaiadr4.bh_two_body_orbit, dark companion mass and parallax",
 	},
 	giant_orbits: {
-		label: "Already confirmed by other telescopes",
+		label: "Already confirmed by other telescopes (NASA)",
 		helpText:
 			"Giant planets already confirmed, from NASA’s catalogue. They sit on the same axis as Gaia’s candidates, just below.",
 		sourceNote: "NASA Exoplanet Archive, confirmed planets (pscomppars)",
 	},
 	planet_distances: {
-		label: "Gaia’s candidates",
+		label: "How far from their star?",
 		helpText:
 			"Gaia DR4 publishes about 9,600 candidates, which other telescopes still have to confirm: the chart shows the 1,604 whose distance could be estimated. With 66 months of observations, Gaia DR4 at last sees distant planets go once around their star. Gaia mostly spots planets that orbit far from their star, where the star moves the most across the sky, or on the contrary very close, when the planet passes in front of its star.",
 		sourceNote:

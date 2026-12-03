@@ -146,7 +146,7 @@
       "comparePath": "external/nasa/giant_orbits.json",
       "tier": "C",
       "format": "columnar",
-      "label": "Les candidates de Gaia",
+      "label": "À quelle distance de leur étoile ?",
       "helpText": "Gaia DR4 publie près de 9 600 candidates, que d’autres télescopes devront encore confirmer : le graphique montre les 1 604 dont on a pu estimer la distance. Avec 66 mois d’observations, Gaia DR4 voit enfin des planètes lointaines faire un tour complet. Gaia repère surtout les planètes qui tournent loin de leur étoile, car c’est là que l’étoile se déplace le plus dans le ciel, ou au contraire tout près, quand la planète passe devant son étoile.",
       "count": 1604,
       "sourceNote": "nss_two_body_orbit, rvs_two_body_orbit, vari_planetary_transit ; distance par la troisième loi de Kepler"
@@ -268,7 +268,7 @@
       "path": "external/nasa/giant_orbits.json",
       "tier": "C",
       "format": "columnar",
-      "label": "Déjà confirmées par les autres télescopes",
+      "label": "Déjà confirmées par les autres télescopes (NASA)",
       "helpText": "Les planètes géantes déjà confirmées, d’après le catalogue de la NASA. Elles sont placées sur le même axe que les candidates de Gaia, juste en dessous.",
       "count": 1784,
       "credit": "NASA Exoplanet Archive",

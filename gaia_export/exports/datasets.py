@@ -186,7 +186,7 @@ def giant_orbits(path: str, count: int) -> dict[str, Any]:
         "path": path,
         "tier": "C",
         "format": "columnar",
-        "label": "Déjà confirmées par les autres télescopes",
+        "label": "Déjà confirmées par les autres télescopes (NASA)",
         "helpText": (
             "Les planètes géantes déjà confirmées, d’après le catalogue de la NASA. "
             "Elles sont placées sur le même axe que les candidates de Gaia, juste en "

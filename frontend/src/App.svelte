@@ -147,7 +147,7 @@ $effect(() => {
           )
           return meta ? [{ child, meta }] : []
         })}
-        {#if reference || children.length}
+        {#if children.length}
           <Section
             id={item.id}
             title={t(localeState.value, item.titleKey)}
@@ -163,24 +163,38 @@ $effect(() => {
               />
             {/snippet}
             <div class="views">
-              {#if reference}
-                {@const copy = localizedDataset(localeState.value, reference)}
-                <Subsection id={item.reference.id} title={copy.label} help={copy.helpText}>
-                  <StoryPanel
-                    kind={item.reference.kind}
-                    path={reference.path}
-                    comparePath={children.find(({ meta }) => meta.comparePath)?.meta.path}
-                  />
-                </Subsection>
-              {/if}
               {#each children as { child, meta } (child.id)}
                 {@const copy = localizedDataset(localeState.value, meta)}
                 <Subsection id={child.id} title={copy.label} help={copy.helpText}>
-                  <StoryPanel
-                    kind={child.kind}
-                    path={meta.path}
-                    comparePath={meta.comparePath}
-                  />
+                  {#if reference && meta.comparePath}
+                    <div class="stacked">
+                      <p class="stack-caption">
+                        {localizedDataset(localeState.value, reference).label}
+                      </p>
+                      <StoryPanel
+                        kind={item.reference.kind}
+                        path={reference.path}
+                        comparePath={meta.path}
+                      />
+                      <p class="stack-caption second">
+                        {t(localeState.value, "exoplanetsGaiaCaption").replace(
+                          "{release}",
+                          release.toUpperCase(),
+                        )}
+                      </p>
+                      <StoryPanel
+                        kind={child.kind}
+                        path={meta.path}
+                        comparePath={meta.comparePath}
+                      />
+                    </div>
+                  {:else}
+                    <StoryPanel
+                      kind={child.kind}
+                      path={meta.path}
+                      comparePath={meta.comparePath}
+                    />
+                  {/if}
                 </Subsection>
               {/each}
             </div>
@@ -332,6 +346,21 @@ $effect(() => {
   .views {
     display: grid;
     gap: clamp(3rem, 7vw, 4.5rem);
+  }
+
+  .stacked {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .stack-caption {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .stack-caption.second {
+    margin-top: 0.6rem;
   }
 
   footer {

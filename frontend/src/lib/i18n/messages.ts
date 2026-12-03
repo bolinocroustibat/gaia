@@ -72,6 +72,7 @@ export const messages = {
 		sectionExoplanets: "Des exoplanètes",
 		exoplanetsHelp:
 			"Une exoplanète, c’est une planète qui tourne autour d’une autre étoile que le Soleil. Elle est bien trop petite et trop sombre pour que Gaia la voie. Mais Gaia peut repérer son effet sur l’étoile : la planète la fait bouger un peu dans le ciel, la rapproche et l’éloigne de nous, ou cache un peu de sa lumière en passant devant. Cet effet n’est assez fort que pour les planètes géantes : les plus petites, comme la Terre, échappent presque toutes à Gaia.\n\nEn haut, les planètes géantes que les autres télescopes ont déjà confirmées ; en dessous, les candidates de Gaia, sur le même axe.",
+		exoplanetsGaiaCaption: "Candidates de Gaia {release}",
 		exoplanetsDr3Hint:
 			"Pas de version Gaia DR3 : elle ne reposait que sur 34 mois d’observations, trop peu pour voir une planète lointaine faire un tour complet autour de son étoile. Elle n’avait publié que près de 300 candidates.",
 		planetMass: "{mass} masses de Jupiter",
@@ -202,6 +203,7 @@ export const messages = {
 		sectionExoplanets: "Exoplanets",
 		exoplanetsHelp:
 			"An exoplanet is a planet that orbits a star other than the Sun. It is far too small and too dark for Gaia to see. But Gaia can spot its effect on the star: the planet makes it move a little across the sky, brings it toward and away from us, or hides a little of its light as it passes in front. The effect is only strong enough for giant planets: the smaller ones, like Earth, almost all escape Gaia.\n\nAt the top, the giant planets other telescopes have already confirmed; below, Gaia’s candidates, on the same axis.",
+		exoplanetsGaiaCaption: "Gaia {release} candidates",
 		exoplanetsDr3Hint:
 			"No Gaia DR3 version: it rested on only 34 months of observations, too few to see a distant planet go once around its star. It published only about 300 candidates.",
 		planetMass: "{mass} Jupiter masses",
