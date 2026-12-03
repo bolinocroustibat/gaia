@@ -35,19 +35,19 @@ const datasetEn: Record<
 	"binary_periods@dr4": {
 		label: "How does Gaia see them orbit?",
 		helpText:
-			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits when one star passes in front of the other and the light dips; middle ones when the star moves toward and then away from us; long ones when it shifts sideways across the sky. Of the 9,036,564 likely binary stars it spotted, Gaia could measure 5,223,315 orbits: those are the ones in the chart. It has not yet watched the others long enough to see a full orbit.",
+			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits when one star passes in front of the other and the light dips; middle ones when the star moves toward and then away from us; long ones when it shifts sideways across the sky.\n\nOf the 9,036,564 likely binary stars it spotted, Gaia could measure 5,223,315 orbits: those are the ones in the chart. It has not yet watched the others long enough to see a full orbit.",
 		sourceNote: "gaiadr4.nss_two_body_orbit, orbital period",
 	},
 	"black_holes@dr3": {
 		label: "Black holes",
 		helpText:
-			"When a very massive star dies, it can collapse into a black hole: a body so dense that not even light escapes. On its own, it is invisible. But if it has a companion star, Gaia sees that star orbit around… nothing. Gaia DR3 published no black hole catalogue. But 2 of them, Gaia BH1 and BH2, were found in its data later on. They are placed here with the mass and distance published at their discovery, in 2023.",
+			"When a very massive star dies, it can collapse into a black hole: a body so dense that not even light escapes. On its own, it is invisible. But if it has a companion star, Gaia sees that star orbit around… nothing.\n\nGaia DR3 published no black hole catalogue. But 2 of them, Gaia BH1 and BH2, were found in its data later on. They are placed here with the mass and distance published at their discovery, in 2023.",
 		sourceNote: "Gaia BH1 and BH2, El-Badry et al. 2023 (MNRAS)",
 	},
 	black_holes: {
 		label: "Black holes",
 		helpText:
-			"When a very massive star dies, it can collapse into a black hole: a body so dense that not even light escapes. On its own, it is invisible. But if it has a companion star, Gaia sees that star orbit around… nothing. With DR4, Gaia’s family now counts 26 confirmed black holes, plus 29 candidates, 15 of which have an estimated mass and appear on the chart.",
+			"When a very massive star dies, it can collapse into a black hole: a body so dense that not even light escapes. On its own, it is invisible. But if it has a companion star, Gaia sees that star orbit around… nothing.\n\nWith DR4, Gaia’s family now counts 26 confirmed black holes, plus 29 candidates, 15 of which have an estimated mass and appear on the chart.",
 		sourceNote: "gaiadr4.bh_two_body_orbit, dark companion mass and parallax",
 	},
 	giant_orbits: {
@@ -76,7 +76,7 @@ const datasetEn: Record<
 	binary_periods: {
 		label: "How does Gaia see them orbit?",
 		helpText:
-			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits when one star passes in front of the other and the light dips; middle ones when the star moves toward and then away from us; long ones when it shifts sideways across the sky. Of the 813,687 likely binary stars it spotted, Gaia could measure 442,043 orbits: those are the ones in the chart. It has not yet watched the others long enough to see a full orbit.",
+			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits when one star passes in front of the other and the light dips; middle ones when the star moves toward and then away from us; long ones when it shifts sideways across the sky.\n\nOf the 813,687 likely binary stars it spotted, Gaia could measure 442,043 orbits: those are the ones in the chart. It has not yet watched the others long enough to see a full orbit.",
 		sourceNote: "gaiadr3.nss_two_body_orbit, orbital period",
 	},
 	euclid_overlap: {
@@ -94,7 +94,7 @@ const datasetEn: Record<
 	hr_diagram_bins: {
 		label: "Three star families",
 		helpText:
-			"When you observe this many celestial bodies, do families show up? Yes! Most of the objects Gaia flags are stars. For each one, when it can, it measures a brightness and a color. Plot them on a diagram and three clear groups appear: three broad families, each tied to a stage in a star’s life.",
+			"When you observe this many celestial bodies, do families show up?\n\nYes! Most of the objects Gaia flags are stars. For each one, when it can, it measures a brightness and a color. Plot them on a diagram and three clear groups appear: three broad families, each tied to a stage in a star’s life.",
 		sourceNote: "Absolute G magnitude for sources with a reliable parallax",
 	},
 	milky_way_space3d: {

@@ -80,8 +80,8 @@ def hr_diagram(release: Release, path: str) -> dict[str, Any]:
         "format": "binned2d",
         "label": "Trois familles d'étoiles",
         "helpText": (
-            "En observant autant d'astres, voit-on des familles se dégager ? Oui ! "
-            "La plupart des objets repérés par Gaia sont des étoiles. Pour chacune, "
+            "En observant autant d'astres, voit-on des familles se dégager ?\n\n"
+            "Oui ! La plupart des objets repérés par Gaia sont des étoiles. Pour chacune, "
             "quand c'est possible, elle mesure une luminosité et une couleur. En les "
             "plaçant sur un diagramme, trois groupes nets apparaissent : trois grandes "
             "familles, qui correspondent à trois stades de la vie des étoiles."
@@ -137,7 +137,7 @@ def milky_way(release: Release, path: str, count: int) -> dict[str, Any]:
 _BLACK_HOLE_INTRO = (
     "Quand une étoile très massive meurt, elle peut s’effondrer en trou noir : "
     "un astre si dense que même la lumière n’en sort pas. Seul, il est invisible. "
-    "Mais s’il a une étoile compagne, Gaia la voit tourner autour de… rien. "
+    "Mais s’il a une étoile compagne, Gaia la voit tourner autour de… rien.\n\n"
 )
 
 
