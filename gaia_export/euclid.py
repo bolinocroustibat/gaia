@@ -523,7 +523,7 @@ def fetch_tiles(cache_dir: Path) -> list[Field]:
             tile = str(row["observationid"]).split("_", 1)[0]
             cached.append([tile, ra, dec])
         _write_cache(cache, cached)
-    return tile_fields([(tile, ra, dec) for tile, ra, dec in cached])
+    return tile_fields([(str(tile), float(ra), float(dec)) for tile, ra, dec in cached])
 
 
 def _field_cache(centre: Field, cache_dir: Path) -> Path:
@@ -544,24 +544,34 @@ def fetch_field(centre: Field, cache_dir: Path) -> dict[str, Any]:
     if cached is not None:
         return cached
 
-    gaia_rows = []
+    gaia: list[GaiaSource] = []
     for row in run_irsa(gaia_field_query(centre)):
         ra, dec = propagate(
             float(row["ra"]), float(row["dec"]), row["pmra"], row["pmdec"]
         )
-        gaia_rows.append(
-            {
-                "source_id": int(row["source_id"]),
-                "ra": ra,
-                "dec": dec,
-                "g_mag": _optional_float(row["phot_g_mean_mag"]),
-                "type": gaia_type(
+        gaia.append(
+            GaiaSource(
+                int(row["source_id"]),
+                ra,
+                dec,
+                _optional_float(row["phot_g_mean_mag"]),
+                gaia_type(
                     row["classprob_dsc_combmod_star"],
                     row["classprob_dsc_combmod_galaxy"],
                     row["classprob_dsc_combmod_quasar"],
                 ),
-            }
+            )
         )
+    gaia_rows = [
+        {
+            "source_id": g.source_id,
+            "ra": g.ra,
+            "dec": g.dec,
+            "g_mag": g.g_mag,
+            "type": g.object_type,
+        }
+        for g in gaia
+    ]
 
     rows = run_irsa(euclid_field_query(centre))
     untyped = {int(row["object_id"]) for row in rows if _masked(row["phz"])}
@@ -584,10 +594,6 @@ def fetch_field(centre: Field, cache_dir: Path) -> dict[str, Any]:
         raise EuclidArchiveError(msg)
 
     inside = [e for e in euclid if _inside(centre, e.ra, e.dec)]
-    gaia = [
-        GaiaSource(g["source_id"], g["ra"], g["dec"], g["g_mag"], g["type"])
-        for g in gaia_rows
-    ]
     payload = {
         "field": {"ra": centre.ra, "dec": centre.dec, "l": centre.l, "b": centre.b},
         "gaia": gaia_rows,
