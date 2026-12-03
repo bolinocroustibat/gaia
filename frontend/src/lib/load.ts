@@ -164,8 +164,8 @@ export async function loadPanel(
 	if (kind === "kpi" || kind === "funnel") {
 		return { kind, summary: await loadJson(relativePath) }
 	}
-	if (kind === "hr") {
-		return { kind, bins: await loadJson(relativePath) }
+	if (kind === "hr" || kind === "asteroid-map" || kind === "asteroid-types") {
+		return { kind, bins: await loadJson(relativePath) } as PanelPayload
 	}
 	if (kind === "orbits") {
 		return { kind, planets: await loadOrbits(relativePath) }

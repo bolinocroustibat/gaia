@@ -9,6 +9,14 @@ import json
 from pathlib import Path
 from typing import Any
 
+from gaia_export.asteroids import (
+    asteroid_count,
+    asteroid_date,
+    fetch_state_vectors,
+    fetch_typed_states,
+    write_asteroid_positions,
+    write_asteroid_types,
+)
 from gaia_export.binaries import binary_totals, export_binary_periods, link_binary_total
 from gaia_export.binned import (
     fetch_hr_absolute_histogram,
@@ -60,6 +68,8 @@ HR_DIAGRAM = catalogue_path(DR4, "binned", "hr_diagram_bins.json")
 GALAXY_DISTANCES = catalogue_path(DR4, "binned", "galaxy_distances.json")
 BINARY_PERIODS = catalogue_path(DR4, "binned", "binary_periods.json")
 MILKY_WAY = catalogue_path(DR4, "points", "milky_way_space3d.json")
+ASTEROID_POSITIONS = catalogue_path(DR4, "binned", "asteroid_positions.json")
+ASTEROID_TYPES = catalogue_path(DR4, "binned", "asteroid_types.json")
 COMPANIONS = catalogue_path(DR4, "companions")
 EXOPLANET_IDS = ["planet_distances", "planet_periods", "transit_sizes"]
 
@@ -181,12 +191,35 @@ def export_dr4(processed_dir: Path, *, fetch_gaia: bool, fetch_companions: bool)
             sizes=columnar_count(processed_dir / TRANSIT_SIZES_PATH),
         )
 
+    def asteroids() -> Entries:
+        positions = processed_dir / ASTEROID_POSITIONS
+        if fetch_gaia:
+            epochs, states = fetch_state_vectors(DR4)
+            write_asteroid_positions(positions, epochs, states, release=DR4)
+            classes, typed = fetch_typed_states(DR4)
+            write_asteroid_types(
+                processed_dir / ASTEROID_TYPES, classes, typed, release=DR4
+            )
+        entries = []
+        count = asteroid_count(positions)
+        if count:
+            entries.append(
+                datasets.asteroid_positions(
+                    DR4, ASTEROID_POSITIONS, count, asteroid_date(positions)
+                )
+            )
+        typed = asteroid_count(processed_dir / ASTEROID_TYPES)
+        if typed:
+            entries.append(datasets.asteroid_types(DR4, ASTEROID_TYPES, typed))
+        return entries
+
     steps: list[Step] = [
         ("DR4 summary", ["catalog_totals", "galaxy_funnel"], summary),
         ("DR4 black holes", ["black_holes"], black_holes),
         ("DR4 galaxy distances", ["galaxy_distances"], galaxy_distances),
         ("DR4 binary periods", ["binary_periods"], binary_periods),
         ("DR4 Milky Way sample", ["milky_way_space3d"], milky_way),
+        ("DR4 asteroids", ["asteroid_positions", "asteroid_types"], asteroids),
         ("DR4 exoplanets", EXOPLANET_IDS, exoplanets),
         # Last: about twenty archive jobs over the whole catalogue.
         ("DR4 HR diagram", ["hr_diagram_bins"], hr_diagram),

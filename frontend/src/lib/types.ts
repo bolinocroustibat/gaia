@@ -58,6 +58,19 @@ export type Binned2d = {
 	counts: number[][]
 }
 
+export type AsteroidPositions = Binned2d & {
+	date: string
+	planets: Record<string, [number, number]>
+	asteroids: number
+}
+
+export type AsteroidTypes = {
+	x: { id: string; unit: string; edges: number[] }
+	series: { id: string; counts: number[] }[]
+	families?: { name: string; members: number; from_au: number; to_au: number }[]
+	asteroids: number
+}
+
 export type ColumnField = {
 	name: string
 	type: "string" | "number"
@@ -180,10 +193,14 @@ export type SectionKind =
 	| "black-holes"
 	| "euclid-overlap"
 	| "euclid-recovery"
+	| "asteroid-map"
+	| "asteroid-types"
 
 export type PanelPayload =
 	| { kind: "kpi" | "funnel"; summary: SummaryFile }
 	| { kind: "hr"; bins: Binned2d }
+	| { kind: "asteroid-map"; bins: AsteroidPositions }
+	| { kind: "asteroid-types"; bins: AsteroidTypes }
 	| { kind: "galaxy-3d"; table: ColumnarTable }
 	| { kind: "orbits"; planets: OrbitPlanet[] }
 	| { kind: "galaxy-distances"; bins: DistanceHistogram }

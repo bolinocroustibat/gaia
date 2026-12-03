@@ -7,6 +7,12 @@ from the files on disk.
 import json
 from pathlib import Path
 
+from gaia_export.asteroids import (
+    asteroid_count,
+    asteroid_date,
+    fetch_state_vectors,
+    write_asteroid_positions,
+)
 from gaia_export.binaries import binary_totals, export_binary_periods, link_binary_total
 from gaia_export.binned import (
     fetch_hr_absolute_histogram,
@@ -41,6 +47,7 @@ HR_DIAGRAM = catalogue_path(DR3, "binned", "hr_diagram_bins.json")
 GALAXY_DISTANCES = catalogue_path(DR3, "binned", "galaxy_distances.json")
 BINARY_PERIODS = catalogue_path(DR3, "binned", "binary_periods.json")
 MILKY_WAY = catalogue_path(DR3, "points", "milky_way_space3d.json")
+ASTEROID_POSITIONS = catalogue_path(DR3, "binned", "asteroid_positions.json")
 
 
 def funnel_total(path: Path) -> int:
@@ -105,12 +112,28 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool, galaxies_csv: Path) -> 
     if galaxies_csv.is_file():
         export_local_galaxies(galaxies_csv, folder / "points")
 
+    def asteroids() -> Entries:
+        positions = processed_dir / ASTEROID_POSITIONS
+        if fetch_gaia:
+            epochs, states = fetch_state_vectors(DR3)
+            write_asteroid_positions(positions, epochs, states, release=DR3)
+        entries = []
+        count = asteroid_count(positions)
+        if count:
+            entries.append(
+                datasets.asteroid_positions(
+                    DR3, ASTEROID_POSITIONS, count, asteroid_date(positions)
+                )
+            )
+        return entries
+
     steps: list[Step] = [
         ("DR3 summary", ["catalog_totals", "galaxy_funnel"], summary),
         ("DR3 HR diagram", ["hr_diagram_bins"], hr_diagram),
         ("DR3 galaxy distances", ["galaxy_distances"], galaxy_distances),
         ("DR3 binary periods", ["binary_periods"], binary_periods),
         ("DR3 Milky Way sample", ["milky_way_space3d"], milky_way),
+        ("DR3 asteroids", ["asteroid_positions"], asteroids),
         ("DR3 black holes", ["black_holes"], black_holes),
     ]
     code = run_steps(processed_dir, DR3.id, steps, refreshed=fetch_gaia)

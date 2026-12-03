@@ -196,3 +196,89 @@ def giant_orbits(path: str, count: int) -> dict[str, Any]:
         "sourceNote": "NASA Exoplanet Archive, confirmed planets (pscomppars)",
         "tooltipFields": ["pl_name", "hostname", "pl_orbsmax", "pl_orbper"],
     }
+
+
+FRENCH_MONTHS = (
+    "janvier",
+    "février",
+    "mars",
+    "avril",
+    "mai",
+    "juin",
+    "juillet",
+    "août",
+    "septembre",
+    "octobre",
+    "novembre",
+    "décembre",
+)
+
+
+def french_date(iso: str) -> str:
+    year, month, day = (int(part) for part in iso.split("-"))
+    first = "1er" if day == 1 else str(day)
+    return f"{first}\u00a0{FRENCH_MONTHS[month - 1]} {year}"
+
+
+def asteroid_positions(
+    release: Release, path: str, count: int, date: str
+) -> dict[str, Any]:
+    return {
+        "id": "asteroid_positions",
+        "release": release.id,
+        "path": path,
+        "tier": "B",
+        "format": "binned2d",
+        "label": "Où sont-ils ?",
+        "helpText": (
+            "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle "
+            "croise aussi des centaines de milliers de petits corps qui tournent autour "
+            "du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia "
+            "peut suivre leur trajet et calculer leur orbite.\n\n"
+            f"Voici, vus de dessus, les {french_count(count)} astéroïdes dont "
+            f"{release.label} donne la position et la vitesse, au "
+            f"{french_date(date)}. La plupart tournent "
+            "dans une large ceinture entre Mars et Jupiter. Mais certains voyagent en "
+            "groupe : les Troyens partagent l’orbite de Jupiter, en deux essaims, l’un "
+            "devant elle, l’autre derrière."
+        ),
+        "count": count,
+        "sourceNote": (
+            f"{release.schema} h_state_vector, orbites ramenées à une même date "
+            "(problème à deux corps), plan de l’écliptique"
+        ),
+    }
+
+
+def asteroid_types(release: Release, path: str, count: int) -> dict[str, Any]:
+    return {
+        "id": "asteroid_types",
+        "release": release.id,
+        "path": path,
+        "tier": "B",
+        "format": "binned1d",
+        "label": "Rochers, carbone et basalte",
+        "helpText": (
+            f"Voici les {french_count(count)} astéroïdes dont Gaia a analysé la "
+            "lumière, selon leur distance au Soleil.\n\n"
+            "Certaines distances, marquées en pointillés, sont presque vides. Un "
+            "astéroïde qui y tournerait ferait un nombre de tours réglé sur celui de "
+            "Jupiter, par exemple trois tours pendant qu’elle en fait un (le « 3:1 » du "
+            "graphique). Il la croiserait donc toujours au même endroit, et la "
+            "planète, en le tirant chaque fois dans le même sens, finirait par le "
+            "chasser. "
+            "Certaines bosses, elles, sont des familles : les morceaux d’un même "
+            "astéroïde brisé, qui tournent encore ensemble.\n\n"
+            "Leur couleur change avec la distance : rochers clairs près du Soleil, "
+            "corps sombres et riches en carbone plus loin, restés presque intacts "
+            "depuis la naissance du Système solaire. Côté Soleil, avant le premier "
+            "creux, on trouve aussi des éclats de basalte arrachés à Vesta, l’un des "
+            "plus gros astéroïdes, par un choc géant."
+        ),
+        "count": count,
+        "sourceNote": (
+            f"{release.schema} taxonomic_class et h_state_vector, demi-grand axe "
+            "osculateur ; 33 classes Gaia regroupées par nos soins en types S, C, X et "
+            "V d’après leur spectre de réflectance médian"
+        ),
+    }

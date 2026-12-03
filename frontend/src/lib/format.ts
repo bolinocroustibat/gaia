@@ -63,7 +63,7 @@ export function keepPunctuation(text: string): string {
 export type TextPart = { text: string; number: boolean }
 
 const NUMBER =
-	/(?<![\p{L}\p{N}-])\d+(?:[\u202f\u00a0 ,.]\d{1,3})*(?:[\u202f\u00a0 ]?%)?(?: (?:millions?|milliards?|billions?))?(?![\p{L}\p{N}])/gu
+	/(?<![\p{L}\p{N}:-])\d+(?:[\u202f\u00a0 ,.]\d{1,3})*(?:[\u202f\u00a0 ]?%)?(?: (?:millions?|milliards?|billions?))?(?![\p{L}\p{N}:])/gu
 const SCALE = / (?:millions?|milliards?|billions?)$/
 const YEAR = /^(?:1[89]|20)\d{2}$/
 const DURATION =

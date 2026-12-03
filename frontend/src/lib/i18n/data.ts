@@ -50,6 +50,27 @@ const datasetEn: Record<
 			"When a very massive star dies, it can collapse into a black hole: a body so dense that not even light escapes. On its own, it is invisible. But if it has a companion star, Gaia sees that star orbit around… nothing.\n\nWith DR4, Gaia’s family now counts 26 confirmed black holes, plus 29 candidates, 15 of which have an estimated mass and appear on the chart.",
 		sourceNote: "gaiadr4.bh_two_body_orbit, dark companion mass and parallax",
 	},
+	asteroid_positions: {
+		label: "Where are they?",
+		helpText:
+			"When it scans the sky, Gaia does not only see distant stars: it also crosses hundreds of thousands of small bodies orbiting the Sun, as we do. Since they move from one observation to the next, Gaia can follow their path and work out their orbit.\n\nHere, seen from above, are the 276,820 asteroids whose position and speed Gaia DR4 gives, on May 17, 2017. Most orbit in a wide belt between Mars and Jupiter. But some travel in groups: the Trojans share Jupiter’s orbit, in two swarms, one ahead of it, the other behind.",
+		sourceNote:
+			"gaiadr4 h_state_vector, orbits moved to one date (two-body problem), ecliptic plane",
+	},
+	"asteroid_positions@dr3": {
+		label: "Where are they?",
+		helpText:
+			"When it scans the sky, Gaia does not only see distant stars: it also crosses hundreds of thousands of small bodies orbiting the Sun, as we do. Since they move from one observation to the next, Gaia can follow their path and work out their orbit.\n\nHere, seen from above, are the 154,710 asteroids whose position and speed Gaia DR3 gives, on January 14, 2016. Most orbit in a wide belt between Mars and Jupiter. But some travel in groups: the Trojans share Jupiter’s orbit, in two swarms, one ahead of it, the other behind.",
+		sourceNote:
+			"gaiadr3 h_state_vector, orbits moved to one date (two-body problem), ecliptic plane",
+	},
+	asteroid_types: {
+		label: "Rock, carbon and basalt",
+		helpText:
+			"Here are the 96,425 asteroids whose light Gaia analysed, by their distance from the Sun.\n\nSome distances, marked with dotted lines, are almost empty. An asteroid orbiting there would go round in step with Jupiter, for example three times while Jupiter goes round once (the chart’s “3:1”). It would always meet Jupiter at the same spot, and the planet, pulling it the same way each time, would end up driving it away. Some bumps, on the other hand, are families: the pieces of one shattered asteroid, still travelling together.\n\nTheir colour changes with distance: light-coloured rock close to the Sun, dark, carbon-rich bodies further out, left almost untouched since the birth of the Solar System. On the Sun’s side, before the first dip, there are also chips of basalt torn from Vesta, one of the largest asteroids, by a giant impact.",
+		sourceNote:
+			"gaiadr4 taxonomic_class and h_state_vector, osculating semi-major axis; 33 Gaia classes grouped by us into S, C, X and V types from their median reflectance spectrum",
+	},
 	giant_orbits: {
 		label: "Already confirmed by other telescopes (NASA)",
 		helpText:

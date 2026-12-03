@@ -46,6 +46,7 @@ const SECTION: Record<string, string> = {
 	other_sources: "section-hr_diagram_bins",
 	exoplanet_candidates: "section-exoplanets",
 	black_holes: "section-black_holes",
+	asteroids: "section-asteroids",
 }
 
 const SOLAR_SYSTEM = new Set(["asteroids", "comets"])
@@ -185,24 +186,24 @@ $effect(() => {
 })
 </script>
 
-{#snippet content(count: number, text: string, icon: IconKind | undefined, color: string | undefined)}
+{#snippet content(count: number, text: string, icon: IconKind | undefined, color: string | undefined, iconWidth: string)}
   <div class="figure" style:color={color}>
     <p class="value">{formatCount(count, localeState.value)}</p>
     {#if icon}
-      <ObjectIcon kind={icon} width={ICON_WIDTH} />
+      <ObjectIcon kind={icon} width={iconWidth} />
     {/if}
   </div>
   <p class="label">{text}</p>
 {/snippet}
 
-{#snippet body(key: string, count: number, text: string, icon: IconKind | undefined, color?: string)}
+{#snippet body(key: string, count: number, text: string, icon: IconKind | undefined, color?: string, iconWidth = ICON_WIDTH)}
   {#if SECTION[key]}
     <a class="body body-link" href="#{SECTION[key]}">
-      {@render content(count, text, icon, color)}
+      {@render content(count, text, icon, color, iconWidth)}
     </a>
   {:else}
     <div class="body">
-      {@render content(count, text, icon, color)}
+      {@render content(count, text, icon, color, iconWidth)}
     </div>
   {/if}
 {/snippet}
@@ -285,15 +286,7 @@ $effect(() => {
         {#each solarRows as row (row.id)}
           <li class="extra">
             <span></span>
-            <div class="body">
-              <div class="figure">
-                <p class="value">{formatCount(row.count, localeState.value)}</p>
-                {#if row.id && ROW_ICON[row.id]}
-                  <ObjectIcon kind={ROW_ICON[row.id]} width={SOLAR_ICON_WIDTH} />
-                {/if}
-              </div>
-              <p class="label">{row.label}</p>
-            </div>
+            {@render body(row.id ?? "", row.count, row.label, row.id ? ROW_ICON[row.id] : undefined, undefined, SOLAR_ICON_WIDTH)}
           </li>
         {/each}
       </ul>

@@ -14,7 +14,11 @@ export type StoryPanel = {
 export type StoryGroup = {
 	type: "group"
 	id: string
-	titleKey: "sectionGalaxies" | "sectionBinaries" | "sectionEuclid"
+	titleKey:
+		| "sectionGalaxies"
+		| "sectionBinaries"
+		| "sectionEuclid"
+		| "sectionAsteroids"
 	icon?: IconKind
 	children: Omit<StoryPanel, "type">[]
 }
@@ -56,6 +60,16 @@ export const storyItems: StoryItem[] = [
 			{ id: "transit_sizes", kind: "transit-sizes" },
 		],
 		missingHints: { dr3: "exoplanetsDr3Hint" },
+	},
+	{
+		type: "group",
+		id: "asteroids",
+		titleKey: "sectionAsteroids",
+		icon: "asteroid",
+		children: [
+			{ id: "asteroid_positions", kind: "asteroid-map" },
+			{ id: "asteroid_types", kind: "asteroid-types" },
+		],
 	},
 	{
 		type: "group",

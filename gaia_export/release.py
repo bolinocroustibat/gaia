@@ -34,6 +34,7 @@ DR3_EXTRACTS = frozenset(
         "qso_pure",
         "catalog_counts",
         "solar_system",
+        "asteroid_positions",
     }
 )
 
@@ -51,6 +52,8 @@ DR4_EXTRACTS = frozenset(
         "companions_radial",
         "prerelease_epoch",
         "solar_system",
+        "asteroid_positions",
+        "asteroid_types",
     }
 )
 

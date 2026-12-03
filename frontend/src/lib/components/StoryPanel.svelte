@@ -1,4 +1,5 @@
 <script lang="ts">
+import { asteroidMapPlot, asteroidTypesPlot } from "../charts/asteroids"
 import { binaryPeriodPlot, planetPeriodPlot } from "../charts/binaryPeriods"
 import { blackHolePlot } from "../charts/blackHoles"
 import { euclidOverlapPlot, euclidRecoveryPlot } from "../charts/crossmatch"
@@ -81,6 +82,16 @@ const hrBins = $derived(
 		? localizedBins(localeState.value, payload.bins)
 		: null,
 )
+const asteroidMapView = $derived(
+	payload?.kind === "asteroid-map"
+		? { bins: payload.bins, locale: localeState.value }
+		: null,
+)
+const asteroidTypesView = $derived(
+	payload?.kind === "asteroid-types"
+		? { bins: payload.bins, locale: localeState.value }
+		: null,
+)
 const hrView = $derived(
 	hrBins ? { bins: hrBins, locale: localeState.value } : null,
 )
@@ -139,6 +150,10 @@ const binaryView = $derived(
     <Funnel rows={funnel} />
   {:else if hrView}
     <PlotFrame data={hrView} render={hrPlot} />
+  {:else if asteroidMapView}
+    <PlotFrame data={asteroidMapView} render={asteroidMapPlot} />
+  {:else if asteroidTypesView}
+    <PlotFrame data={asteroidTypesView} render={asteroidTypesPlot} />
   {:else if orbitView}
     <PlotFrame data={orbitView} render={orbitPlot} />
   {:else if distanceView}

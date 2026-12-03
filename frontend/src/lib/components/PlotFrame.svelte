@@ -54,6 +54,7 @@ $effect(() => {
   }
 
   .plot-host :global(.orbit-figure figcaption),
+  .plot-host :global(.asteroid-figure figcaption),
   .plot-host :global(.distance-figure figcaption),
   .plot-host :global(.binary-figure figcaption),
   .plot-host :global(.transit-figure figcaption),
