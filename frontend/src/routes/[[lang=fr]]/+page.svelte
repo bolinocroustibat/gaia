@@ -219,7 +219,16 @@ function groupHints(item: StoryGroup): Record<string, string> {
         <a href={footerLinks.sourceRepo} target="_blank" rel="noopener noreferrer">
           {t(localeState.value, "footerSourceCode")}
         </a>
-        v{__APP_VERSION__} ({__APP_COMMIT__}) ·
+        <a
+          href="{footerLinks.sourceRepo}/releases/tag/v{__APP_VERSION__}"
+          target="_blank"
+          rel="noopener noreferrer">v{__APP_VERSION__}</a
+        >
+        (<a
+          href="{footerLinks.sourceRepo}/commit/{__APP_COMMIT__}"
+          target="_blank"
+          rel="noopener noreferrer">{__APP_COMMIT__}</a
+        >) ·
         <a href={footerLinks.author} target="_blank" rel="noopener noreferrer">
           {t(localeState.value, "footerByBolino")}
         </a>
