@@ -296,10 +296,11 @@ def write_asteroid_types(
     edges = np.arange(TYPE_A[0], TYPE_A[1] + TYPE_A_STEP / 2, TYPE_A_STEP)
     a = semi_major_axis(states)
     series = []
+    shown = 0
     for group, members in TYPE_GROUPS.items():
         counts, _ = np.histogram(a[np.isin(classes, members)], bins=edges)
         series.append({"id": group, "counts": counts.astype(np.int64).tolist()})
-    shown = sum(sum(item["counts"]) for item in series)
+        shown += int(counts.sum())
     _write(
         path,
         {
