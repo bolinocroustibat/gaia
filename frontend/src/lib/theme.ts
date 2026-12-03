@@ -31,16 +31,6 @@ export function rampRgb(t: number): Rgb {
 	return mix(accentRgb, paperRgb, (x - 0.72) / 0.28)
 }
 
-export function rampCss(t: number): string {
-	const [r, g, b] = rampRgb(t)
-	return `rgb(${r} ${g} ${b})`
-}
-
-export function rampHex(t: number): string {
-	const [r, g, b] = rampRgb(t)
-	return `#${[r, g, b].map((channel) => channel.toString(16).padStart(2, "0")).join("")}`
-}
-
 export const plotStyle = {
 	background: "transparent",
 	color: theme.muted,
