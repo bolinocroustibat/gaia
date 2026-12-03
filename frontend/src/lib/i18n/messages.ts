@@ -97,7 +97,7 @@ export const messages = {
 		footerSourceCode: "Code source",
 		footerGaiaCatalog: "Catalogue Gaia",
 		footerByBolino: "par bolino",
-		footerExported: "Données exportées de Gaia le",
+		footerExported: "Dernière mise à jour des données\u202f:",
 		kpiShareTitle: "Répartition du catalogue",
 		kpiShareHint:
 			"Cette bande représente le catalogue des objets recensés par Gaia.",
@@ -216,7 +216,7 @@ export const messages = {
 		footerSourceCode: "Source code",
 		footerGaiaCatalog: "Gaia catalogue",
 		footerByBolino: "by bolino",
-		footerExported: "Data exported from Gaia on",
+		footerExported: "Data last updated on",
 		kpiShareTitle: "Share of the catalogue",
 		kpiShareHint: "This strip is the catalogue of objects listed by Gaia.",
 		funnelShare: "{share} of them",

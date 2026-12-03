@@ -204,17 +204,17 @@ $effect(() => {
           {t(localeState.value, "footerSourceCode")}
         </a>
         v{__APP_VERSION__} ({__APP_COMMIT__}) ·
-        <a href={footerLinks.gaiaArchive} target="_blank" rel="noopener noreferrer">
-          {t(localeState.value, "footerGaiaCatalog")}
-        </a>
-        ·
         <a href={footerLinks.author} target="_blank" rel="noopener noreferrer">
           {t(localeState.value, "footerByBolino")}
         </a>
+        · {t(localeState.value, "footerExported")}
+        {formatDate(manifest.generated_at, localeState.value)}
       </p>
       <p>
-        {t(localeState.value, "footerExported")}
-        {formatDate(manifest.generated_at, localeState.value)} · {manifest.credit}
+        <a href={footerLinks.gaiaArchive} target="_blank" rel="noopener noreferrer">
+          {t(localeState.value, "footerGaiaCatalog")}
+        </a>
+        · {manifest.credit}
         · <a href={manifest.license.url}>{manifest.license.id}</a>
       </p>
     </footer>
@@ -340,5 +340,6 @@ $effect(() => {
   footer a {
     color: var(--accent);
     text-decoration: none;
+    white-space: nowrap;
   }
 </style>
