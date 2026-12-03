@@ -149,7 +149,7 @@
       "tier": "B",
       "format": "orbits",
       "label": "Où sont-ils ?",
-      "helpText": "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle croise aussi des centaines de milliers de petits corps qui tournent autour du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia peut suivre leur trajet et calculer leur orbite.\n\nVoici, vus de dessus et en mouvement, 25 000 des 276 714 astéroïdes dont Gaia DR4 donne la position et la vitesse, tirés au hasard. La plupart tournent dans une large ceinture entre Mars et Jupiter, d’autant plus vite qu’ils sont proches du Soleil. Mais certains voyagent en groupe : les Troyens accompagnent Jupiter, en deux essaims, l’un devant elle, l’autre derrière, sans jamais la rattraper.",
+      "helpText": "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle croise aussi des centaines de milliers de petits corps qui tournent autour du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia peut suivre leur trajet et calculer leur orbite.\n\nVoici, vus de dessus et en mouvement, un astéroïde sur dix, pris au hasard parmi les 276 714 dont Gaia DR4 donne la position et la vitesse. La plupart tournent dans une large ceinture entre Mars et Jupiter, d’autant plus vite qu’ils sont proches du Soleil. Mais certains voyagent en groupe : les Troyens accompagnent Jupiter, en deux essaims, l’un devant elle, l’autre derrière, sans jamais la rattraper.",
       "count": 276714,
       "sourceNote": "gaiadr4 h_state_vector, orbites à deux corps calculées à une même date, plan de l’écliptique"
     },
@@ -281,7 +281,7 @@
       "tier": "B",
       "format": "orbits",
       "label": "Où sont-ils ?",
-      "helpText": "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle croise aussi des centaines de milliers de petits corps qui tournent autour du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia peut suivre leur trajet et calculer leur orbite.\n\nVoici, vus de dessus et en mouvement, 25 000 des 154 659 astéroïdes dont Gaia DR3 donne la position et la vitesse, tirés au hasard. La plupart tournent dans une large ceinture entre Mars et Jupiter, d’autant plus vite qu’ils sont proches du Soleil. Mais certains voyagent en groupe : les Troyens accompagnent Jupiter, en deux essaims, l’un devant elle, l’autre derrière, sans jamais la rattraper.",
+      "helpText": "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle croise aussi des centaines de milliers de petits corps qui tournent autour du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia peut suivre leur trajet et calculer leur orbite.\n\nVoici, vus de dessus et en mouvement, un astéroïde sur dix, pris au hasard parmi les 154 659 dont Gaia DR3 donne la position et la vitesse. La plupart tournent dans une large ceinture entre Mars et Jupiter, d’autant plus vite qu’ils sont proches du Soleil. Mais certains voyagent en groupe : les Troyens accompagnent Jupiter, en deux essaims, l’un devant elle, l’autre derrière, sans jamais la rattraper.",
       "count": 154659,
       "sourceNote": "gaiadr3 h_state_vector, orbites à deux corps calculées à une même date, plan de l’écliptique"
     },
