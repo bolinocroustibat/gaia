@@ -113,6 +113,7 @@ uv run ruff check --fix . && uv run ruff format .   # Python: lint and format
 uv run ty check                                    # Python: types
 uv run pytest                                      # Python: tests
 cd frontend && bun run format                      # site: lint and format (Biome)
+bun run check                                      # site: types (svelte-check)
 ```
 
 More conventions for contributors and agents are in [AGENTS.md](AGENTS.md).

@@ -91,6 +91,11 @@ jobs:
           bunx biome --version
           bun run lint
 
+      - name: Type-check frontend
+        # svelte-kit sync, then svelte-check: Svelte and TypeScript errors
+        working-directory: frontend
+        run: bun run check
+
 
   build-and-deploy:
     name: Deploy ${{ github.ref_type == 'tag' && github.ref_name || github.sha }} to prod
