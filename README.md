@@ -1,6 +1,6 @@
-# 🛰️ Gaia exploration
+# What has the Gaia space telescope seen?
 
-What has the Gaia space telescope seen? A dataviz site comparing the Gaia DR1 to DR4 catalogues, with the export tooling and notebooks behind it.
+A dataviz site comparing the Gaia DR1 to DR4 catalogues, with the export tooling and notebooks behind it.
 
 Contributor and agent notes: [AGENTS.md](AGENTS.md).
 
