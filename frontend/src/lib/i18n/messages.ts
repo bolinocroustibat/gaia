@@ -101,9 +101,13 @@ export const messages = {
 		langEn: "English",
 		releaseSwitch: "Version du catalogue Gaia",
 		viewSwitch: "Source des données",
+		releaseAboutDr4:
+			"Gaia DR4 : publiée le 2\u00a0décembre 2026, 66 mois d’observations.",
+		releaseAboutDr3:
+			"Gaia DR3 : publiée le 13\u00a0juin 2022, 34 mois d’observations.",
+		releaseAboutDr2:
+			"Gaia DR2 : publiée le 25\u00a0avril 2018, 22 mois d’observations.",
 		releaseUnavailable: "Pas de données {release} pour cette visualisation.",
-		releaseDr4Pending:
-			"Les données Gaia DR4 ne sont pas encore publiées. Elles le seront à partir de décembre 2026.",
 		footerSourceCode: "Code source",
 		footerGaiaCatalog: "Catalogue Gaia",
 		footerByBolino: "par bolino",
@@ -227,9 +231,13 @@ export const messages = {
 		langEn: "English",
 		releaseSwitch: "Gaia catalogue release",
 		viewSwitch: "Data source",
+		releaseAboutDr4:
+			"Gaia DR4: published on 2\u00a0December 2026, 66 months of observations.",
+		releaseAboutDr3:
+			"Gaia DR3: published on 13\u00a0June 2022, 34 months of observations.",
+		releaseAboutDr2:
+			"Gaia DR2: published on 25\u00a0April 2018, 22 months of observations.",
 		releaseUnavailable: "No {release} data for this visualization.",
-		releaseDr4Pending:
-			"Gaia DR4 data is not published yet. It will be from December 2026.",
 		footerSourceCode: "Source code",
 		footerGaiaCatalog: "Gaia catalogue",
 		footerByBolino: "by bolino",

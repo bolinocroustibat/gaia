@@ -11,6 +11,7 @@ let { rows, barRows = [] }: { rows: CountRow[]; barRows?: CountRow[] } =
 const ORDER = [
 	"galaxy_candidates",
 	"qso_candidates",
+	"qso_reference",
 	"binary_stars",
 	"other_sources",
 ] as const
@@ -18,6 +19,7 @@ const ORDER = [
 const SWATCH: Record<string, string> = {
 	galaxy_candidates: "var(--kpi-galaxy)",
 	qso_candidates: "var(--kpi-qso)",
+	qso_reference: "var(--kpi-qso)",
 	binary_stars: "var(--kpi-binary)",
 	other_sources: "var(--kpi-other)",
 }
@@ -26,6 +28,7 @@ const ICON_WIDTH = "clamp(3rem, 9vw, 5.6rem)"
 const SEG_ICON: Record<string, IconKind> = {
 	galaxy_candidates: "galaxy",
 	qso_candidates: "qso",
+	qso_reference: "qso",
 	binary_stars: "binary",
 	other_sources: "star",
 }

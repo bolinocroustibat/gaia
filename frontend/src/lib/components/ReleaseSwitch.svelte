@@ -1,6 +1,6 @@
 <script lang="ts">
 import { localeState } from "../i18n/locale.svelte"
-import { t } from "../i18n/messages"
+import { type MessageKey, t } from "../i18n/messages"
 
 /** One position of the switch. `hint` is shown on hover even when enabled. */
 export type SwitchOption = { id: string; label: string; hint?: string }
@@ -8,6 +8,7 @@ export type SwitchOption = { id: string; label: string; hint?: string }
 const RELEASES: SwitchOption[] = [
 	{ id: "dr4", label: "DR4" },
 	{ id: "dr3", label: "DR3" },
+	{ id: "dr2", label: "DR2" },
 ]
 
 let {
@@ -31,10 +32,14 @@ const caption = $derived(label ?? t(localeState.value, "releaseSwitch"))
 // Tooltip opened by a tap, for touch screens without hover.
 let tapped = $state<string | null>(null)
 
+const ABOUT: Record<string, MessageKey> = {
+	dr4: "releaseAboutDr4",
+	dr3: "releaseAboutDr3",
+	dr2: "releaseAboutDr2",
+}
+
 function unavailableText(option: SwitchOption): string {
-	const loc = localeState.value
-	if (option.id === "dr4") return t(loc, "releaseDr4Pending")
-	return t(loc, "releaseUnavailable").replace(
+	return t(localeState.value, "releaseUnavailable").replace(
 		"{release}",
 		`Gaia ${option.label}`,
 	)
@@ -44,7 +49,9 @@ function tooltipText(
 	option: SwitchOption,
 	enabled: boolean,
 ): string | undefined {
-	return enabled ? option.hint : unavailableText(option)
+	if (!enabled) return unavailableText(option)
+	const about = ABOUT[option.id]
+	return option.hint ?? (about ? t(localeState.value, about) : undefined)
 }
 </script>
 

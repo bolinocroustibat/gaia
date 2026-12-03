@@ -111,11 +111,14 @@ const datasetEn: Record<
 const rowEn: Record<string, string> = {
 	objects_total: "Objects listed by Gaia, including…",
 	galaxy_candidates: "likely galaxies",
+	qso_reference:
+		"reference quasars\n(very distant quasars whose positions Gaia measures to set a fixed frame on the sky)",
 	qso_candidates:
 		"likely quasars\n(quasars are ultra-bright galactic cores powered by a supermassive black hole)",
 	binary_stars:
 		"likely binary stars\n(two stars bound by gravity, orbiting each other)",
 	other_sources: "likely single stars and other objects",
+	other_sources_dr2: "stars and other objects",
 	black_holes:
 		"black holes\n(dead stars so dense that not even light escapes, spotted through the star orbiting them)",
 	exoplanet_candidates:
