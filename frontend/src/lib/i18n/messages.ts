@@ -3,6 +3,8 @@ import type { Locale } from "./locale.svelte"
 export const messages = {
 	fr: {
 		siteTitle: "Qu’a vu le télescope spatial Gaia ?",
+		siteDescription:
+			"Depuis 2013, Gaia cartographie le ciel à une échelle inédite. Explorez ce que montrent ses catalogues publics : étoiles, galaxies, exoplanètes, trous noirs, astéroïdes.",
 		siteIntro1:
 			"Depuis 2013, le télescope Gaia tourne autour de la Terre pour accomplir la plus grande mission de cartographie de l’histoire de l’humanité. Comme tous les explorateurs avant elle, elle répond à une envie très ancienne : dresser la carte de notre voisinage à une échelle que personne n’avait encore atteinte avant.",
 		siteIntro2:
@@ -155,6 +157,8 @@ export const messages = {
 	},
 	en: {
 		siteTitle: "What has the Gaia space telescope seen?",
+		siteDescription:
+			"Since 2013, Gaia has been mapping the sky at an unprecedented scale. Explore what its public catalogues show: stars, galaxies, exoplanets, black holes, asteroids.",
 		siteIntro1:
 			"Since 2013, the Gaia telescope has orbited Earth to carry out the greatest mapping mission in human history. Like all explorers before it, it answers an old drive: to map our cosmic neighborhood at a scale no one had reached before.",
 		siteIntro2:
