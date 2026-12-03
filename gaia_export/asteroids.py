@@ -31,7 +31,7 @@ OBLIQUITY = np.radians(23.439291)
 J2010_JD = 2455197.5
 
 POSITION_EXTENT = 6.0
-POSITION_BINS = 240
+ORBIT_SAMPLE = 25_000
 
 TYPE_A = (2.0, 3.4)
 TYPE_A_STEP = 0.01
@@ -114,8 +114,14 @@ def _solve_kepler(mean: np.ndarray, e: np.ndarray) -> np.ndarray:
     return anomaly
 
 
-def propagate(states: np.ndarray, epochs: np.ndarray, target: float) -> np.ndarray:
-    """Positions (au) at ``target`` of bound two-body orbits; NaN if unbound."""
+def orbital_elements(
+    states: np.ndarray, epochs: np.ndarray, target: float
+) -> dict[str, np.ndarray]:
+    """Two-body elements of each orbit, with its mean anomaly at ``target``.
+
+    ``p`` points to perihelion and ``q`` a quarter turn ahead, both unit vectors
+    in the frame of ``states``. ``a`` is NaN for an unbound orbit.
+    """
     r = states[:, :3]
     v = states[:, 3:6]
     r_norm = np.linalg.norm(r, axis=1)
@@ -139,14 +145,23 @@ def propagate(states: np.ndarray, epochs: np.ndarray, target: float) -> np.ndarr
     eccentric = np.arctan2(y / np.where(b > 0, b, 1), x / a + e)
     mean = eccentric - e * np.sin(eccentric)
     motion = np.sqrt(GM_SUN / a**3)
-    mean_later = np.mod(mean + motion * (target - epochs), 2 * np.pi)
+    return {
+        "a": a,
+        "e": e,
+        "mean": np.mod(mean + motion * (target - epochs), 2 * np.pi),
+        "p": p_axis,
+        "q": q_axis,
+    }
 
-    later = _solve_kepler(mean_later, e)
+
+def propagate(states: np.ndarray, epochs: np.ndarray, target: float) -> np.ndarray:
+    """Positions (au) at ``target`` of bound two-body orbits; NaN if unbound."""
+    orbit = orbital_elements(states, epochs, target)
+    a, e = orbit["a"], orbit["e"]
+    later = _solve_kepler(orbit["mean"], e)
     x_later = a * (np.cos(later) - e)
-    y_later = b * np.sin(later)
-    positions = x_later[:, None] * p_axis + y_later[:, None] * q_axis
-    positions[~bound] = np.nan
-    return positions
+    y_later = a * np.sqrt(np.clip(1 - e * e, 0, None)) * np.sin(later)
+    return x_later[:, None] * orbit["p"] + y_later[:, None] * orbit["q"]
 
 
 def to_ecliptic(positions: np.ndarray) -> np.ndarray:
@@ -156,19 +171,26 @@ def to_ecliptic(positions: np.ndarray) -> np.ndarray:
     return np.column_stack((x, cos * y + sin * z, -sin * y + cos * z))
 
 
-def planet_positions(target: float) -> dict[str, list[float]]:
-    """Heliocentric ecliptic x, y of Earth, Mars and Jupiter on that date."""
-    from astropy.coordinates import get_body_barycentric
+def planet_states(target: float) -> np.ndarray:
+    """Heliocentric equatorial state vectors (au, au/day) of Earth, Mars and
+    Jupiter on that date, one row each in ``PLANETS`` order."""
+    from astropy.coordinates import get_body_barycentric_posvel
     from astropy.time import Time
 
     time = Time(J2010_JD + target, format="jd", scale="tdb")
-    sun = get_body_barycentric("sun", time).xyz.to_value("au")
-    found = {}
+    sun_r, sun_v = get_body_barycentric_posvel("sun", time)
+    rows = []
     for name in PLANETS:
-        body = get_body_barycentric(name, time).xyz.to_value("au") - sun
-        x, y, _ = to_ecliptic(np.asarray(body)[None, :])[0]
-        found[name] = [round(float(x), 4), round(float(y), 4)]
-    return found
+        r, v = get_body_barycentric_posvel(name, time)
+        rows.append(
+            np.concatenate(
+                (
+                    (r - sun_r).xyz.to_value("au"),
+                    (v - sun_v).xyz.to_value("au/day"),
+                )
+            )
+        )
+    return np.array(rows)
 
 
 def target_epoch(epochs: np.ndarray) -> float:
@@ -205,43 +227,70 @@ def asteroid_count(path: Path) -> int:
     return int(json.loads(path.read_text(encoding="utf-8")).get("asteroids", 0))
 
 
-def asteroid_date(path: Path) -> str:
-    return str(json.loads(path.read_text(encoding="utf-8"))["date"])
+def asteroid_shown(path: Path) -> int:
+    return int(json.loads(path.read_text(encoding="utf-8"))["shown"])
 
 
-def position_histogram(xy: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    edges = np.linspace(-POSITION_EXTENT, POSITION_EXTENT, POSITION_BINS + 1)
-    kept = np.all(np.isfinite(xy), axis=1)
-    counts, _, _ = np.histogram2d(xy[kept, 1], xy[kept, 0], bins=(edges, edges))
-    return edges, counts.astype(np.int64)
+def _orbit_columns(
+    states: np.ndarray, epochs: np.ndarray, target: float
+) -> dict[str, np.ndarray]:
+    orbit = orbital_elements(states, epochs, target)
+    p = to_ecliptic(orbit["p"])
+    q = to_ecliptic(orbit["q"])
+    return {
+        "a": orbit["a"],
+        "e": orbit["e"],
+        "m": orbit["mean"],
+        "px": p[:, 0],
+        "py": p[:, 1],
+        "qx": q[:, 0],
+        "qy": q[:, 1],
+    }
 
 
-def write_asteroid_positions(
+def _rounded(columns: dict[str, np.ndarray]) -> dict[str, list[float]]:
+    return {name: np.round(values, 4).tolist() for name, values in columns.items()}
+
+
+def write_asteroid_orbits(
     path: Path, epochs: np.ndarray, states: np.ndarray, *, release: Release
 ) -> int:
+    """A random sample of orbits, seen from above, for the page to animate.
+
+    Each orbit gives its semi-major axis ``a``, eccentricity ``e``, mean
+    anomaly ``m`` on ``date``, and the ecliptic x, y of its perihelion (``px``,
+    ``py``) and quarter-turn (``qx``, ``qy``) unit vectors.
+    """
     target = target_epoch(epochs)
-    xyz = to_ecliptic(propagate(states, epochs, target))
-    edges, counts = position_histogram(xyz[:, :2])
-    shown = int(counts.sum())
+    columns = _orbit_columns(states, epochs, target)
+    aphelion = columns["a"] * (1 + columns["e"])
+    kept = np.flatnonzero(np.isfinite(columns["a"]) & (aphelion < POSITION_EXTENT))
+    rng = np.random.default_rng(0)
+    sample = np.sort(rng.choice(kept, size=min(ORBIT_SAMPLE, kept.size), replace=False))
+    planets = _orbit_columns(
+        planet_states(target), np.full(len(PLANETS), target), target
+    )
     _write(
         path,
         {
             **_meta(
                 source=(
-                    f"{positions_query(release)}; heliocentric state vectors moved "
-                    "to one date by a two-body Kepler solution, in the ecliptic plane"
+                    f"{positions_query(release)}; two-body elements of a random "
+                    f"sample of {sample.size} orbits on one date, in the ecliptic plane"
                 ),
                 release=release,
             ),
             "date": str(_date(target)),
-            "x": {"id": "x_au", "unit": "au", "edges": edges.round(4).tolist()},
-            "y": {"id": "y_au", "unit": "au", "edges": edges.round(4).tolist()},
-            "counts": counts.tolist(),
-            "planets": planet_positions(target),
-            "asteroids": shown,
+            "extent_au": POSITION_EXTENT,
+            "planets": {"id": list(PLANETS), **_rounded(planets)},
+            "columns": _rounded(
+                {name: values[sample] for name, values in columns.items()}
+            ),
+            "shown": int(sample.size),
+            "asteroids": int(kept.size),
         },
     )
-    return shown
+    return int(kept.size)
 
 
 def write_asteroid_types(

@@ -198,54 +198,34 @@ def giant_orbits(path: str, count: int) -> dict[str, Any]:
     }
 
 
-FRENCH_MONTHS = (
-    "janvier",
-    "février",
-    "mars",
-    "avril",
-    "mai",
-    "juin",
-    "juillet",
-    "août",
-    "septembre",
-    "octobre",
-    "novembre",
-    "décembre",
-)
-
-
-def french_date(iso: str) -> str:
-    year, month, day = (int(part) for part in iso.split("-"))
-    first = "1er" if day == 1 else str(day)
-    return f"{first}\u00a0{FRENCH_MONTHS[month - 1]} {year}"
-
-
 def asteroid_positions(
-    release: Release, path: str, count: int, date: str
+    release: Release, path: str, count: int, shown: int
 ) -> dict[str, Any]:
     return {
         "id": "asteroid_positions",
         "release": release.id,
         "path": path,
         "tier": "B",
-        "format": "binned2d",
+        "format": "orbits",
         "label": "Où sont-ils ?",
         "helpText": (
             "En scrutant le ciel, Gaia ne voit pas que des étoiles lointaines : elle "
             "croise aussi des centaines de milliers de petits corps qui tournent autour "
             "du Soleil, comme nous. Comme ils bougent d’une observation à l’autre, Gaia "
             "peut suivre leur trajet et calculer leur orbite.\n\n"
-            f"Voici, vus de dessus, les {french_count(count)} astéroïdes dont "
-            f"{release.label} donne la position et la vitesse, au "
-            f"{french_date(date)}. La plupart tournent "
-            "dans une large ceinture entre Mars et Jupiter. Mais certains voyagent en "
-            "groupe : les Troyens partagent l’orbite de Jupiter, en deux essaims, l’un "
-            "devant elle, l’autre derrière."
+            f"Voici, vus de dessus et en mouvement, {french_count(shown)} des "
+            f"{french_count(count)} astéroïdes dont {release.label} donne la "
+            "position et la vitesse, tirés au hasard. La plupart tournent dans une "
+            "large ceinture "
+            "entre Mars et Jupiter, d’autant plus vite qu’ils sont proches du Soleil. "
+            "Mais certains voyagent en groupe : les Troyens accompagnent Jupiter, en "
+            "deux essaims, l’un devant elle, l’autre derrière, sans jamais la "
+            "rattraper."
         ),
         "count": count,
         "sourceNote": (
-            f"{release.schema} h_state_vector, orbites ramenées à une même date "
-            "(problème à deux corps), plan de l’écliptique"
+            f"{release.schema} h_state_vector, orbites à deux corps calculées à une "
+            "même date, plan de l’écliptique"
         ),
     }
 

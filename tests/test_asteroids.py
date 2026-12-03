@@ -5,6 +5,7 @@ import pytest
 
 from gaia_export.asteroids import (
     GM_SUN,
+    orbital_elements,
     positions_query,
     propagate,
     semi_major_axis,
@@ -59,3 +60,16 @@ def test_queries_follow_each_release() -> None:
 
 def test_semi_major_axis_of_a_circular_orbit_is_its_radius() -> None:
     np.testing.assert_allclose(semi_major_axis(_circular(2.8)), [2.8])
+
+
+def test_elements_give_back_the_starting_position() -> None:
+    state = np.array([[2.0, 0.3, 0.1, 0.002, 0.011, 0.001]])
+    orbit = orbital_elements(state, np.array([50.0]), 50.0)
+    a, e, mean = orbit["a"][0], orbit["e"][0], orbit["mean"][0]
+    anomaly = mean
+    for _ in range(50):
+        anomaly -= (anomaly - e * np.sin(anomaly) - mean) / (1 - e * np.cos(anomaly))
+    x = a * (np.cos(anomaly) - e)
+    y = a * np.sqrt(1 - e * e) * np.sin(anomaly)
+    position = x * orbit["p"][0] + y * orbit["q"][0]
+    np.testing.assert_allclose(position, state[0, :3], atol=1e-10)

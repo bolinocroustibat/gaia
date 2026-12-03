@@ -1,5 +1,5 @@
 <script lang="ts">
-import { asteroidMapPlot, asteroidTypesPlot } from "../charts/asteroids"
+import { asteroidTypesPlot } from "../charts/asteroids"
 import { binaryPeriodPlot, planetPeriodPlot } from "../charts/binaryPeriods"
 import { blackHolePlot } from "../charts/blackHoles"
 import { euclidOverlapPlot, euclidRecoveryPlot } from "../charts/crossmatch"
@@ -13,6 +13,7 @@ import { localeState } from "../i18n/locale.svelte"
 import { t } from "../i18n/messages"
 import { loadPanel } from "../load"
 import type { PanelPayload, SectionKind } from "../types"
+import AsteroidOrbits from "./AsteroidOrbits.svelte"
 import Funnel from "./Funnel.svelte"
 import GalaxyCloud from "./GalaxyCloud.svelte"
 import KpiStrip from "./KpiStrip.svelte"
@@ -82,11 +83,6 @@ const hrBins = $derived(
 		? localizedBins(localeState.value, payload.bins)
 		: null,
 )
-const asteroidMapView = $derived(
-	payload?.kind === "asteroid-map"
-		? { bins: payload.bins, locale: localeState.value }
-		: null,
-)
 const asteroidTypesView = $derived(
 	payload?.kind === "asteroid-types"
 		? { bins: payload.bins, locale: localeState.value }
@@ -150,8 +146,8 @@ const binaryView = $derived(
     <Funnel rows={funnel} />
   {:else if hrView}
     <PlotFrame data={hrView} render={hrPlot} />
-  {:else if asteroidMapView}
-    <PlotFrame data={asteroidMapView} render={asteroidMapPlot} />
+  {:else if payload?.kind === "asteroid-orbits"}
+    <AsteroidOrbits orbits={payload.orbits} />
   {:else if asteroidTypesView}
     <PlotFrame data={asteroidTypesView} render={asteroidTypesPlot} />
   {:else if orbitView}

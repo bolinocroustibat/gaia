@@ -53,16 +53,16 @@ const datasetEn: Record<
 	asteroid_positions: {
 		label: "Where are they?",
 		helpText:
-			"When it scans the sky, Gaia does not only see distant stars: it also crosses hundreds of thousands of small bodies orbiting the Sun, as we do. Since they move from one observation to the next, Gaia can follow their path and work out their orbit.\n\nHere, seen from above, are the 276,820 asteroids whose position and speed Gaia DR4 gives, on May 17, 2017. Most orbit in a wide belt between Mars and Jupiter. But some travel in groups: the Trojans share Jupiter’s orbit, in two swarms, one ahead of it, the other behind.",
+			"When it scans the sky, Gaia does not only see distant stars: it also crosses hundreds of thousands of small bodies orbiting the Sun, as we do. Since they move from one observation to the next, Gaia can follow their path and work out their orbit.\n\nHere, seen from above and in motion, are 25,000 of the 276,714 asteroids whose position and speed Gaia DR4 gives, drawn at random. Most orbit in a wide belt between Mars and Jupiter, the faster the closer they are to the Sun. But some travel in groups: the Trojans go along with Jupiter, in two swarms, one ahead of it, the other behind, never catching up.",
 		sourceNote:
-			"gaiadr4 h_state_vector, orbits moved to one date (two-body problem), ecliptic plane",
+			"gaiadr4 h_state_vector, two-body orbits computed on one date, ecliptic plane",
 	},
 	"asteroid_positions@dr3": {
 		label: "Where are they?",
 		helpText:
-			"When it scans the sky, Gaia does not only see distant stars: it also crosses hundreds of thousands of small bodies orbiting the Sun, as we do. Since they move from one observation to the next, Gaia can follow their path and work out their orbit.\n\nHere, seen from above, are the 154,710 asteroids whose position and speed Gaia DR3 gives, on January 14, 2016. Most orbit in a wide belt between Mars and Jupiter. But some travel in groups: the Trojans share Jupiter’s orbit, in two swarms, one ahead of it, the other behind.",
+			"When it scans the sky, Gaia does not only see distant stars: it also crosses hundreds of thousands of small bodies orbiting the Sun, as we do. Since they move from one observation to the next, Gaia can follow their path and work out their orbit.\n\nHere, seen from above and in motion, are 25,000 of the 154,659 asteroids whose position and speed Gaia DR3 gives, drawn at random. Most orbit in a wide belt between Mars and Jupiter, the faster the closer they are to the Sun. But some travel in groups: the Trojans go along with Jupiter, in two swarms, one ahead of it, the other behind, never catching up.",
 		sourceNote:
-			"gaiadr3 h_state_vector, orbits moved to one date (two-body problem), ecliptic plane",
+			"gaiadr3 h_state_vector, two-body orbits computed on one date, ecliptic plane",
 	},
 	asteroid_types: {
 		label: "Rock, carbon and basalt",

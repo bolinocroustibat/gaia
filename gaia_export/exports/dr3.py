@@ -9,9 +9,9 @@ from pathlib import Path
 
 from gaia_export.asteroids import (
     asteroid_count,
-    asteroid_date,
+    asteroid_shown,
     fetch_state_vectors,
-    write_asteroid_positions,
+    write_asteroid_orbits,
 )
 from gaia_export.binaries import binary_totals, export_binary_periods, link_binary_total
 from gaia_export.binned import (
@@ -47,7 +47,7 @@ HR_DIAGRAM = catalogue_path(DR3, "binned", "hr_diagram_bins.json")
 GALAXY_DISTANCES = catalogue_path(DR3, "binned", "galaxy_distances.json")
 BINARY_PERIODS = catalogue_path(DR3, "binned", "binary_periods.json")
 MILKY_WAY = catalogue_path(DR3, "points", "milky_way_space3d.json")
-ASTEROID_POSITIONS = catalogue_path(DR3, "binned", "asteroid_positions.json")
+ASTEROID_POSITIONS = catalogue_path(DR3, "points", "asteroid_orbits.json")
 
 
 def funnel_total(path: Path) -> int:
@@ -116,13 +116,16 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool, galaxies_csv: Path) -> 
         positions = processed_dir / ASTEROID_POSITIONS
         if fetch_gaia:
             epochs, states = fetch_state_vectors(DR3)
-            write_asteroid_positions(positions, epochs, states, release=DR3)
+            write_asteroid_orbits(positions, epochs, states, release=DR3)
         entries = []
         count = asteroid_count(positions)
         if count:
             entries.append(
                 datasets.asteroid_positions(
-                    DR3, ASTEROID_POSITIONS, count, asteroid_date(positions)
+                    DR3,
+                    ASTEROID_POSITIONS,
+                    count,
+                    asteroid_shown(positions),
                 )
             )
         return entries

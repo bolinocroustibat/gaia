@@ -14,6 +14,10 @@ export const messages = {
 		sectionEuclid: "Et le télescope Euclid ?",
 		sectionAsteroids: "Des astéroïdes",
 		asteroidSun: "Soleil",
+		asteroidMapLabel:
+			"Les astéroïdes vus de dessus, en mouvement autour du Soleil, avec les orbites de la Terre, de Mars et de Jupiter",
+		asteroidPlay: "Lecture",
+		asteroidPause: "Pause",
 		asteroidEarth: "Terre",
 		asteroidMars: "Mars",
 		asteroidJupiter: "Jupiter",
@@ -162,6 +166,10 @@ export const messages = {
 		sectionEuclid: "And the Euclid telescope?",
 		sectionAsteroids: "Asteroids",
 		asteroidSun: "Sun",
+		asteroidMapLabel:
+			"The asteroids seen from above, moving around the Sun, with the orbits of Earth, Mars and Jupiter",
+		asteroidPlay: "Play",
+		asteroidPause: "Pause",
 		asteroidEarth: "Earth",
 		asteroidMars: "Mars",
 		asteroidJupiter: "Jupiter",
