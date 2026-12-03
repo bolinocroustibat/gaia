@@ -28,13 +28,10 @@ from gaia_export.exports.common import (
     columnar_count,
     run_steps,
 )
-from gaia_export.galaxies import export_local_galaxies
 from gaia_export.galaxy_distances import export_galaxy_distances, galaxy_distance_count
 from gaia_export.release import DR3
 from gaia_export.stars import (
-    export_disk_stars_sample,
     export_milky_way_disk,
-    fetch_disk_stars_table,
     fetch_milky_way_disk_table,
 )
 from gaia_export.summary import export_summary
@@ -54,7 +51,7 @@ def funnel_total(path: Path) -> int:
     return next(int(s["count"]) for s in steps if s["id"] == "galaxy_candidates_total")
 
 
-def export_dr3(processed_dir: Path, *, fetch_gaia: bool, galaxies_csv: Path) -> int:
+def export_dr3(processed_dir: Path, *, fetch_gaia: bool) -> int:
     folder = processed_dir / DR3.id
 
     def summary() -> Entries:
@@ -99,7 +96,6 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool, galaxies_csv: Path) -> 
     def milky_way() -> Entries:
         if fetch_gaia:
             export_milky_way_disk(folder / "points", fetch_milky_way_disk_table(DR3))
-            export_disk_stars_sample(folder / "points", fetch_disk_stars_table(DR3))
         count = columnar_count(processed_dir / MILKY_WAY)
         return [datasets.milky_way(DR3, MILKY_WAY, count)] if count else []
 
@@ -107,9 +103,6 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool, galaxies_csv: Path) -> 
         if not (processed_dir / DR3_BLACK_HOLES_PATH).is_file():
             return []
         return [datasets.black_holes_found_in_dr3(DR3, DR3_BLACK_HOLES_PATH)]
-
-    if galaxies_csv.is_file():
-        export_local_galaxies(galaxies_csv, folder / "points")
 
     def asteroids() -> Entries:
         positions = processed_dir / ASTEROID_POSITIONS

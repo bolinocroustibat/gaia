@@ -123,10 +123,6 @@ const datasetEn: Record<
 		helpText:
 			"When you observe this many celestial bodies, does a shape emerge?\n\nIf we keep only the objects whose distance Gaia measures well, almost all within 12,000 light-years, the shape of the Milky Way, our galaxy, emerges.",
 	},
-	disk_stars_sample: {
-		label: "Disk star sample",
-		helpText: "Subset of stars with reliable distances, for scatter plots.",
-	},
 }
 
 const rowEn: Record<string, string> = {
@@ -155,9 +151,6 @@ const rowEn: Record<string, string> = {
 	galaxy_candidates_with_shape:
 		"With a measured shape\nGaia scans each galaxy on every pass, from a different angle each time, and works out its shape.\nIt only manages this for those it has seen often and clearly enough.",
 	galaxy_candidates_without_redshift: "No known far distance",
-	strict_galaxies_nss: "Nearby: other flagged sources (~58k)",
-	strict_galaxies_nearby_parallax: "With measured distance (parallax, 3D map)",
-	strict_galaxies_with_redshift: "With distance from redshift",
 	object_type: "Object type",
 }
 

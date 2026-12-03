@@ -12,14 +12,11 @@ MAX_JSON_BYTES = 15 * 1024 * 1024
 SNAPSHOT_CATALOG_TOTALS = {
     "objects_total": 1_811_709_771,
     "likely_single_stars": 1_810_896_084,
-    "strict_galaxies_nss": 58_215,
+    "binaries_astro_spectro": 58_215,
     "likely_single_stars_positive_parallax": 1_109_514_651,
 }
 
 SNAPSHOT_GALAXY_FUNNEL = {
-    "strict_galaxies_nss": 58_215,
-    "strict_galaxies_with_redshift": 0,
-    "strict_galaxies_nearby_parallax": 58_209,
     "galaxy_candidates_total": 4_842_342,
     "galaxy_candidates_with_redshift": 1_367_153,
     "galaxy_candidates_without_redshift": 3_475_189,
@@ -47,10 +44,4 @@ NON_SINGLE_STAR_LABELS: dict[int | None, tuple[str, str]] = {
     2: ("binary_orbit", "Étoile binaire (orbite mesurée)"),
     3: ("binary_astro_spectro", "Étoile binaire (position et spectre)"),
     4: ("non_single_other", "Autre objet non isolé"),
-}
-
-GALAXY_EXPORT_FILTERS = {
-    "non_single_star": 3,
-    "parallax_over_error_min": 5.0,
-    "parallax_min_mas": 0.01,
 }

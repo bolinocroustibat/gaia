@@ -27,21 +27,6 @@
       "id": "galaxy_candidates_without_redshift",
       "label": "Sans distance lointaine connue",
       "count": 3475189
-    },
-    {
-      "id": "strict_galaxies_nss",
-      "label": "Voisinage : autres sources repérées (~58 k)",
-      "count": 58215
-    },
-    {
-      "id": "strict_galaxies_nearby_parallax",
-      "label": "Dont distance mesurée (parallaxe, carte 3D)",
-      "count": 58209
-    },
-    {
-      "id": "strict_galaxies_with_redshift",
-      "label": "Avec distance par décalage vers le rouge",
-      "count": 0
     }
   ]
 }

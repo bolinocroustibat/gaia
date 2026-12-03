@@ -7,7 +7,7 @@ from gaia_export.binned import hr_chunk_query
 from gaia_export.galaxy_distances import galaxy_distance_query
 from gaia_export.quasars import pure_subsample_select
 from gaia_export.release import DR3, DR4, UnmappedExtract, get_release
-from gaia_export.stars import disk_stars_query, milky_way_disk_query
+from gaia_export.stars import milky_way_disk_query
 from gaia_export.summary import (
     catalog_total_query,
     galaxy_funnel_queries,
@@ -27,7 +27,6 @@ def test_table_rejects_a_qualified_name() -> None:
 
 def test_dr3_queries_use_the_dr3_schema() -> None:
     queries = [
-        disk_stars_query(),
         milky_way_disk_query(),
         hr_chunk_query(0, 10),
         galaxy_distance_query(),
@@ -77,11 +76,6 @@ def test_dr4_galaxy_funnel_counts_each_step() -> None:
     assert "CASE" not in " ".join(queries.values())
 
 
-def test_dr4_refuses_the_disk_star_sample() -> None:
-    with pytest.raises(UnmappedExtract):
-        disk_stars_query(DR4)
-
-
 def test_get_release_names() -> None:
     assert get_release("DR3") is DR3
     assert get_release("dr4") is DR4
@@ -121,7 +115,6 @@ def test_dr2_refuses_charts_it_has_no_data_for() -> None:
         galaxy_distance_query,
         binary_period_query,
         object_type_counts_query,
-        disk_stars_query,
     ):
         with pytest.raises(UnmappedExtract):
             builder(DR2)

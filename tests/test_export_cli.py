@@ -45,10 +45,7 @@ def test_dr3_export_writes_its_folder_and_tags_entries(tmp_path) -> None:
         _PROCESSED / "external" / "nasa" / "giant_orbits.json",
         tmp_path / "external" / "nasa" / "giant_orbits.json",
     )
-    missing_csv = tmp_path / "none.csv"
-    code = _MODULE.main(
-        ["--processed-dir", str(tmp_path), "--galaxies-csv", str(missing_csv)]
-    )
+    code = _MODULE.main(["--processed-dir", str(tmp_path)])
     assert code == 0
     assert (tmp_path / "dr3" / "summary" / "catalog_totals.json").is_file()
     releases = {d["id"]: d.get("release") for d in _datasets(tmp_path)}
@@ -61,13 +58,7 @@ def test_dr3_export_writes_its_folder_and_tags_entries(tmp_path) -> None:
 def test_offline_rebuild_matches_the_published_manifest(tmp_path) -> None:
     shutil.copytree(_PROCESSED, tmp_path, dirs_exist_ok=True)
     before = {(d.get("release"), d["id"]) for d in _datasets(tmp_path)}
-    missing_csv = tmp_path / "none.csv"
-    assert (
-        _MODULE.main(
-            ["--processed-dir", str(tmp_path), "--galaxies-csv", str(missing_csv)]
-        )
-        == 0
-    )
+    assert _MODULE.main(["--processed-dir", str(tmp_path)]) == 0
     assert _MODULE.main(["--release", "dr4", "--processed-dir", str(tmp_path)]) == 0
     after = _datasets(tmp_path)
     assert {(d.get("release"), d["id"]) for d in after} == before

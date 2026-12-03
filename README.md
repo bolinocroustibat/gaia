@@ -80,7 +80,10 @@ uv run scripts/export_data.py --fetch-euclid                     # Euclid × Gai
 - **Each chart is a separate step.** It writes its file and its manifest entries, then the next one runs. A failed step is reported and the others still run, so a broken query does not lose the rest.
 - **Releases are independent** and can be exported in any order.
 - **Long exports resume.** The HR diagrams count stars in about twenty archive jobs and save progress in `*/binned/hr_diagram_bins.partial.json`; Euclid fields are cached in `data/cache/euclid/`.
-- `scripts/fetch_qso_pure_subsample.py` downloads the purer DR3 quasar list (about 1.9 million sources, 95% purity), whose count appears in the totals.
+
+## 📓 Notebooks
+
+`notebooks/` holds exploration notebooks, not steps of the pipeline: nothing on the site depends on running them. `explore_gaia_archive.ipynb` is a sandbox for trying queries on the Gaia Archive; it is where the fallback DR3 counts in `gaia_export/constants.py` were checked. Open them in any editor with a Jupyter kernel (`ipykernel` comes with `uv sync`).
 
 ## 🧮 Choices made in the data
 

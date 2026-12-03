@@ -60,5 +60,5 @@ Tables IRSA (noms vérifiés dans TAP_SCHEMA) : `euclid_dr1_mer_catalogue_wide_s
 ## Suites possibles
 
 - Compter à part les objets dont Gaia et Euclid ne donnent pas le même type.
-- Comparer les candidats quasars Gaia (`scripts/fetch_qso_pure_subsample.py`) aux redshifts Euclid.
+- Comparer les candidats quasars Gaia (sélection pure de `gaia_export/quasars.py`, champ par champ) aux redshifts Euclid.
 - Ajouter les Deep Fields (`euclid_dr1_mer_catalogue_deep_survey`).

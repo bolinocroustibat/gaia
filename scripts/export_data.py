@@ -54,11 +54,6 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=ROOT / "data" / "processed",
     )
-    parser.add_argument(
-        "--galaxies-csv",
-        type=Path,
-        default=ROOT / "data" / "local_galaxies_dr3.csv",
-    )
     args = parser.parse_args(argv)
     release = get_release(args.release)
     if args.fetch_companions and release.id != "dr4":
@@ -80,9 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     elif release.id == "dr2":
         code = export_dr2(processed_dir, fetch_gaia=args.fetch_gaia)
     else:
-        code = export_dr3(
-            processed_dir, fetch_gaia=args.fetch_gaia, galaxies_csv=args.galaxies_csv
-        )
+        code = export_dr3(processed_dir, fetch_gaia=args.fetch_gaia)
     code |= export_external(
         processed_dir,
         fetch_exoplanets=args.fetch_exoplanets,

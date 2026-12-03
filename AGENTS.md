@@ -52,13 +52,11 @@ uv run scripts/export_data.py --release dr4 --fetch-companions
 uv run scripts/export_data.py --release dr2 --fetch-gaia
 uv run scripts/export_data.py --release dr1 --fetch-gaia
 uv run scripts/export_data.py --fetch-euclid
-uv run scripts/fetch_qso_pure_subsample.py --count-only
-uv run scripts/fetch_qso_pure_subsample.py -o data/qso_candidates_pure_dr3.csv
 ```
 
 Processed data is organised by source: `data/processed/{dr2,dr3,dr4}/` for each Gaia catalogue, `data/processed/external/` for NASA and Euclid; the export code lives in `gaia_export/exports/`, one module per catalogue.
 
-When entry points exist, prefer `uv run export-data` and `uv run fetch-qso-pure-subsample` (see README).
+When an entry point exists, prefer `uv run export-data` (see README).
 
 ## Frontend
 

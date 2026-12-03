@@ -6,9 +6,6 @@ and ``all_source_flags``. An extract is listed on DR4 only once its columns were
 checked against the DR4 TAP_SCHEMA (2 December 2026), so a DR4 run cannot relabel
 a DR3 result.
 
-``disk_stars`` stays on DR3: it filters on ``non_single_star``, which DR4 moved to
-``all_source_flags``, and no chart on the site uses it.
-
 DR2 has the columns of the HR diagram and the Milky Way sample, a catalogue
 total and its asteroids. It has no non-single stars, galaxy or quasar candidates, exoplanets or
 black holes.
@@ -26,7 +23,6 @@ class UnmappedExtract(RuntimeError):
 
 DR3_EXTRACTS = frozenset(
     {
-        "disk_stars",
         "milky_way_disk",
         "hr_diagram",
         "galaxy_distances",

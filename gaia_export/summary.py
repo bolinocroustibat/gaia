@@ -149,12 +149,6 @@ def write_galaxy_funnel(
             ),
         ),
         ("galaxy_candidates_without_redshift", "Sans distance lointaine connue"),
-        ("strict_galaxies_nss", "Voisinage : autres sources repérées (~58 k)"),
-        (
-            "strict_galaxies_nearby_parallax",
-            "Dont distance mesurée (parallaxe, carte 3D)",
-        ),
-        ("strict_galaxies_with_redshift", "Avec distance par décalage vers le rouge"),
     ]
     payload = {
         **_meta(source=source, release=release),
@@ -278,7 +272,7 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
             totals["likely_single_stars"] = group_counts.get(
                 None, 0
             ) + group_counts.get(0, 0)
-            totals["strict_galaxies_nss"] = group_counts.get(3, 0)
+            totals["binaries_astro_spectro"] = group_counts.get(3, 0)
             qso_candidates_total = count_pure_qso_candidates()
             solar_system = fetch_solar_system_counts(DR3)
         except Exception as exc:  # noqa: BLE001 — fall back to snapshot
@@ -290,14 +284,14 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
         group_counts = {
             None: 0,
             0: totals["likely_single_stars"],
-            3: totals["strict_galaxies_nss"],
+            3: totals["binaries_astro_spectro"],
             1: 755_472 // 2,
             2: 755_472 - 755_472 // 2,
         }
         remainder = (
             totals["objects_total"]
             - totals["likely_single_stars"]
-            - totals["strict_galaxies_nss"]
+            - totals["binaries_astro_spectro"]
         )
         if remainder > 0 and group_counts[1] + group_counts[2] != remainder:
             group_counts[1] = remainder // 2

@@ -1,8 +1,5 @@
 """Quasar candidate subsamples (qso_candidates)."""
 
-from pathlib import Path
-from typing import Any, Literal
-
 from gaia_export.archive import run_query
 from gaia_export.release import DR3, Release
 
@@ -82,29 +79,3 @@ WHERE {QSO_PURE_SUBSAMPLE_PREDICATE}
 """.strip()
     table = run_query(query, main_table=release.table("qso_candidates"))
     return int(table["n"][0])
-
-
-def fetch_pure_qso_candidates(
-    *,
-    join_gaia_source: bool = False,
-    columns: str | tuple[str, ...] = DEFAULT_LIST_COLUMNS,
-    dump_to_file: bool = False,
-    output_format: Literal["votable", "csv", "ecsv", "fits"] = "csv",
-    output_path: Path | None = None,
-    release: Release = DR3,
-) -> Any:
-    """Download the purer quasar list from the Gaia archive.
-
-    With ~1.9M rows, prefer ``dump_to_file=True`` and pass ``output_path`` so
-    results stream to disk instead of loading entirely into memory.
-    """
-    query = pure_subsample_select(
-        columns, join_gaia_source=join_gaia_source, release=release
-    )
-    return run_query(
-        query,
-        main_table=release.table("qso_candidates"),
-        dump_to_file=dump_to_file,
-        output_format=output_format,
-        output_path=output_path,
-    )
