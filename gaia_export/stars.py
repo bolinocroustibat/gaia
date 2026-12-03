@@ -104,17 +104,23 @@ def export_disk_stars_sample(points_dir: Path, table) -> dict[str, Any]:
 def milky_way_disk_query(release: Release = DR3) -> str:
     """ADQL for a random sample of sources inside the stellar disk."""
     release.require("milky_way_disk")
+    # DR1 parallaxes exist only in tgas_source, which has no parallax_over_error.
+    table, precision = (
+        ("tgas_source", "parallax / parallax_error")
+        if release.id == "dr1"
+        else ("gaia_source", "parallax_over_error")
+    )
     return f"""
 SELECT TOP {MILKY_WAY_SAMPLE_CAP}
     source_id,
     ra,
     dec,
     parallax,
-    parallax_over_error,
+    {precision} AS parallax_over_error,
     phot_g_mean_mag
-FROM {release.table("gaia_source")}
+FROM {release.table(table)}
 WHERE random_index < {MILKY_WAY_RANDOM_INDEX_MAX}
-  AND parallax_over_error > 5
+  AND {precision} > 5
   AND parallax > {MILKY_WAY_PARALLAX_MIN_MAS}
   AND phot_g_mean_mag IS NOT NULL
 ORDER BY random_index

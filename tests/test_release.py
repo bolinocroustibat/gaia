@@ -101,16 +101,16 @@ def test_resolved_pairs_alone_are_not_counted_as_binaries() -> None:
     assert rows["other_sources"] == 160 - 15 - 7 - 3
 
 
-def test_dr2_queries_use_the_dr2_schema() -> None:
+def test_reference_queries_use_the_dr2_schema() -> None:
     from gaia_export.release import DR2
-    from gaia_export.summary import dr2_queries
+    from gaia_export.summary import reference_queries
 
     queries = [milky_way_disk_query(DR2), hr_chunk_query(0, 10, DR2)]
-    queries += list(dr2_queries(DR2).values())
+    queries += list(reference_queries(DR2).values())
     for query in queries:
         assert "gaiadr2." in query
         assert "gaiadr3." not in query and "gaiadr4." not in query
-    assert "gaiadr2.aux_allwise_agn_gdr2_cross_id" in dr2_queries(DR2)["qso_both"]
+    assert "gaiadr2.aux_allwise_agn_gdr2_cross_id" in reference_queries(DR2)["qso_both"]
     assert get_release("dr2") is DR2
 
 
@@ -134,3 +134,25 @@ def test_env_file_lines(tmp_path) -> None:
     path.write_text("# comment\nGAIA_USER=someone\n\nGAIA_PASSWORD='a=b!'\nbroken\n")
     assert read_env_file(path) == {"GAIA_USER": "someone", "GAIA_PASSWORD": "a=b!"}
     assert read_env_file(tmp_path / "missing") == {}
+
+
+def test_dr1_queries_use_tgas_and_icrf2() -> None:
+    from gaia_export.release import DR1
+    from gaia_export.summary import reference_queries
+
+    milky = milky_way_disk_query(DR1)
+    assert "gaiadr1.tgas_source" in milky
+    assert "parallax / parallax_error > 5" in milky
+    queries = reference_queries(DR1)
+    assert "gaiadr1.gaia_source" in queries["objects_total"]
+    assert "gaiadr1.aux_qso_icrf2_match" in queries["qso_reference"]
+    assert get_release("dr1") is DR1
+    for builder in (
+        galaxy_distance_query,
+        binary_period_query,
+        object_type_counts_query,
+    ):
+        with pytest.raises(UnmappedExtract):
+            builder(DR1)
+    with pytest.raises(UnmappedExtract):
+        hr_chunk_query(0, 10, DR1)

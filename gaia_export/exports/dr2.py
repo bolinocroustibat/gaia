@@ -20,7 +20,7 @@ from gaia_export.exports.common import (
 )
 from gaia_export.release import DR2
 from gaia_export.stars import export_milky_way_disk, fetch_milky_way_disk_table
-from gaia_export.summary import export_summary_dr2
+from gaia_export.summary import export_summary_reference
 
 CATALOG_TOTALS = catalogue_path(DR2, "summary", "catalog_totals.json")
 HR_DIAGRAM = catalogue_path(DR2, "binned", "hr_diagram_bins.json")
@@ -32,7 +32,7 @@ def export_dr2(processed_dir: Path, *, fetch_gaia: bool) -> int:
 
     def summary() -> Entries:
         if fetch_gaia:
-            export_summary_dr2(folder / "summary", DR2)
+            export_summary_reference(folder / "summary", DR2)
         if not (processed_dir / CATALOG_TOTALS).is_file():
             return []
         return [datasets.catalog_totals(DR2, CATALOG_TOTALS)]

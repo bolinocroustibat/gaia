@@ -401,13 +401,21 @@ QSO_REFERENCE_LABEL = (
 )
 
 
-def dr2_queries(release: Release) -> dict[str, str]:
-    """Gaia-CRF2 is the union of the AllWISE AGN and ICRF (IERS) cross-matches."""
+def reference_queries(release: Release) -> dict[str, str]:
+    """Catalogue total and reference quasars: ICRF2 in DR1; in DR2, Gaia-CRF2,
+    the union of the AllWISE AGN and ICRF (IERS) cross-matches."""
     release.require("catalog_total")
+    total = f"SELECT COUNT(*) AS n FROM {release.table('gaia_source')}"
+    if release.id == "dr1":
+        icrf2 = release.table("aux_qso_icrf2_match")
+        return {
+            "objects_total": total,
+            "qso_reference": f"SELECT COUNT(DISTINCT source_id) AS n FROM {icrf2}",
+        }
     allwise = release.table("aux_allwise_agn_gdr2_cross_id")
     iers = release.table("aux_iers_gdr2_cross_id")
     return {
-        "objects_total": f"SELECT COUNT(*) AS n FROM {release.table('gaia_source')}",
+        "objects_total": total,
         "qso_allwise": f"SELECT COUNT(DISTINCT source_id) AS n FROM {allwise}",
         "qso_iers": f"SELECT COUNT(DISTINCT source_id) AS n FROM {iers}",
         "qso_both": (
@@ -417,18 +425,22 @@ def dr2_queries(release: Release) -> dict[str, str]:
     }
 
 
-def export_summary_dr2(summary_dir: Path, release: Release) -> dict[str, int]:
-    """Catalogue total and Gaia-CRF2 reference quasars, the only DR2 counts."""
+def export_summary_reference(summary_dir: Path, release: Release) -> dict[str, int]:
+    """Catalogue total and reference quasars, the only counts of DR1 and DR2."""
     counts = {
         key: int(run_query(query)["n"][0])
-        for key, query in dr2_queries(release).items()
+        for key, query in reference_queries(release).items()
     }
     total = counts["objects_total"]
-    quasars = counts["qso_allwise"] + counts["qso_iers"] - counts["qso_both"]
+    if "qso_both" in counts:
+        quasars = counts["qso_allwise"] + counts["qso_iers"] - counts["qso_both"]
+        frame = "Gaia-CRF2 quasars (AllWISE AGN and IERS cross-matches)"
+    else:
+        quasars = counts["qso_reference"]
+        frame = "ICRF2 quasars"
     payload = {
         **_meta(
-            source=f"{release.table('gaia_source')}, Gaia-CRF2 quasars "
-            "(AllWISE AGN and IERS cross-matches) via astroquery",
+            source=f"{release.table('gaia_source')}, {frame} via astroquery",
             release=release,
         ),
         "bar_rows": [
@@ -438,7 +450,7 @@ def export_summary_dr2(summary_dir: Path, release: Release) -> dict[str, int]:
                 "count": quasars,
             },
             {
-                "id": "other_sources_dr2",
+                "id": "other_sources_all",
                 "object_type": "other_sources",
                 "label": "étoiles et autres objets",
                 "count": total - quasars,

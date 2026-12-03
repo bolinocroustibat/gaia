@@ -12,6 +12,9 @@ a DR3 result.
 DR2 has the columns of the HR diagram and the Milky Way sample, and a catalogue
 total. It has no non-single stars, galaxy or quasar candidates, exoplanets or
 black holes.
+
+DR1 has no colours, so no HR diagram, and parallaxes only for the two million
+bright stars of TGAS (``tgas_source``), which give its Milky Way sample.
 """
 
 from dataclasses import dataclass
@@ -51,6 +54,7 @@ DR4_EXTRACTS = frozenset(
 
 
 DR2_EXTRACTS = frozenset({"hr_diagram", "milky_way_disk", "catalog_total"})
+DR1_EXTRACTS = frozenset({"milky_way_disk", "catalog_total"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,11 +105,18 @@ DR2 = Release(
     extracts=DR2_EXTRACTS,
 )
 
-_RELEASES = {DR2.id: DR2, DR3.id: DR3, DR4.id: DR4}
+DR1 = Release(
+    id="dr1",
+    schema="gaiadr1",
+    label="Gaia DR1",
+    extracts=DR1_EXTRACTS,
+)
+
+_RELEASES = {DR1.id: DR1, DR2.id: DR2, DR3.id: DR3, DR4.id: DR4}
 
 
 def get_release(name: str) -> Release:
-    """Return the release named ``dr2``, ``dr3`` or ``dr4``."""
+    """Return the release named ``dr1``, ``dr2``, ``dr3`` or ``dr4``."""
     key = name.lower()
     if key not in _RELEASES:
         known = ", ".join(sorted(_RELEASES))
