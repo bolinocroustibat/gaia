@@ -247,18 +247,14 @@ $effect(() => {
     pointer-events: none;
     user-select: none;
     mix-blend-mode: lighten;
-    mask-image: radial-gradient(
-      ellipse 64% 70% at 54% 48%,
-      #000 0%,
-      #000 42%,
-      transparent 78%
-    );
-    -webkit-mask-image: radial-gradient(
-      ellipse 64% 70% at 54% 48%,
-      #000 0%,
-      #000 42%,
-      transparent 78%
-    );
+    mask-image:
+      linear-gradient(to right, transparent, #000 18%, #000 84%, transparent),
+      linear-gradient(to bottom, transparent, #000 32%, #000 70%, transparent);
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 18%, #000 84%, transparent),
+      linear-gradient(to bottom, transparent, #000 32%, #000 70%, transparent);
+    -webkit-mask-composite: source-in;
   }
 
   .mast-copy {
