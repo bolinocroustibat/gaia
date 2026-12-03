@@ -301,11 +301,11 @@ $effect(() => {
 
   .lede {
     display: grid;
-    gap: 1rem;
-    max-width: 36rem;
-    color: var(--muted);
-    font-size: 1.05rem;
-    line-height: 1.45;
+    gap: 1.1rem;
+    max-width: 34rem;
+    color: var(--paper);
+    font-size: clamp(1.08rem, 1.5vw, 1.18rem);
+    line-height: 1.44;
   }
 
   .lede p {

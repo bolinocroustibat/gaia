@@ -6,7 +6,7 @@ export const messages = {
 		siteIntro1:
 			"Depuis 2013, le télescope Gaia tourne autour de la Terre pour accomplir la plus grande mission de cartographie de l’histoire de l’humanité. Comme tous les explorateurs avant elle, elle répond à une envie très ancienne : dresser la carte de notre voisinage, de l’univers, à une échelle que personne n’avait encore atteinte avant.",
 		siteIntro2:
-			"Ses mesures sont publiques. Avec Gaia DR4, publiée le 2\u00a0décembre 2026, le télescope livre sa plus grande moisson : plus de 2\u00a0milliards d’objets, suivis pendant plus de cinq ans. Voici ce qu’on y découvre.",
+			"Ses mesures sont publiques. Avec Gaia DR4, publiée le 2\u00a0décembre 2026, le télescope livre sa plus grande moisson : plus de 2\u00a0milliards d’objets, suivis pendant plus de cinq ans. Voici ce qu’on\u00a0y découvre.",
 		siteHeroAlt:
 			"Le télescope spatial Gaia, vu de trois quarts sur fond d’étoiles",
 		sectionGalaxies: "Des galaxies",
