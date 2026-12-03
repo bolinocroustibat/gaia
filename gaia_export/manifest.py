@@ -65,6 +65,7 @@ def merge_release_entries(
         for dataset in manifest["datasets"]
         if not (dataset.get("release") == release_id and dataset.get("id") in replaced)
     ] + entries
+    manifest["generated_at"] = datetime.now(UTC).isoformat()
     write_manifest(path, manifest)
     return manifest
 

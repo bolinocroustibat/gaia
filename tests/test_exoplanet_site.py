@@ -196,3 +196,12 @@ def test_manifest_merge_keeps_the_other_dr4_export(tmp_path) -> None:
     merge_release_entries(path, "dr4", [], owned=["planet_periods"])
     ids = [d["id"] for d in json.loads(path.read_text())["datasets"]]
     assert ids == ["hr_diagram_bins"]
+
+
+def test_manifest_merge_dates_the_manifest(tmp_path) -> None:
+    path = tmp_path / "manifest.json"
+    write_manifest(
+        path, build_manifest(datasets=[], generated_at="2000-01-01T00:00:00+00:00")
+    )
+    merge_release_entries(path, "dr4", [{"id": "planet_periods", "release": "dr4"}])
+    assert json.loads(path.read_text())["generated_at"] > "2000-01-01T00:00:00+00:00"
