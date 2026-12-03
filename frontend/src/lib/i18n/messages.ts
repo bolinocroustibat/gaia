@@ -119,7 +119,7 @@ export const messages = {
 		binaryBothName: "Plusieurs méthodes",
 		binaryPositionName: "Astrométrie",
 		binaryPeriodLegend:
-			"Ce graphique montre les {count} orbites dont Gaia a pu mesurer la durée, parmi les 813\u202f687 étoiles binaires probables qu’elle a repérées. Les autres, elle ne les a pas encore observées assez longtemps pour mesurer un tour complet.",
+			"Ce graphique montre les {count} orbites dont Gaia a pu mesurer la durée, parmi les {binaries} étoiles binaires probables qu’elle a repérées. Les autres, elle ne les a pas encore observées assez longtemps pour mesurer un tour complet.",
 	},
 	en: {
 		siteTitle: "What has the Gaia space telescope seen?",
@@ -236,7 +236,7 @@ export const messages = {
 		binaryBothName: "Several methods",
 		binaryPositionName: "Astrometry",
 		binaryPeriodLegend:
-			"This chart shows the {count} orbits whose length Gaia could measure, out of the 813,687 likely binary stars it spotted. It has not yet watched the others long enough to measure a full orbit.",
+			"This chart shows the {count} orbits whose length Gaia could measure, out of the {binaries} likely binary stars it spotted. It has not yet watched the others long enough to measure a full orbit.",
 	},
 } as const
 

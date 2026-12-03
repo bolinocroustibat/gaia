@@ -277,10 +277,9 @@ function stackedPeriodPlot(
 	figure.append(svg, legend)
 	if (config.captionKey) {
 		const caption = document.createElement("figcaption")
-		caption.textContent = t(locale, config.captionKey).replace(
-			"{count}",
-			formatCount(bins.solutions, locale),
-		)
+		caption.textContent = t(locale, config.captionKey)
+			.replace("{count}", formatCount(bins.solutions, locale))
+			.replace("{binaries}", formatCount(bins.binaries ?? 0, locale))
 		figure.append(caption)
 	}
 	return figure

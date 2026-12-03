@@ -21,6 +21,12 @@ const datasetEn: Record<
 		helpText:
 			"For some of the nearly 5 million likely galaxies Gaia has catalogued, Gaia can estimate how far away they are. For some of those, it can also measure their shape.",
 	},
+	"binary_periods@dr4": {
+		label: "How does Gaia see them orbit?",
+		helpText:
+			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits through eclipses, when the light dips; middle ones through spectroscopy, when the star moves toward and away from us; long ones through astrometry, when the star shifts sideways across the sky.",
+		sourceNote: "gaiadr4.nss_two_body_orbit, orbital period",
+	},
 	giant_orbits: {
 		label: "How far from their star?",
 		helpText:
