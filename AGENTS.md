@@ -48,6 +48,7 @@ uv run python scripts/export_processed.py --fetch-gaia
 uv run python scripts/export_processed.py --release dr4 --fetch-gaia
 uv run python scripts/export_processed.py --release dr4 --fetch-companions
 uv run python scripts/export_processed.py --release dr2 --fetch-gaia
+uv run python scripts/export_processed.py --release dr1 --fetch-gaia
 uv run python scripts/export_processed.py --fetch-euclid
 uv run python scripts/fetch_qso_pure_subsample.py --count-only
 uv run python scripts/fetch_qso_pure_subsample.py -o data/qso_candidates_pure_dr3.csv

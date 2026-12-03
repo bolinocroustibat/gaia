@@ -1,6 +1,6 @@
 # 🛰️ Gaia exploration
 
-What has the Gaia space telescope seen? A dataviz site comparing the Gaia DR2, DR3 and DR4 catalogues, with the export tooling and notebooks behind it.
+What has the Gaia space telescope seen? A dataviz site comparing the Gaia DR1 to DR4 catalogues, with the export tooling and notebooks behind it.
 
 Contributor and agent notes: [AGENTS.md](AGENTS.md).
 
@@ -28,11 +28,11 @@ Start from [`data/processed/manifest.json`](data/processed/manifest.json): datas
 ```
 data/processed/
   manifest.json
-  dr2/  dr3/  dr4/     one folder per Gaia catalogue: summary/, binned/, points/ (dr4/ also exoplanets/, companions/)
+  dr1/ … dr4/         one folder per Gaia catalogue: summary/, binned/, points/ (dr4/ also exoplanets/, companions/)
   external/            data from outside Gaia: nasa/giant_orbits.json, euclid/crossmatch.json
 ```
 
-Each Gaia dataset carries a `release` (`dr2`, `dr3`, `dr4`); external ones have none. The site shows a `DR4 | DR3 | DR2` switch on each Gaia chart, opens on DR4, and enables a release when the manifest has an entry with that `id` and `release`. Button tooltips give the release date, or why there is no data.
+Each Gaia dataset carries a `release` (`dr1` to `dr4`); external ones have none. The site shows a `DR4 | DR3 | DR2 | DR1` switch on each Gaia chart, opens on DR4, and enables a release when the manifest has an entry with that `id` and `release`. Button tooltips give the release date, or why there is no data.
 
 ## 🔄 Regenerate
 
@@ -44,6 +44,7 @@ uv run scripts/export_processed.py --fetch-gaia                      # DR3: down
 uv run scripts/export_processed.py --release dr4 --fetch-gaia        # DR4 charts and black holes
 uv run scripts/export_processed.py --release dr4 --fetch-companions  # DR4 exoplanet view
 uv run scripts/export_processed.py --release dr2 --fetch-gaia        # DR2: totals, HR diagram, Milky Way
+uv run scripts/export_processed.py --release dr1 --fetch-gaia        # DR1: totals, Milky Way (TGAS)
 uv run scripts/export_processed.py --fetch-exoplanets --fetch-euclid # external sources
 ```
 
@@ -54,6 +55,7 @@ Without `--fetch` nothing is downloaded and the manifest date (the footer's last
 - **DR4**: catalogue totals, galaxy funnel and distances, binary periods, black holes (`bh_two_body_orbit`), Milky Way, HR diagram. Columns checked in TAP_SCHEMA (2 Dec 2026): `nss_solution_type` is now `solution_type` (pulsating stars and variability-induced movers left out of the binary chart), `non_single_star` moved to `all_source_flags`, FLAME masses and radii are in `ap_xp`. DR4 source ids differ from DR3: match them with `gaiadr4.dr3_neighbourhood`.
 - **DR3**: same charts except black holes, where the DR3 view shows Gaia BH1 and BH2 with their discovery values (El-Badry et al. 2023). The disk star sample is DR3 only (no chart uses it).
 - **DR2**: catalogue total with the 556,869 Gaia-CRF2 reference quasars (`aux_allwise_agn_gdr2_cross_id` ∪ `aux_iers_gdr2_cross_id`), HR diagram, Milky Way. No non-single stars, galaxy or quasar candidates, exoplanets or black holes: those charts keep DR2 greyed out.
+- **DR1**: catalogue total with the 2,191 ICRF2 reference quasars (`aux_qso_icrf2_match`), and a Milky Way sample from the two million TGAS stars (`tgas_source`, the only DR1 parallaxes). No colours, so no HR diagram: every other chart keeps DR1 greyed out.
 
 ## 🪐 Exoplanets
 
