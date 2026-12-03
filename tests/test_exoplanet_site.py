@@ -54,7 +54,7 @@ def test_queries_read_the_host_star() -> None:
     assert "m.m1" in astrometry_query()
     assert "m.m1" in radial_velocity_query()
     transits = transit_query()
-    assert "LEFT JOIN gaiadr4.astrophysical_parameters" in transits
+    assert "LEFT JOIN gaiadr4.ap_xp" in transits
     assert "mass_flame" in transits
     assert "radius_flame" in transits
 

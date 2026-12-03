@@ -16,8 +16,9 @@ from gaia_export.companions.schema import (
 )
 from gaia_export.release import DR4, Release
 
-# To check on release day: DR3 names, assumed unchanged in DR4.
-HOST_TABLE = "astrophysical_parameters"
+# DR4 splits DR3's astrophysical_parameters by input data. FLAME mass and
+# radius from XP spectra are in ap_xp (checked in TAP_SCHEMA, 2 December 2026).
+HOST_TABLE = "ap_xp"
 HOST_MASS_COLUMN = "mass_flame"
 HOST_RADIUS_COLUMN = "radius_flame"
 

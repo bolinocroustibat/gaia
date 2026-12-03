@@ -26,7 +26,7 @@ export type StackedPeriodConfig = {
 	/** Stack and legend order, bottom to top. */
 	series: PeriodSeries[]
 	countAxisKey: MessageKey
-	captionKey: MessageKey
+	captionKey?: MessageKey
 }
 
 // Site neons, bottom to top: the three signs, then their mix. Violet and cyan
@@ -95,7 +95,6 @@ export const planetSeries: PeriodSeries[] = [
 const planetConfig: StackedPeriodConfig = {
 	series: planetSeries,
 	countAxisKey: "planetCountAxis",
-	captionKey: "planetPeriodLegend",
 }
 
 type Bar = {
@@ -275,11 +274,14 @@ function stackedPeriodPlot(
 		item.append(swatch, document.createTextNode(t(locale, series.labelKey)))
 		legend.append(item)
 	}
-	const caption = document.createElement("figcaption")
-	caption.textContent = t(locale, config.captionKey).replace(
-		"{count}",
-		formatCount(bins.solutions, locale),
-	)
-	figure.append(svg, legend, caption)
+	figure.append(svg, legend)
+	if (config.captionKey) {
+		const caption = document.createElement("figcaption")
+		caption.textContent = t(locale, config.captionKey).replace(
+			"{count}",
+			formatCount(bins.solutions, locale),
+		)
+		figure.append(caption)
+	}
 	return figure
 }

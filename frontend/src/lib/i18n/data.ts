@@ -22,27 +22,27 @@ const datasetEn: Record<
 			"For some of the nearly 5 million likely galaxies Gaia has catalogued, Gaia can estimate how far away they are. For some of those, it can also measure their shape.",
 	},
 	giant_orbits: {
-		label: "Exoplanets",
+		label: "How far from their star?",
 		helpText:
-			"On its own, the Gaia telescope says a little about exoplanets, and almost nothing about the smaller ones. It only records how stars move and how bright they are, and from that one can sometimes infer that an exoplanet is there. Gaia’s data can be filled in with NASA’s catalogue of confirmed exoplanets.\n\nHow far from their star do giant exoplanets orbit?",
+			"Giant planets already confirmed by all telescopes, from NASA’s catalogue. They can be compared with Gaia’s candidates on the same axis. Why no DR3 version? Gaia DR3 rested on only 34 months of observations: too few to see a distant planet go once around its star. It published only about 300 candidates.",
 		sourceNote: "NASA Exoplanet Archive, confirmed planets (pscomppars)",
 	},
 	planet_distances: {
 		label: "How far from their star?",
 		helpText:
-			"At the top, giant planets confirmed by all telescopes. Below, the candidates Gaia found on its own. Gaia mostly spots planets that orbit far from their star: that is where the star moves the most across the sky.",
+			"Gaia DR4 publishes about 9,600 candidates, which other telescopes still have to confirm: the chart shows the 1,604 whose distance could be estimated. With 66 months of observations, Gaia DR4 at last sees distant planets go once around their star. Gaia mostly spots planets that orbit far from their star, where the star moves the most across the sky, or on the contrary very close, when the planet passes in front of its star.",
 		sourceNote:
 			"nss_two_body_orbit, rvs_two_body_orbit, vari_planetary_transit; distance from Kepler’s third law",
 	},
 	planet_periods: {
 		label: "How long does one orbit take?",
 		helpText:
-			"How long one orbit takes says how Gaia spotted the planet. Short orbits show up through transits, when the planet passes in front of its star and the light dips; long ones through astrometry, when the star shifts sideways across the sky.",
+			"For these same 1,604 candidates, how long one orbit takes says how Gaia spotted the planet. Short orbits, a few days long, show up when the planet passes in front of its star and the light dips; long ones, a few years long, when the star shifts sideways across the sky.",
 	},
 	transit_sizes: {
 		label: "How big are they?",
 		helpText:
-			"When a planet passes in front of its star, the light dips: the deeper the dip, the bigger the planet. Gaia can only size this way the planets that pass in front of their star as seen from Earth.",
+			"When a planet passes in front of its star, the light dips: the deeper the dip, the bigger the planet. Gaia can only size this way the planets that pass in front of their star as seen from Earth: it estimated the size of 1,007 of them.",
 	},
 	binary_periods: {
 		label: "How does Gaia see them orbit?",

@@ -472,12 +472,13 @@ def main(argv: list[str] | None = None) -> int:
                 "path": "exoplanets/giant_orbits.json",
                 "tier": "C",
                 "format": "columnar",
-                "label": "Des exoplanètes",
+                "label": "À quelle distance de leur étoile ?",
                 "helpText": (
-                    "Le télescope Gaia en dit un peu directement sur les exoplanètes, et presque rien sur les plus petites. "
-                    "Il ne donne que des informations sur le mouvement et la luminosité des étoiles, à partir desquelles on peut parfois en déduire la présence d’exoplanètes. "
-                    "Mais on peut compléter les données de Gaia avec le catalogue des exoplanètes confirmées de la NASA.\n\n"
-                    "À quelle distance de leur étoile tournent les exoplanètes géantes ?"
+                    "Les planètes géantes déjà confirmées par l’ensemble des télescopes, d’après le catalogue de la NASA. "
+                    "On peut les comparer aux candidates de Gaia, sur le même axe. "
+                    "Pourquoi pas de version DR3 ? Gaia DR3 ne reposait que sur 34 mois d’observations : "
+                    "trop peu pour voir une planète lointaine faire un tour complet autour de son étoile. "
+                    "Elle n’avait publié que près de 300 candidates."
                 ),
                 "count": orbit_count,
                 "credit": NASA_CREDIT,

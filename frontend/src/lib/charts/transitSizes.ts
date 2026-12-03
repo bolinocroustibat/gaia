@@ -1,5 +1,4 @@
 import * as Plot from "@observablehq/plot"
-import { formatCount } from "../format"
 import type { Locale } from "../i18n/locale.svelte"
 import { type MessageKey, t } from "../i18n/messages"
 import { plotStyle, theme } from "../theme"
@@ -152,11 +151,6 @@ export function transitSizePlot(
 
 	const figure = document.createElement("figure")
 	figure.className = "transit-figure"
-	const caption = document.createElement("figcaption")
-	caption.textContent = t(locale, "transitLegend").replace(
-		"{count}",
-		formatCount(planets.length, locale),
-	)
-	figure.append(svg, caption)
+	figure.append(svg)
 	return figure
 }

@@ -191,6 +191,10 @@ def write_planet_periods(
     return int(histogram["solutions"])
 
 
+def _french_count(value: int) -> str:
+    return f"{value:,}".replace(",", "\u202f")
+
+
 def dr4_exoplanet_entries(
     *, distances: int, periods: int, sizes: int, release: Release = DR4
 ) -> list[dict[str, Any]]:
@@ -207,10 +211,12 @@ def dr4_exoplanet_entries(
                 "format": "columnar",
                 "label": "À quelle distance de leur étoile ?",
                 "helpText": (
-                    "En haut, les planètes géantes confirmées par tous les télescopes. "
-                    "En dessous, les candidates que Gaia a trouvées seule. "
-                    "Gaia repère surtout les planètes qui tournent loin de leur étoile : "
-                    "c’est là que l’étoile se déplace le plus dans le ciel."
+                    "Gaia DR4 publie près de 9\u202f600 candidates, que d’autres télescopes devront "
+                    f"encore confirmer : le graphique montre les {_french_count(distances)} "
+                    "dont on a pu estimer la distance. "
+                    "Avec 66 mois d’observations, Gaia DR4 voit enfin des planètes lointaines faire un tour complet. "
+                    "Gaia repère surtout les planètes qui tournent loin de leur étoile, car c’est là que l’étoile se déplace "
+                    "le plus dans le ciel, ou au contraire tout près, quand la planète passe devant son étoile."
                 ),
                 "count": distances,
                 "sourceNote": (
@@ -229,11 +235,11 @@ def dr4_exoplanet_entries(
                 "format": "binned1d",
                 "label": "Combien de temps pour faire un tour ?",
                 "helpText": (
-                    "La durée d’un tour dit comment Gaia a repéré la planète. "
-                    "Les tours courts se voient par les transits, quand la planète "
-                    "passe devant son étoile et que la lumière baisse ; les tours "
-                    "longs par l’astrométrie, quand l’étoile se déplace de côté "
-                    "dans le ciel."
+                    f"Pour ces mêmes {_french_count(periods)} candidates, la durée d’un tour "
+                    "dit comment Gaia a repéré la planète. Les tours courts, de quelques "
+                    "jours, se voient quand la planète passe devant son étoile et que la "
+                    "lumière baisse ; les tours longs, de quelques années, quand l’étoile "
+                    "se déplace de côté dans le ciel."
                 ),
                 "count": periods,
             }
@@ -250,8 +256,9 @@ def dr4_exoplanet_entries(
                 "helpText": (
                     "Quand une planète passe devant son étoile, la lumière baisse : "
                     "plus la baisse est forte, plus la planète est grande. "
-                    "Gaia ne mesure ainsi la taille que des planètes qui passent "
-                    "devant leur étoile, vues depuis la Terre."
+                    "Gaia ne mesure ainsi que la taille des planètes qui passent "
+                    "devant leur étoile, vues depuis la Terre : elle l’a estimée pour "
+                    f"{_french_count(sizes)} d’entre elles."
                 ),
                 "count": sizes,
             }

@@ -19,11 +19,10 @@ export type StoryGroup = {
 export type StoryViews = {
 	type: "views"
 	id: string
-	/** Dataset whose label titles the section. */
-	lead: string
+	titleKey: "sectionExoplanets"
+	/** Shared by every position, above the switch. */
+	helpKey: MessageKey
 	options: { id: string; labelKey: MessageKey; hintKey?: MessageKey }[]
-	/** Section help per position; the lead dataset's help when absent. */
-	helpKeys: Partial<Record<string, MessageKey>>
 	views: Record<string, Omit<StoryPanel, "type">[]>
 }
 
@@ -41,12 +40,12 @@ export const storyItems: StoryItem[] = [
 	{
 		type: "views",
 		id: "exoplanets",
-		lead: "giant_orbits",
+		titleKey: "sectionExoplanets",
+		helpKey: "exoplanetsHelp",
 		options: [
 			{ id: "nasa", labelKey: "viewNasa", hintKey: "viewNasaHint" },
 			{ id: "dr4", labelKey: "viewDr4" },
 		],
-		helpKeys: { dr4: "exoplanetsDr4Help" },
 		views: {
 			nasa: [{ id: "giant_orbits", kind: "orbits" }],
 			dr4: [

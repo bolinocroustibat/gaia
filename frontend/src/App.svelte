@@ -140,18 +140,15 @@ $effect(() => {
           </Section>
         {/if}
       {:else if item.type === "views"}
-        {@const lead = pick(item.lead)}
-        {#if lead}
-          {@const view = currentView(item)}
-          {@const leadCopy = localizedDataset(localeState.value, lead)}
-          {@const helpKey = item.helpKeys[view]}
-          {@const children = (item.views[view] ?? []).filter((child) =>
-            variants.has(child.id),
-          )}
+        {@const view = currentView(item)}
+        {@const children = (item.views[view] ?? []).filter((child) =>
+          variants.has(child.id),
+        )}
+        {#if children.length}
           <Section
             id={item.id}
-            title={leadCopy.label}
-            help={helpKey ? t(localeState.value, helpKey) : leadCopy.helpText}
+            title={t(localeState.value, item.titleKey)}
+            help={t(localeState.value, item.helpKey)}
           >
             {#snippet controls()}
               <ReleaseSwitch
@@ -161,32 +158,21 @@ $effect(() => {
                 onchange={(next) => choose(item.id, next)}
               />
             {/snippet}
-            {#if (item.views[view] ?? []).length === 1 && children[0]}
-              {@const meta = pick(children[0].id)}
-              {#if meta}
-                <StoryPanel
-                  kind={children[0].kind}
-                  path={meta.path}
-                  comparePath={meta.comparePath}
-                />
-              {/if}
-            {:else}
-              <div class="views">
-                {#each children as child (child.id)}
-                  {@const meta = pick(child.id)}
-                  {#if meta}
-                    {@const copy = localizedDataset(localeState.value, meta)}
-                    <Subsection id={child.id} title={copy.label} help={copy.helpText}>
-                      <StoryPanel
-                        kind={child.kind}
-                        path={meta.path}
-                        comparePath={meta.comparePath}
-                      />
-                    </Subsection>
-                  {/if}
-                {/each}
-              </div>
-            {/if}
+            <div class="views">
+              {#each children as child (child.id)}
+                {@const meta = pick(child.id)}
+                {#if meta}
+                  {@const copy = localizedDataset(localeState.value, meta)}
+                  <Subsection id={child.id} title={copy.label} help={copy.helpText}>
+                    <StoryPanel
+                      kind={child.kind}
+                      path={meta.path}
+                      comparePath={meta.comparePath}
+                    />
+                  </Subsection>
+                {/if}
+              {/each}
+            </div>
           </Section>
         {/if}
       {:else}

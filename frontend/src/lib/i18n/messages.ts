@@ -74,26 +74,19 @@ export const messages = {
 		viewNasaHint:
 			"Planètes confirmées par tous les télescopes, d’après le NASA Exoplanet Archive",
 		viewDr4: "DR4",
-		exoplanetsDr4Help:
-			"Gaia DR4 publie ses propres candidates : des planètes que Gaia a trouvées seule, en voyant leur étoile se déplacer de côté dans le ciel, s’approcher et s’éloigner de nous, ou perdre un peu de lumière. D’autres télescopes devront encore les confirmer.",
-		orbitLaneNasa: "Confirmées (NASA)",
-		orbitLaneGaia: "Candidates Gaia DR4",
-		orbitCompareLegend:
-			"{nasa} planètes confirmées et {gaia} candidates Gaia DR4 dont on a pu estimer la distance à leur étoile.",
+		sectionExoplanets: "Des exoplanètes",
+		exoplanetsHelp:
+			"Une exoplanète, c’est une planète qui tourne autour d’une autre étoile que le Soleil. Elle est bien trop petite et trop sombre pour que Gaia la voie. Mais Gaia peut repérer son effet sur l’étoile : la planète la fait bouger un peu dans le ciel, la rapproche et l’éloigne de nous, ou cache un peu de sa lumière en passant devant. Cet effet n’est assez fort que pour les planètes géantes : les plus petites, comme la Terre, échappent presque toutes à Gaia.",
 		planetMass: "{mass} masses de Jupiter",
 		planetTransit:
 			"Transits (la planète passe devant son étoile et la lumière baisse)",
 		planetTransitName: "Transits",
 		planetCountAxis: "Nombre de planètes",
-		planetPeriodLegend:
-			"Ce graphique montre les {count} candidates dont Gaia a mesuré la durée d’un tour.",
 		transitRadiusAxis: "Rayon (rayons de Jupiter)",
 		transitJupiter: "Jupiter",
 		transitNeptune: "Neptune",
 		transitEarth: "Terre",
 		transitRadius: "{radius} rayons de Jupiter",
-		transitLegend:
-			"{count} planètes qui passent devant leur étoile, dont Gaia a pu estimer la taille.",
 		langSwitch: "Langue",
 		langFr: "Français",
 		langEn: "English",
@@ -199,26 +192,19 @@ export const messages = {
 		viewNasaHint:
 			"Planets confirmed by all telescopes, from the NASA Exoplanet Archive",
 		viewDr4: "DR4",
-		exoplanetsDr4Help:
-			"Gaia DR4 publishes its own candidates: planets Gaia found on its own, by seeing their star shift sideways across the sky, move toward and away from us, or lose a little light. Other telescopes still have to confirm them.",
-		orbitLaneNasa: "Confirmed (NASA)",
-		orbitLaneGaia: "Gaia DR4 candidates",
-		orbitCompareLegend:
-			"{nasa} confirmed planets and {gaia} Gaia DR4 candidates whose distance to their star could be estimated.",
+		sectionExoplanets: "Exoplanets",
+		exoplanetsHelp:
+			"An exoplanet is a planet that orbits a star other than the Sun. It is far too small and too dark for Gaia to see. But Gaia can spot its effect on the star: the planet makes it move a little across the sky, brings it toward and away from us, or hides a little of its light as it passes in front. The effect is only strong enough for giant planets: the smaller ones, like Earth, almost all escape Gaia.",
 		planetMass: "{mass} Jupiter masses",
 		planetTransit:
 			"Transits (the planet passes in front of its star and the light dips)",
 		planetTransitName: "Transits",
 		planetCountAxis: "Number of planets",
-		planetPeriodLegend:
-			"This chart shows the {count} candidates whose orbit length Gaia measured.",
 		transitRadiusAxis: "Radius (Jupiter radii)",
 		transitJupiter: "Jupiter",
 		transitNeptune: "Neptune",
 		transitEarth: "Earth",
 		transitRadius: "{radius} Jupiter radii",
-		transitLegend:
-			"{count} planets that pass in front of their star, whose size Gaia could estimate.",
 		langSwitch: "Language",
 		langFr: "Français",
 		langEn: "English",
