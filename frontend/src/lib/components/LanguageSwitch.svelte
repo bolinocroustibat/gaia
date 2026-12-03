@@ -1,5 +1,10 @@
 <script lang="ts">
-import { type Locale, localeState, setLocale } from "../i18n/locale.svelte"
+import {
+	LOCALE_PATHS,
+	type Locale,
+	localeState,
+	saveLocale,
+} from "../i18n/locale.svelte"
 import { t } from "../i18n/messages"
 
 const options: { value: Locale; labelKey: "langFr" | "langEn" }[] = [
@@ -10,15 +15,17 @@ const options: { value: Locale; labelKey: "langFr" | "langEn" }[] = [
 
 <nav class="lang-switch" aria-label={t(localeState.value, "langSwitch")}>
   {#each options as option (option.value)}
-    <button
-      type="button"
+    <a
+      href={LOCALE_PATHS[option.value]}
+      hreflang={option.value}
+      data-sveltekit-noscroll
       class:active={localeState.value === option.value}
       aria-current={localeState.value === option.value ? "true" : undefined}
-      onclick={() => setLocale(option.value)}
+      onclick={() => saveLocale(option.value)}
     >
       {option.value.toUpperCase()}
       <span class="visually-hidden">{t(localeState.value, option.labelKey)}</span>
-    </button>
+    </a>
   {/each}
 </nav>
 
@@ -35,7 +42,7 @@ const options: { value: Locale; labelKey: "langFr" | "langEn" }[] = [
     backdrop-filter: blur(8px);
   }
 
-  button {
+  a {
     margin: 0;
     padding: 0.45rem 0.65rem;
     border: none;
@@ -44,20 +51,21 @@ const options: { value: Locale; labelKey: "langFr" | "langEn" }[] = [
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.02em;
+    text-decoration: none;
     cursor: pointer;
     transition: color 0.15s ease, background 0.15s ease;
   }
 
-  button:hover {
+  a:hover {
     color: var(--paper);
   }
 
-  button.active {
+  a.active {
     background: var(--line);
     color: var(--accent);
   }
 
-  button + button {
+  a + a {
     border-left: 1px solid var(--line);
   }
 

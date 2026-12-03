@@ -3,7 +3,6 @@ import type {
 	BlackHoleChart,
 	ColumnarFile,
 	ColumnarTable,
-	Manifest,
 	OrbitCandidate,
 	OrbitPlanet,
 	PanelPayload,
@@ -19,10 +18,6 @@ export async function loadJson<T>(relativePath: string): Promise<T> {
 		throw new Error(`Failed to load ${relativePath} (${response.status})`)
 	}
 	return response.json() as Promise<T>
-}
-
-export function loadManifest(): Promise<Manifest> {
-	return loadJson<Manifest>("manifest.json")
 }
 
 export async function loadColumnar(

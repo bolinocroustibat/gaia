@@ -1,41 +1,22 @@
 <script lang="ts">
-import LanguageSwitch from "./lib/components/LanguageSwitch.svelte"
-import ReleaseSwitch from "./lib/components/ReleaseSwitch.svelte"
-import Section from "./lib/components/Section.svelte"
-import SectionGroup from "./lib/components/SectionGroup.svelte"
-import StoryPanel from "./lib/components/StoryPanel.svelte"
-import Subsection from "./lib/components/Subsection.svelte"
-import { formatDate } from "./lib/format"
-import { localizedDataset } from "./lib/i18n/data"
-import { localeState } from "./lib/i18n/locale.svelte"
-import { footerLinks, t } from "./lib/i18n/messages"
-import { loadManifest } from "./lib/load"
-import { type StoryCompare, storyItems } from "./lib/sections"
-import type { DatasetMeta, Manifest, ReleaseId } from "./lib/types"
+import LanguageSwitch from "#lib/components/LanguageSwitch.svelte"
+import PageMeta from "#lib/components/PageMeta.svelte"
+import ReleaseSwitch from "#lib/components/ReleaseSwitch.svelte"
+import Section from "#lib/components/Section.svelte"
+import SectionGroup from "#lib/components/SectionGroup.svelte"
+import StoryPanel from "#lib/components/StoryPanel.svelte"
+import Subsection from "#lib/components/Subsection.svelte"
+import { formatDate } from "#lib/format.ts"
+import { localizedDataset } from "#lib/i18n/data.ts"
+import { localeState } from "#lib/i18n/locale.svelte.ts"
+import { footerLinks, t } from "#lib/i18n/messages.ts"
+import { type StoryCompare, storyItems } from "#lib/sections.ts"
+import type { DatasetMeta, ReleaseId } from "#lib/types.ts"
+import type { PageProps } from "./$types"
 
-let manifest = $state.raw<Manifest | null>(null)
-let failed = $state(false)
+const { data }: PageProps = $props()
 
-$effect(() => {
-	let cancelled = false
-	loadManifest()
-		.then((value) => {
-			if (cancelled) return
-			manifest = value
-			const target = decodeURIComponent(location.hash.slice(1))
-			if (target) {
-				requestAnimationFrame(() =>
-					document.getElementById(target)?.scrollIntoView(),
-				)
-			}
-		})
-		.catch(() => {
-			if (!cancelled) failed = true
-		})
-	return () => {
-		cancelled = true
-	}
-})
+const manifest = $derived(data.manifest)
 
 // One manifest entry per (dataset, release); non-Gaia datasets have no release.
 const variants = $derived.by(() => {
@@ -90,11 +71,9 @@ function missingHints(item: StoryCompare): Record<string, string> {
 		]),
 	)
 }
-
-$effect(() => {
-	document.title = t(localeState.value, "siteTitle")
-})
 </script>
+
+<PageMeta locale={localeState.value} />
 
 {#snippet releaseControls(id: string, meta: DatasetMeta)}
   {#if meta.release}
@@ -113,6 +92,9 @@ $effect(() => {
     <img
       class="mast-art"
       src="/mission-gaia.webp"
+      width="1584"
+      height="891"
+      fetchpriority="high"
       alt={t(localeState.value, "siteHeroAlt")}
     />
     <div class="mast-copy">
@@ -124,9 +106,7 @@ $effect(() => {
     </div>
   </header>
 
-  {#if failed}
-    <p class="pending">{t(localeState.value, "catalogLoadFailed")}</p>
-  {:else if manifest}
+  {#if manifest}
     {#each storyItems as item (item.id)}
       {#if item.type === "panel"}
         {@const meta = pick(item.id)}

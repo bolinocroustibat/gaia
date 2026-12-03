@@ -3,11 +3,15 @@
 	"private": true,
 	"version": "2.3.1",
 	"type": "module",
+	"imports": {
+		"#lib": "./src/lib",
+		"#lib/*": "./src/lib/*"
+	},
 	"scripts": {
-		"dev": "vite",
-		"build": "vite build",
+		"dev": "vite dev",
+		"build": "vite build && cp -R ../data/processed build/processed",
 		"preview": "vite preview",
-		"check": "svelte-check --tsconfig ./tsconfig.json",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"lint": "biome check .",
 		"format": "biome check --write ."
 	},
@@ -19,6 +23,8 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.9",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.1.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
 		"@tsconfig/svelte": "^5.0.9",
 		"@types/node": "^26.6.11",

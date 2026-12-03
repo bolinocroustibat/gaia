@@ -51,7 +51,6 @@ export const messages = {
 			"{uncertain} correspondances gardent un doute. Un doute peut avoir plusieurs causes : {crowded} fois plusieurs objets Euclid à moins d’une seconde d’arc, {link} fois un lien que l’équipe d’Euclid n’a pas fait (ou a fait plusieurs fois), {magnitude} fois une brillance qui diffère de plus d’une magnitude.",
 		ledeFallback:
 			"Ses mesures sont publiques. La dernière version, Gaia DR4, publiée le 2\u00a0décembre 2026, est la plus complète à ce jour : elle repose sur 66 mois d’observations. Voici ce qu’on peut y voir.",
-		catalogLoadFailed: "Le catalogue n’a pas pu être chargé.",
 		panelLoadFailed: "Ces données n’ont pas pu être chargées.",
 		galaxyCanvasLabel:
 			"Échantillon du disque de la Voie lactée, en trois dimensions, avec la position de la Terre",
@@ -205,7 +204,6 @@ export const messages = {
 			"{uncertain} matches keep a doubt. One doubt can have several causes: {crowded} times several Euclid objects within one arcsecond, {link} times a link the Euclid team did not make (or made more than once), {magnitude} times a brightness that differs by more than one magnitude.",
 		ledeFallback:
 			"Its measurements are public. The latest release, Gaia DR4, published on 2\u00a0December 2026, is the most complete to date: it rests on 66 months of observations. Here is what we can see in it.",
-		catalogLoadFailed: "The catalogue could not be loaded.",
 		panelLoadFailed: "This data could not be loaded.",
 		galaxyCanvasLabel:
 			"Sample of the Milky Way disk in three dimensions, with Earth’s position",

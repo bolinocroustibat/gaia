@@ -1,5 +1,4 @@
 <script lang="ts">
-import { mountGalaxyCloud } from "../charts/cloud"
 import { formatField } from "../format"
 import { localeState } from "../i18n/locale.svelte"
 import { t } from "../i18n/messages"
@@ -30,28 +29,38 @@ $effect(() => {
 	const data = table
 	const loc = localeState.value
 	if (!node || !label) return
-	return mountGalaxyCloud(
-		node,
-		data,
-		(hover) => {
-			if (!hover) {
-				tip = null
-				return
-			}
-			tip = {
-				x: hover.x,
-				y: hover.y,
-				lines: fields.map((name) => {
-					const value =
-						name === "source_id"
-							? (data.strings.source_id?.[hover.index] ?? "")
-							: (data.numbers[name]?.[hover.index] ?? Number.NaN)
-					return { field: name, text: formatField(name, value, loc) }
-				}),
-			}
-		},
-		label,
-	)
+	let stop: (() => void) | undefined
+	let cancelled = false
+	// three.js only loads when this section mounts, not with the rest of the page.
+	import("../charts/cloud").then(({ mountGalaxyCloud }) => {
+		if (cancelled) return
+		stop = mountGalaxyCloud(
+			node,
+			data,
+			(hover) => {
+				if (!hover) {
+					tip = null
+					return
+				}
+				tip = {
+					x: hover.x,
+					y: hover.y,
+					lines: fields.map((name) => {
+						const value =
+							name === "source_id"
+								? (data.strings.source_id?.[hover.index] ?? "")
+								: (data.numbers[name]?.[hover.index] ?? Number.NaN)
+						return { field: name, text: formatField(name, value, loc) }
+					}),
+				}
+			},
+			label,
+		)
+	})
+	return () => {
+		cancelled = true
+		stop?.()
+	}
 })
 </script>
 

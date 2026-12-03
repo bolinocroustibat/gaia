@@ -60,7 +60,7 @@ When an entry point exists, prefer `uv run export-data` (see README).
 
 ## Frontend
 
-- App in `frontend/` (Svelte + Vite). Processed data is served from `data/processed/` at build/dev time.
+- App in `frontend/` (SvelteKit, prerendered with `adapter-static`): English at `/`, French at `/fr/`, each page with its text and meta in its HTML. Chart data is served from `data/processed/` at `/processed` in dev and preview, and copied to `build/processed/` by `bun run build`; `build/` is what gets deployed.
 - Use **Bun** in `frontend/` for `install` / `build` when changing the UI.
 - Lint and format with **Biome** before every commit (see [Before every commit](#before-every-commit)).
 
