@@ -33,7 +33,7 @@
       "tier": "B",
       "format": "binned1d",
       "label": "À quelle distance sont-elles ?",
-      "helpText": "Pour les 1 367 153 galaxies dont la distance est estimée. Plus la barre est à droite, plus leur lumière est tirée vers le rouge.",
+      "helpText": "Pour les 1 367 153 galaxies dont la distance est estimée. Plus la barre est à droite, plus leur lumière a été étirée vers le rouge par son long voyage jusqu’à nous.",
       "count": 1367120,
       "sourceNote": "redshift_ugc, distance parcourue par la lumière (Planck 2018)",
       "release": "dr3"
@@ -133,6 +133,26 @@
       "format": "summary",
       "label": "Surtout des étoiles",
       "helpText": "Presque tout ce que Gaia a recensé, ce sont des étoiles. Le reste n’en représente qu’une infime fraction.",
+      "release": "dr4"
+    },
+    {
+      "id": "galaxy_funnel",
+      "path": "dr4/summary/galaxy_funnel.json",
+      "tier": "A",
+      "format": "summary",
+      "label": "Que sait Gaia de ces millions de galaxies ?",
+      "helpText": "Pour une partie des plus de 8 millions de galaxies probables que Gaia a recensées, Gaia peut estimer à quelle distance elles se trouvent. Pour certaines, elle peut mesurer aussi leur forme.",
+      "release": "dr4"
+    },
+    {
+      "id": "galaxy_distances",
+      "path": "dr4/binned/galaxy_distances.json",
+      "tier": "B",
+      "format": "binned1d",
+      "label": "À quelle distance sont-elles ?",
+      "helpText": "Pour les 6 388 012 galaxies dont la distance est estimée. Plus la barre est à droite, plus leur lumière a été étirée vers le rouge par son long voyage jusqu’à nous.",
+      "count": 6388012,
+      "sourceNote": "redshift_ugc, distance parcourue par la lumière (Planck 2018)",
       "release": "dr4"
     },
     {

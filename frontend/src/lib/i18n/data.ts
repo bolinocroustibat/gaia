@@ -13,13 +13,24 @@ const datasetEn: Record<
 	galaxy_distances: {
 		label: "How far away are they?",
 		helpText:
-			"For the 1,367,153 galaxies whose distance is estimated. The farther right a bar sits, the more its light is pulled toward red.",
+			"For the 1,367,153 galaxies whose distance is estimated. The farther right a bar sits, the more its light has been stretched toward red by its long journey to us.",
 		sourceNote: "redshift_ugc, light-travel distance (Planck 2018)",
 	},
 	galaxy_funnel: {
 		label: "What does Gaia know about these millions of galaxies?",
 		helpText:
 			"For some of the nearly 5 million likely galaxies Gaia has catalogued, Gaia can estimate how far away they are. For some of those, it can also measure their shape.",
+	},
+	"galaxy_distances@dr4": {
+		label: "How far away are they?",
+		helpText:
+			"For the 6,388,012 galaxies whose distance is estimated. The farther right a bar sits, the more its light has been stretched toward red by its long journey to us.",
+		sourceNote: "redshift_ugc, light-travel distance (Planck 2018)",
+	},
+	"galaxy_funnel@dr4": {
+		label: "What does Gaia know about these millions of galaxies?",
+		helpText:
+			"For some of the more than 8 million likely galaxies Gaia has catalogued, Gaia can estimate how far away they are. For some of those, it can also measure their shape.",
 	},
 	"binary_periods@dr4": {
 		label: "How does Gaia see them orbit?",

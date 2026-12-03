@@ -1,0 +1,32 @@
+{
+  "release": "Gaia DR4",
+  "generated_at": "2026-12-03T08:29:12.339434+00:00",
+  "source": "gaiadr4.gaia_source, gaiadr4.all_source_flags, gaiadr4.galaxy_candidates and gaiadr4.qso_candidates via astroquery",
+  "license": {
+    "id": "CC BY-NC 3.0 IGO",
+    "url": "https://www.cosmos.esa.int/web/gaia-users/license"
+  },
+  "credit": "ESA, Gaia DPAC",
+  "steps": [
+    {
+      "id": "galaxy_candidates_total",
+      "label": "Galaxies probables\nCelles que Gaia distingue des étoiles.",
+      "count": 8120093
+    },
+    {
+      "id": "galaxy_candidates_with_redshift",
+      "label": "Dont la distance est estimée\nGaia ne peut estimer la distance que des galaxies assez brillantes pour qu'elle puisse bien analyser leur lumière.\nPlus leur lumière est étirée vers le rouge, plus elles sont loin.",
+      "count": 6388643
+    },
+    {
+      "id": "galaxy_candidates_with_shape",
+      "label": "Dont la forme est aussi mesurée\nGaia balaie chaque galaxie à chaque passage, sous un angle différent, et en déduit sa forme.\nIl n'y parvient que pour celles qu'il a vues assez souvent et assez nettement.",
+      "count": 2443892
+    },
+    {
+      "id": "galaxy_candidates_without_redshift",
+      "label": "Sans distance lointaine connue",
+      "count": 1731450
+    }
+  ]
+}

@@ -210,8 +210,8 @@ def _export_dr4_catalogue(processed_dir: Path) -> int:
                 count=count,
                 helpText=(
                     f"Pour les {_format_count(count)} galaxies dont la distance est "
-                    "estimée. Plus la barre est à droite, plus leur lumière est "
-                    "tirée vers le rouge."
+                    "estimée. Plus la barre est à droite, plus leur lumière a été "
+                    "étirée vers le rouge par son long voyage jusqu’à nous."
                 ),
             )
         ]
@@ -428,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
                 "label": "À quelle distance sont-elles ?",
                 "helpText": (
                     "Pour les 1\u202f367\u202f153 galaxies dont la distance est estimée. "
-                    "Plus la barre est à droite, plus leur lumière est tirée vers le rouge."
+                    "Plus la barre est à droite, plus leur lumière a été étirée vers le rouge par son long voyage jusqu’à nous."
                 ),
                 "count": distance_count,
                 "sourceNote": "redshift_ugc, distance parcourue par la lumière (Planck 2018)",
