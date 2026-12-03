@@ -125,6 +125,15 @@
       "label": "Quelle taille font-elles ?",
       "helpText": "Quand une planète passe devant son étoile, la lumière baisse : plus la baisse est forte, plus la planète est grande. Gaia ne mesure ainsi que la taille des planètes qui passent devant leur étoile, vues depuis la Terre : elle l’a estimée pour 1 007 d’entre elles.",
       "count": 1007
+    },
+    {
+      "id": "catalog_totals",
+      "path": "dr4/summary/catalog_totals.json",
+      "tier": "A",
+      "format": "summary",
+      "label": "Surtout des étoiles",
+      "helpText": "Presque tout ce que Gaia a recensé, ce sont des étoiles. Le reste n’en représente qu’une infime fraction.",
+      "release": "dr4"
     }
   ]
 }

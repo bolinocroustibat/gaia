@@ -1,0 +1,54 @@
+{
+  "release": "Gaia DR4",
+  "generated_at": "2026-12-03T08:29:12.338467+00:00",
+  "source": "gaiadr4.gaia_source, gaiadr4.all_source_flags, gaiadr4.galaxy_candidates and gaiadr4.qso_candidates via astroquery",
+  "license": {
+    "id": "CC BY-NC 3.0 IGO",
+    "url": "https://www.cosmos.esa.int/web/gaia-users/license"
+  },
+  "credit": "ESA, Gaia DPAC",
+  "bar_rows": [
+    {
+      "object_type": "galaxy_candidates",
+      "label": "Galaxies probables",
+      "count": 8120093
+    },
+    {
+      "object_type": "qso_candidates",
+      "label": "Quasars probables",
+      "count": 3264832
+    },
+    {
+      "object_type": "binary_stars",
+      "label": "Étoiles binaires probables",
+      "count": 9036564
+    },
+    {
+      "object_type": "other_sources",
+      "label": "étoiles simples probables et autres objets",
+      "count": 1955210496
+    }
+  ],
+  "rows": [
+    {
+      "id": "objects_total",
+      "label": "Objets recensés par Gaia, dont…",
+      "count": 2000033276
+    },
+    {
+      "id": "galaxy_candidates",
+      "label": "galaxies probables",
+      "count": 8120093
+    },
+    {
+      "id": "qso_candidates",
+      "label": "quasars probables\n(les quasars sont des cœurs ultra-brillants de galaxies, alimentés par un trou noir supermassif)",
+      "count": 3264832
+    },
+    {
+      "id": "binary_stars",
+      "label": "étoiles binaires probables\n(deux étoiles liées par la gravité, qui tournent l’une autour de l’autre)",
+      "count": 9036564
+    }
+  ]
+}

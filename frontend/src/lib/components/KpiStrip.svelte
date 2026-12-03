@@ -336,12 +336,14 @@ $effect(() => {
 
   .figure {
     display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
     align-items: center;
     gap: clamp(1rem, 3vw, 1.75rem);
   }
 
   .mark {
-    width: clamp(4.2rem, 9vw, 5.6rem);
+    width: clamp(3rem, 9vw, 5.6rem);
     height: auto;
     flex: none;
     overflow: visible;
@@ -353,7 +355,7 @@ $effect(() => {
 
   .value {
     margin: 0;
-    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-size: clamp(2.1rem, 7vw, 5rem);
     font-weight: 500;
     letter-spacing: -0.055em;
     line-height: 0.9;
