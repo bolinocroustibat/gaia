@@ -1,5 +1,5 @@
 import * as Plot from "@observablehq/plot"
-import { formatCompact, formatCount, setHighlightedText } from "../format"
+import { formatCompact, formatCount } from "../format"
 import type { Locale } from "../i18n/locale.svelte"
 import { type MessageKey, t } from "../i18n/messages"
 import { plotStyle, theme } from "../theme"
@@ -26,7 +26,6 @@ export type StackedPeriodConfig = {
 	/** Stack and legend order, bottom to top. */
 	series: PeriodSeries[]
 	countAxisKey: MessageKey
-	captionKey?: MessageKey
 }
 
 // Site neons, bottom to top: the three signs, then their mix. Violet and cyan
@@ -61,7 +60,6 @@ const binaryConfig: StackedPeriodConfig = {
 		},
 	],
 	countAxisKey: "binaryCountAxis",
-	captionKey: "binaryPeriodLegend",
 }
 
 /** Gaia DR4 planet detection methods: the binary-star signs, colours, order. */
@@ -275,15 +273,6 @@ function stackedPeriodPlot(
 		legend.append(item)
 	}
 	figure.append(svg, legend)
-	if (config.captionKey) {
-		const caption = document.createElement("figcaption")
-		setHighlightedText(
-			caption,
-			t(locale, config.captionKey)
-				.replace("{count}", formatCount(bins.solutions, locale))
-				.replace("{binaries}", formatCount(bins.binaries ?? 0, locale)),
-		)
-		figure.append(caption)
-	}
+
 	return figure
 }

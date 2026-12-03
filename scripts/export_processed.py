@@ -12,13 +12,11 @@ if str(ROOT) not in sys.path:
 
 from gaia_export.archive import ArchiveError
 from gaia_export.binaries import (
-    HELP as BINARY_PERIODS_HELP,
-)
-from gaia_export.binaries import (
     LABEL as BINARY_PERIODS_LABEL,
 )
 from gaia_export.binaries import (
-    binary_period_count,
+    binary_periods_help,
+    binary_totals,
     export_binary_periods,
     link_binary_total,
 )
@@ -274,12 +272,14 @@ def _export_dr4_catalogue(processed_dir: Path) -> int:
 
     def binary_periods() -> list[dict[str, Any]]:
         count = export_binary_periods(dr4_dir / "binned" / "binary_periods.json", DR4)
+        binaries = link_binary_total(dr4_dir) or 0
         return [
             _dr4_entry(
                 processed_dir,
                 "binary_periods",
                 "dr4/binned/binary_periods.json",
                 count=count,
+                helpText=binary_periods_help(count, binaries),
                 sourceNote="gaiadr4.nss_two_body_orbit, période orbitale",
             )
         ]
@@ -526,7 +526,7 @@ def main(argv: list[str] | None = None) -> int:
         ]
     )
 
-    binary_count = binary_period_count(binned_dir / "binary_periods.json")
+    binary_count, binary_total = binary_totals(binned_dir / "binary_periods.json")
     if binary_count:
         datasets.append(
             {
@@ -535,7 +535,7 @@ def main(argv: list[str] | None = None) -> int:
                 "tier": "B",
                 "format": "binned1d",
                 "label": BINARY_PERIODS_LABEL,
-                "helpText": BINARY_PERIODS_HELP,
+                "helpText": binary_periods_help(binary_count, binary_total),
                 "count": binary_count,
                 "sourceNote": "gaiadr3.nss_two_body_orbit, période orbitale",
             }

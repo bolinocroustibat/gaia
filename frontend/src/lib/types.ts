@@ -137,8 +137,6 @@ export type PeriodHistogram = {
 	series: PeriodSeries[]
 	solutions: number
 	sources?: number
-	/** Likely binaries in the same release, for the binary chart caption. */
-	binaries?: number
 }
 
 export type CrossmatchCategory =

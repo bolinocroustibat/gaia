@@ -24,14 +24,32 @@ from gaia_export.validate import check_file_size
 BIN_PER_DEX = 10
 
 LABEL = "Comment Gaia les voit-elle tourner ?"
-HELP = (
-    "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent "
-    "l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la "
-    "durée d’un tour : les tours courts par les éclipses, quand la lumière baisse ; "
-    "les tours moyens par la spectroscopie, quand l’étoile s’approche et s’éloigne "
-    "de nous ; les tours longs par l’astrométrie, quand l’étoile se déplace de côté "
-    "dans le ciel."
-)
+
+
+def binary_periods_help(solutions: int, binaries: int) -> str:
+    return (
+        "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent "
+        "l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la "
+        "durée d’un tour : les tours courts quand une étoile passe devant l’autre et "
+        "que la lumière baisse ; les tours moyens quand l’étoile s’approche puis "
+        "s’éloigne de nous ; les tours longs quand elle se déplace de côté dans le "
+        f"ciel. Parmi les {_french_count(binaries)} étoiles binaires probables "
+        f"qu’elle a repérées, Gaia a pu mesurer {_french_count(solutions)} orbites : "
+        "ce sont celles du graphique. Les autres, elle ne les a pas encore observées "
+        "assez longtemps pour voir un tour complet."
+    )
+
+
+def _french_count(value: int) -> str:
+    return f"{value:,}".replace(",", "\u202f")
+
+
+def binary_totals(path: Path) -> tuple[int, int]:
+    if not path.is_file():
+        return 0, 0
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return int(payload.get("solutions", 0)), int(payload.get("binaries", 0))
+
 
 # Stack order in the chart: short eclipses at the bottom, slow sky wobble above,
 # and orbits seen through two methods on top.

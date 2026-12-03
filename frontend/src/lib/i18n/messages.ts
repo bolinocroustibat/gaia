@@ -77,9 +77,8 @@ export const messages = {
 		exoplanetsHelp:
 			"Une exoplanète, c’est une planète qui tourne autour d’une autre étoile que le Soleil. Elle est bien trop petite et trop sombre pour que Gaia la voie. Mais Gaia peut repérer son effet sur l’étoile : la planète la fait bouger un peu dans le ciel, la rapproche et l’éloigne de nous, ou cache un peu de sa lumière en passant devant. Cet effet n’est assez fort que pour les planètes géantes : les plus petites, comme la Terre, échappent presque toutes à Gaia.",
 		planetMass: "{mass} masses de Jupiter",
-		planetTransit:
-			"Transits (la planète passe devant son étoile et la lumière baisse)",
-		planetTransitName: "Transits",
+		planetTransit: "La planète passe devant son étoile et la lumière baisse",
+		planetTransitName: "Lumière qui baisse",
 		planetCountAxis: "Nombre de planètes",
 		bhDistanceAxis: "Distance (années-lumière)",
 		bhMassAxis: "Masse (fois le Soleil)",
@@ -120,17 +119,14 @@ export const messages = {
 			"0,2 veut dire que la lumière est étirée d'un cinquième. La foule lointaine est celle que Gaia arrive encore à situer, pas un recensement de l'Univers.",
 		binaryPeriodAxis: "Durée d’un tour",
 		binaryCountAxis: "Nombre d’orbites",
-		binaryEclipse:
-			"Éclipses (une étoile passe devant l’autre et la lumière baisse)",
-		binarySpectrum: "Spectroscopie (l’étoile s’approche et s’éloigne de nous)",
-		binaryBoth: "Plusieurs méthodes (Gaia a combiné deux de ces mesures)",
-		binaryPosition: "Astrométrie (l’étoile se déplace de côté dans le ciel)",
-		binaryEclipseName: "Éclipses",
-		binarySpectrumName: "Spectroscopie",
-		binaryBothName: "Plusieurs méthodes",
-		binaryPositionName: "Astrométrie",
-		binaryPeriodLegend:
-			"Ce graphique montre les {count} orbites dont Gaia a pu mesurer la durée, parmi les {binaries} étoiles binaires probables qu’elle a repérées. Les autres, elle ne les a pas encore observées assez longtemps pour mesurer un tour complet.",
+		binaryEclipse: "Une étoile passe devant l’autre et la lumière baisse",
+		binarySpectrum: "L’étoile s’approche puis s’éloigne de nous",
+		binaryBoth: "Plusieurs de ces signes à la fois",
+		binaryPosition: "L’étoile se déplace de côté dans le ciel",
+		binaryEclipseName: "Lumière qui baisse",
+		binarySpectrumName: "Approche et éloignement",
+		binaryBothName: "Plusieurs signes",
+		binaryPositionName: "Déplacement dans le ciel",
 	},
 	en: {
 		siteTitle: "What has the Gaia space telescope seen?",
@@ -207,9 +203,8 @@ export const messages = {
 		exoplanetsHelp:
 			"An exoplanet is a planet that orbits a star other than the Sun. It is far too small and too dark for Gaia to see. But Gaia can spot its effect on the star: the planet makes it move a little across the sky, brings it toward and away from us, or hides a little of its light as it passes in front. The effect is only strong enough for giant planets: the smaller ones, like Earth, almost all escape Gaia.",
 		planetMass: "{mass} Jupiter masses",
-		planetTransit:
-			"Transits (the planet passes in front of its star and the light dips)",
-		planetTransitName: "Transits",
+		planetTransit: "The planet passes in front of its star and the light dips",
+		planetTransitName: "Light dip",
 		planetCountAxis: "Number of planets",
 		bhDistanceAxis: "Distance (light-years)",
 		bhMassAxis: "Mass (times the Sun)",
@@ -249,17 +244,14 @@ export const messages = {
 			"0.2 means the light is stretched by a fifth. The distant crowd is the one Gaia can still place, not a census of the Universe.",
 		binaryPeriodAxis: "Time for one orbit",
 		binaryCountAxis: "Number of orbits",
-		binaryEclipse:
-			"Eclipses (one star passes in front of the other and the light dips)",
-		binarySpectrum: "Spectroscopy (the star moves toward and away from us)",
-		binaryBoth: "Several methods (Gaia combined two of these measurements)",
-		binaryPosition: "Astrometry (the star shifts sideways across the sky)",
-		binaryEclipseName: "Eclipses",
-		binarySpectrumName: "Spectroscopy",
-		binaryBothName: "Several methods",
-		binaryPositionName: "Astrometry",
-		binaryPeriodLegend:
-			"This chart shows the {count} orbits whose length Gaia could measure, out of the {binaries} likely binary stars it spotted. It has not yet watched the others long enough to measure a full orbit.",
+		binaryEclipse: "One star passes in front of the other and the light dips",
+		binarySpectrum: "The star moves toward and then away from us",
+		binaryBoth: "Several of these signs at once",
+		binaryPosition: "The star shifts sideways across the sky",
+		binaryEclipseName: "Light dip",
+		binarySpectrumName: "Toward and away",
+		binaryBothName: "Several signs",
+		binaryPositionName: "Shift in the sky",
 	},
 } as const
 
