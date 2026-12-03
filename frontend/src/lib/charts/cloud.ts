@@ -9,15 +9,8 @@ export type CloudHover = {
 	y: number
 }
 
-/** Frame the camera on the bulk of the cloud. A few distant stars would otherwise stretch the view into rays. */
-function percentile(values: Float32Array, fraction: number): number {
-	const sorted = Array.from(values).sort((a, b) => a - b)
-	const index = Math.min(
-		sorted.length - 1,
-		Math.max(0, Math.round(fraction * (sorted.length - 1))),
-	)
-	return sorted[index] ?? 0
-}
+/** Bulk of the DR4 sample, the widest, so every release shares one scale. */
+const SHARED_SPAN_KPC = 7.4
 
 /** Sun in the galactocentric frame used for x_gc, y_gc, z_gc.
  * Matches DEFAULT_GALACTOCENTRIC_FRAME: 8.3 kpc from the Galactic center, 20.8 pc above the plane.
@@ -65,16 +58,8 @@ export function mountGalaxyCloud(
 		if (mag[i] > maxMag) maxMag = mag[i]
 	}
 	const magSpan = maxMag - minMag || 1
-	const x0 = percentile(x, 0.02)
-	const x1 = percentile(x, 0.98)
-	const y0 = percentile(y, 0.02)
-	const y1 = percentile(y, 0.98)
-	const z0 = percentile(z, 0.02)
-	const z1 = percentile(z, 0.98)
-	const cx = (x0 + x1) / 2
-	const cy = (y0 + y1) / 2
-	const cz = (z0 + z1) / 2
-	const span = Math.max(x1 - x0, y1 - y0, z1 - z0, 1)
+	const span = SHARED_SPAN_KPC
+	const { x: cx, y: cy, z: cz } = OBSERVER_KPC
 
 	const positions = new Float32Array(count * 3)
 	const colors = new Float32Array(count * 3)
@@ -95,7 +80,7 @@ export function mountGalaxyCloud(
 	geometry.computeBoundingSphere()
 
 	const material = new THREE.PointsMaterial({
-		size: span * 0.008,
+		size: span * 0.004,
 		vertexColors: true,
 		transparent: true,
 		opacity: 0.92,
