@@ -166,10 +166,7 @@ export type PeriodHistogram = {
 }
 
 export type CrossmatchCategory =
-	| "gaia_only"
-	| "both_sure"
-	| "both_uncertain"
-	| "euclid_only"
+	"gaia_only" | "both_sure" | "both_uncertain" | "euclid_only"
 
 export type CrossmatchObjectType = "star" | "galaxy" | "qso" | "other"
 
