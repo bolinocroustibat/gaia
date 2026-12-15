@@ -12,8 +12,8 @@ on:
 
 jobs:
 
-  lint:
-    name: Lint, format, and type check
+  check:
+    name: Lint, format, type check, and test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -37,6 +37,9 @@ jobs:
 
       - name: Type check Python
         run: uv run ty check
+
+      - name: Test Python
+        run: uv run pytest
 
       - name: Cache Bun dependencies
         uses: actions/cache@v6
@@ -72,7 +75,7 @@ jobs:
     name: Deploy to prod
     runs-on: ubuntu-latest
     environment: production
-    needs: [lint]
+    needs: [check]
     if: github.ref_type == 'tag'
     defaults:
       run:

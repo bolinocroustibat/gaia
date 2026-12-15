@@ -17,7 +17,7 @@ uv sync
 
 ## Before every commit
 
-Always lint and format **both** Python and the frontend before creating a commit, even if the change looks clean or only touches one language. CI fails if Ruff or Biome would still reformat a file, or if ty or svelte-check finds a type error.
+Always lint and format **both** Python and the frontend before creating a commit, even if the change looks clean or only touches one language. CI fails if Ruff or Biome would still reformat a file, if ty or svelte-check finds a type error, or if a Python test fails.
 
 Fix first, then confirm the same checks as CI pass. Do not commit with remaining lint errors, type errors, failing tests or unformatted files.
 
