@@ -188,9 +188,17 @@ export function mountGalaxyCloud(
 		frame = requestAnimationFrame(loop)
 	}
 	loop()
+	const visibility = new IntersectionObserver((entries) => {
+		const visible = entries.some((entry) => entry.isIntersecting)
+		cancelAnimationFrame(frame)
+		frame = 0
+		if (visible) loop()
+	})
+	visibility.observe(canvas)
 
 	return () => {
 		cancelAnimationFrame(frame)
+		visibility.disconnect()
 		resizeObserver.disconnect()
 		canvas.removeEventListener("pointermove", onMove)
 		canvas.removeEventListener("pointerleave", onLeave)

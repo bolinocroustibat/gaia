@@ -27,7 +27,6 @@ $effect(() => {
 	const node = canvas
 	const label = marker
 	const data = table
-	const loc = localeState.value
 	if (!node || !label) return
 	let stop: (() => void) | undefined
 	let cancelled = false
@@ -50,7 +49,10 @@ $effect(() => {
 							name === "source_id"
 								? (data.strings.source_id?.[hover.index] ?? "")
 								: (data.numbers[name]?.[hover.index] ?? Number.NaN)
-						return { field: name, text: formatField(name, value, loc) }
+						return {
+							field: name,
+							text: formatField(name, value, localeState.value),
+						}
 					}),
 				}
 			},
