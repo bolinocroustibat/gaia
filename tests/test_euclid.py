@@ -134,8 +134,27 @@ def test_doubts_are_counted_with_their_reason() -> None:
         "no_pipeline_link": 1,
         "magnitude_gap": 1,
     }
-    # Every Euclid object here sits next to a Gaia source.
-    assert sum(tally.counts["euclid_only"].values()) == 0
+    # The galaxy beside star 1 is not its match: Gaia does not see it.
+    assert tally.counts["euclid_only"] == {"galaxy": 1}
+    euclid_total = sum(
+        sum(tally.counts[category].values())
+        for category in ("both_sure", "both_uncertain", "euclid_only")
+    )
+    assert euclid_total == 4
+
+
+def test_a_shared_euclid_match_counts_once() -> None:
+    gaia = [_gaia(1), _gaia(2, ra=60.0 + 0.3 * ARCSEC / math.cos(math.radians(-50.0)))]
+    neighbours = [
+        EuclidNeighbour(1, 10, 60.0, -50.0, None, 18.0, "star"),
+        EuclidNeighbour(2, 10, 60.0, -50.0, None, 18.0, "star"),
+    ]
+    tally = classify_field(CENTRE, gaia, neighbours, {"star": 1})
+    both = sum(tally.counts["both_uncertain"].values()) + sum(
+        tally.counts["both_sure"].values()
+    )
+    assert both == 1
+    assert sum(tally.gaia_counts["both_uncertain"].values()) == 2
 
 
 def test_gaia_source_without_neighbour_is_gaia_only() -> None:

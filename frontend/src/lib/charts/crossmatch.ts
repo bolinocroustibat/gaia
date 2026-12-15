@@ -256,7 +256,7 @@ export function euclidOverlapPlot(
 			locale,
 		),
 		gaia: formatCount(
-			sum(summary.rows, ["both_sure", "both_uncertain", "gaia_only"]),
+			sum(summary.gaia_rows, ["both_sure", "both_uncertain", "gaia_only"]),
 			locale,
 		),
 	})

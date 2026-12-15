@@ -242,6 +242,9 @@ def classify_field(
 
     A matched pair takes the Euclid type, which uses far more colours, in
     ``counts``; ``gaia_counts`` keeps the Gaia type of every Gaia source.
+    Only the Euclid object a Gaia source is matched to leaves ``euclid_only``,
+    and it is counted once even when two Gaia sources share it, so ``counts``
+    adds up to the field's Euclid objects.
     """
     tally = FieldTally()
     by_source: dict[int, list[EuclidNeighbour]] = {}
@@ -249,6 +252,7 @@ def classify_field(
         by_source.setdefault(neighbour.source_id, []).append(neighbour)
 
     involved: dict[int, str] = {}
+    matched: set[int] = set()
     for source in gaia:
         near = [
             neighbour
@@ -285,12 +289,13 @@ def classify_field(
             reasons.append("magnitude_gap")
 
         category = "both_uncertain" if reasons else "both_sure"
-        tally.counts[category][primary.object_type] += 1
+        if primary.object_id not in matched:
+            matched.add(primary.object_id)
+            tally.counts[category][primary.object_type] += 1
+            if _inside(centre, primary.ra, primary.dec):
+                involved[primary.object_id] = primary.object_type
         tally.gaia_counts[category][source.object_type] += 1
         tally.reasons.update(reasons)
-        for neighbour in near:
-            if _inside(centre, neighbour.ra, neighbour.dec):
-                involved[neighbour.object_id] = neighbour.object_type
 
     taken = Counter(involved.values())
     for object_type in OBJECT_TYPES:
