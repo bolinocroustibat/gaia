@@ -13,7 +13,7 @@ const datasetEn: Record<
 	galaxy_distances: {
 		label: "How far away are they?",
 		helpText:
-			"For the 1,367,153 galaxies whose distance is estimated. The farther right a bar sits, the more its light has been stretched toward red by its long journey to us.",
+			"For the 1,367,120 galaxies whose distance is estimated. The farther right a bar sits, the more its light has been stretched toward red by its long journey to us.",
 		sourceNote: "redshift_ugc, light-travel distance (Planck 2018)",
 	},
 	galaxy_funnel: {

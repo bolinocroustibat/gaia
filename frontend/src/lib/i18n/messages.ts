@@ -100,7 +100,7 @@ export const messages = {
 			"Gaia repère ces planètes par leur effet sur leur étoile, et ne publiait pas encore les orbites ni les transits qui le révèlent.",
 		missingSolarSystem: "Gaia DR1 ne contenait aucun objet du Système solaire.",
 		missingAsteroidTypes:
-			"Gaia DR3 publiait déjà la lumière de 60 518 astéroïdes, mais sans les classer par type.",
+			"Gaia DR3 publiait déjà la lumière de 60\u202f518 astéroïdes, mais sans les classer par type.",
 		exoplanetsDr3Hint:
 			"Pas de version Gaia DR3 : elle ne reposait que sur 34 mois d’observations, trop peu pour voir une planète lointaine faire un tour complet autour de son étoile. Elle n’avait publié que près de 300 candidates.",
 		planetMass: "{mass} masses de Jupiter",
