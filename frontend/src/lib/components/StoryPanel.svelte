@@ -1,4 +1,5 @@
 <script lang="ts">
+import { untrack } from "svelte"
 import { asteroidTypesPlot } from "../charts/asteroids"
 import { binaryPeriodPlot, planetPeriodPlot } from "../charts/binaryPeriods"
 import { blackHolePlot } from "../charts/blackHoles"
@@ -39,7 +40,7 @@ $effect(() => {
 	if (!node) return
 	let cancelled = false
 	let started = false
-	payload = null
+	if (untrack(() => payload?.kind) !== panel) payload = null
 	failed = false
 
 	const observer = new IntersectionObserver(
@@ -52,7 +53,9 @@ $effect(() => {
 					if (!cancelled) payload = value
 				})
 				.catch(() => {
-					if (!cancelled) failed = true
+					if (cancelled) return
+					payload = null
+					failed = true
 				})
 		},
 		{ rootMargin: "320px" },
