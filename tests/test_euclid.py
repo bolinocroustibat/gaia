@@ -76,6 +76,10 @@ def test_gaia_type_needs_a_majority() -> None:
     assert gaia_type(None, None, None) == "other"
 
 
+def test_white_dwarfs_and_binaries_count_as_stars() -> None:
+    assert gaia_type(0.1, 0.02, 0.03) == "star"
+
+
 def test_vis_magnitude_is_ab_from_microjansky() -> None:
     assert vis_magnitude(3631e6) == pytest.approx(0.0, abs=1e-3)
     assert vis_magnitude(1.0) == pytest.approx(23.9)

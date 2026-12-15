@@ -169,12 +169,19 @@ def euclid_type(phz_classification: Any) -> str:
 
 
 def gaia_type(star: Any, galaxy: Any, quasar: Any) -> str:
-    """Gaia's DSC combined probabilities: the class above one half, else ``other``."""
-    probabilities = {
-        "star": _optional_float(star),
-        "galaxy": _optional_float(galaxy),
-        "qso": _optional_float(quasar),
-    }
+    """Gaia's DSC combined probabilities: the class above one half, else ``other``.
+
+    DSC's ``star`` class leaves out white dwarfs and binary stars, which have
+    their own classes, so a star is whatever is neither a galaxy nor a quasar.
+    """
+    galaxy_p = _optional_float(galaxy)
+    quasar_p = _optional_float(quasar)
+    stellar = (
+        _optional_float(star)
+        if galaxy_p is None or quasar_p is None
+        else 1.0 - galaxy_p - quasar_p
+    )
+    probabilities = {"star": stellar, "galaxy": galaxy_p, "qso": quasar_p}
     for name, value in probabilities.items():
         if value is not None and value > 0.5:
             return name
