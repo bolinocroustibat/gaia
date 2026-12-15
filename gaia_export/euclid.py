@@ -243,8 +243,9 @@ def classify_field(
     A matched pair takes the Euclid type, which uses far more colours, in
     ``counts``; ``gaia_counts`` keeps the Gaia type of every Gaia source.
     Only the Euclid object a Gaia source is matched to leaves ``euclid_only``,
-    and it is counted once even when two Gaia sources share it, so ``counts``
-    adds up to the field's Euclid objects.
+    and it is counted once even when two Gaia sources share it. A match just
+    outside the field's circle still counts in ``both`` without leaving
+    ``euclid_only``, a small edge effect.
     """
     tally = FieldTally()
     by_source: dict[int, list[EuclidNeighbour]] = {}

@@ -20,8 +20,9 @@ MILKY_WAY_PARALLAX_MIN_MAS = 0.05
 MILKY_WAY_RANDOM_INDEX_MAX = 5_000_000
 MILKY_WAY_SAMPLE_CAP = 80_000
 # DR4 lets through spurious parallaxes in crowded fields: faint sources placed a
-# few parsecs away. RUWE (DR3 onward) drops poor astrometric fits, and nothing
-# Gaia sees with a trusted parallax is fainter than absolute magnitude 17.
+# few parsecs away. RUWE (DR3 onward) drops poor astrometric fits, at the cost of
+# some unresolved binaries. The magnitude cut also drops the few genuine brown
+# dwarfs fainter than 17, too rare to show in a random sample.
 MILKY_WAY_RUWE_MAX = 1.4
 MILKY_WAY_ABS_G_MAX = 17.0
 
@@ -115,7 +116,7 @@ def export_milky_way_disk(
     if release.id in ("dr3", "dr4"):
         filters["ruwe_max"] = MILKY_WAY_RUWE_MAX
     filters_note = (
-        "Random sample of every Gaia source (single or binary) with a reliable parallax, "
+        "Random sample of Gaia sources with a reliable parallax, "
         f"heliocentric distance under {int(1000 / MILKY_WAY_PARALLAX_MIN_MAS)} pc, "
         f"and galactocentric cylindrical radius under {MILKY_WAY_RADIUS_KPC:g} kpc. "
         f"random_index below {MILKY_WAY_RANDOM_INDEX_MAX}. "
