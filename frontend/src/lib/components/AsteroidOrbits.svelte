@@ -1,4 +1,5 @@
 <script lang="ts">
+import { untrack } from "svelte"
 import { localeState } from "../i18n/locale.svelte"
 import { t } from "../i18n/messages"
 import { theme } from "../theme"
@@ -201,7 +202,7 @@ $effect(() => {
 	canvas.width = Math.round(size * ratio)
 	canvas.height = Math.round(size * ratio)
 	void localeState.value
-	draw(days)
+	draw(untrack(() => days))
 })
 
 $effect(() => {
