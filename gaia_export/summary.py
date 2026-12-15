@@ -168,15 +168,19 @@ def object_type_display_rows(
     group_counts: dict[int | None, int],
     galaxy_candidates: int,
     qso_candidates: int,
+    objects_total: int | None = None,
 ) -> list[dict[str, Any]]:
     """Categories for a part-to-whole strip of the catalogue.
 
     Binaries are the non_single_star codes with bit 0, 1 or 2 set. Galaxies and
     quasars are the published candidate counts (carved out of the non-binary
-    remainder). The last row is the rest of the catalogue.
+    remainder). The last row is the rest of the catalogue, taken from
+    ``objects_total`` when given so the strip adds up to the headline count:
+    in DR4 the flag table lists 24 million fewer rows than ``gaia_source``.
     """
     binaries = count_likely_binary_stars(group_counts)
-    non_binary = sum(group_counts.values()) - binaries
+    total = sum(group_counts.values()) if objects_total is None else objects_total
+    non_binary = total - binaries
     return [
         {
             "object_type": "galaxy_candidates",
@@ -301,6 +305,7 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
         group_counts,
         funnel["galaxy_candidates_total"],
         qso_candidates_total,
+        totals["objects_total"],
     )
     binary_stars_total = count_likely_binary_stars(group_counts)
 
@@ -378,7 +383,10 @@ def export_summary_live(summary_dir: Path, release: Release = DR4) -> dict[str, 
         qso_candidates_total=qso_candidates_total,
         binary_stars_total=count_likely_binary_stars(group_counts),
         bar_rows=object_type_display_rows(
-            group_counts, funnel["galaxy_candidates_total"], qso_candidates_total
+            group_counts,
+            funnel["galaxy_candidates_total"],
+            qso_candidates_total,
+            totals["objects_total"],
         ),
         source=source,
         release=release,

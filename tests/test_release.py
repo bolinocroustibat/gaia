@@ -93,6 +93,11 @@ def test_resolved_pairs_alone_are_not_counted_as_binaries() -> None:
     }
     assert rows["binary_stars"] == 15
     assert rows["other_sources"] == 160 - 15 - 7 - 3
+    rows = {
+        r["object_type"]: r["count"]
+        for r in object_type_display_rows(groups, 7, 3, objects_total=200)
+    }
+    assert rows["other_sources"] == 200 - 15 - 7 - 3
 
 
 def test_reference_queries_use_the_dr2_schema() -> None:
