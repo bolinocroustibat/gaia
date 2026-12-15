@@ -19,6 +19,11 @@ MILKY_WAY_RADIUS_KPC = 20.0
 MILKY_WAY_PARALLAX_MIN_MAS = 0.05
 MILKY_WAY_RANDOM_INDEX_MAX = 5_000_000
 MILKY_WAY_SAMPLE_CAP = 80_000
+# DR4 lets through spurious parallaxes in crowded fields: faint sources placed a
+# few parsecs away. RUWE (DR3 onward) drops poor astrometric fits, and nothing
+# Gaia sees with a trusted parallax is fainter than absolute magnitude 17.
+MILKY_WAY_RUWE_MAX = 1.4
+MILKY_WAY_ABS_G_MAX = 17.0
 
 
 def milky_way_disk_query(release: Release = DR3) -> str:
@@ -29,6 +34,9 @@ def milky_way_disk_query(release: Release = DR3) -> str:
         ("tgas_source", "parallax / parallax_error")
         if release.id == "dr1"
         else ("gaia_source", "parallax_over_error")
+    )
+    ruwe = (
+        f"\n  AND ruwe < {MILKY_WAY_RUWE_MAX}" if release.id in ("dr3", "dr4") else ""
     )
     return f"""
 SELECT TOP {MILKY_WAY_SAMPLE_CAP}
@@ -42,7 +50,7 @@ FROM {release.table(table)}
 WHERE random_index < {MILKY_WAY_RANDOM_INDEX_MAX}
   AND {precision} > 5
   AND parallax > {MILKY_WAY_PARALLAX_MIN_MAS}
-  AND phot_g_mean_mag IS NOT NULL
+  AND phot_g_mean_mag IS NOT NULL{ruwe}
 ORDER BY random_index
 """.strip()
 
@@ -79,7 +87,14 @@ def export_milky_way_disk(
     """Export a 3D view for a sample of every source inside the disk."""
     placed = _add_galactocentric_coords(table)
     r_cyl = _as_float(placed["r_cyl_gc"])
-    keep = np.isfinite(r_cyl) & (r_cyl < MILKY_WAY_RADIUS_KPC)
+    abs_g = _as_float(placed["phot_g_mean_mag"]) + 5 * np.log10(
+        _as_float(placed["parallax"]) / 100
+    )
+    keep = (
+        np.isfinite(r_cyl)
+        & (r_cyl < MILKY_WAY_RADIUS_KPC)
+        & (abs_g < MILKY_WAY_ABS_G_MAX)
+    )
     placed = placed[keep]
 
     source_id = [str(int(value)) for value in placed["source_id"]]
@@ -95,12 +110,17 @@ def export_milky_way_disk(
         "parallax_min_mas": MILKY_WAY_PARALLAX_MIN_MAS,
         "r_cyl_max_kpc": MILKY_WAY_RADIUS_KPC,
         "random_index_max": MILKY_WAY_RANDOM_INDEX_MAX,
+        "abs_g_max": MILKY_WAY_ABS_G_MAX,
     }
+    if release.id in ("dr3", "dr4"):
+        filters["ruwe_max"] = MILKY_WAY_RUWE_MAX
     filters_note = (
         "Random sample of every Gaia source (single or binary) with a reliable parallax, "
         f"heliocentric distance under {int(1000 / MILKY_WAY_PARALLAX_MIN_MAS)} pc, "
         f"and galactocentric cylindrical radius under {MILKY_WAY_RADIUS_KPC:g} kpc. "
-        f"random_index below {MILKY_WAY_RANDOM_INDEX_MAX}."
+        f"random_index below {MILKY_WAY_RANDOM_INDEX_MAX}. "
+        f"Absolute G magnitude under {MILKY_WAY_ABS_G_MAX:g}"
+        + (f", RUWE under {MILKY_WAY_RUWE_MAX:g}." if "ruwe_max" in filters else ".")
     )
 
     space_fields = field_specs(

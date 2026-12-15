@@ -149,3 +149,11 @@ def test_dr1_queries_use_tgas_and_icrf2() -> None:
             builder(DR1)
     with pytest.raises(UnmappedExtract):
         hr_chunk_query(0, 10, DR1)
+
+
+def test_milky_way_sample_drops_poor_fits_where_ruwe_exists() -> None:
+    from gaia_export.release import DR2
+
+    assert "ruwe < 1.4" in milky_way_disk_query(DR4)
+    assert "ruwe < 1.4" in milky_way_disk_query()
+    assert "ruwe" not in milky_way_disk_query(DR2)
