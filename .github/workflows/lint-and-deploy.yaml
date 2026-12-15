@@ -1,4 +1,4 @@
-name: CI
+name: Lint and deploy tags to prod
 
 on:
   push:
@@ -69,7 +69,7 @@ jobs:
 
 
   build-and-deploy:
-    name: Deploy ${{ github.ref_name }} to prod
+    name: Deploy to prod
     runs-on: ubuntu-latest
     environment: production
     needs: [lint]
