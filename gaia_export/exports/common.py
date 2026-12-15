@@ -49,7 +49,13 @@ def run_steps(
     for name, owned, step in steps:
         try:
             entries = step()
-        except (ArchiveError, UnmappedExtract, ValueError, RuntimeError) as exc:
+        except (
+            ArchiveError,
+            UnmappedExtract,
+            ValueError,
+            RuntimeError,
+            OSError,
+        ) as exc:
             print(f"{name} not written: {exc}", file=sys.stderr)
             code = 1
             continue

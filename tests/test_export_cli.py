@@ -64,3 +64,19 @@ def test_offline_rebuild_matches_the_published_manifest(tmp_path) -> None:
     assert {(d.get("release"), d["id"]) for d in after} == before
     for dataset in after:
         assert (tmp_path / dataset["path"]).is_file()
+
+
+def test_a_network_failure_only_fails_its_step(tmp_path, capsys) -> None:
+    from urllib.error import URLError
+
+    from gaia_export.exports.common import Entries, Step, run_steps
+
+    def offline() -> Entries:
+        raise URLError("down")
+
+    def fine() -> Entries:
+        return []
+
+    steps: list[Step] = [("nasa", [], offline), ("next", [], fine)]
+    assert run_steps(tmp_path, None, steps, refreshed=False) == 1
+    assert "next: nothing" in capsys.readouterr().out
