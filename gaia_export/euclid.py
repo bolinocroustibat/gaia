@@ -33,6 +33,8 @@ from itertools import islice
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from gaia_export.constants import CREDIT, LICENSE_ID, LICENSE_URL
 from gaia_export.validate import check_file_size
 
@@ -529,7 +531,7 @@ def fetch_tiles(cache_dir: Path) -> list[Field]:
 def _field_cache(centre: Field, cache_dir: Path) -> Path:
     return (
         cache_dir
-        / f"field_{centre.ra:.4f}_{centre.dec:+.4f}_r{centre.radius_deg:g}.json"
+        / f"field_{centre.ra:.4f}_{centre.dec:+.4f}_r{centre.radius_deg:g}_v2.json"
     )
 
 
@@ -820,7 +822,7 @@ def export_euclid_crossmatch(path: Path, cache_dir: Path) -> int:
 
 
 def _masked(value: Any) -> bool:
-    return value is None or getattr(value, "mask", False) is True
+    return value is None or value is np.ma.masked or bool(np.ma.is_masked(value))
 
 
 def _optional_float(value: Any) -> float | None:

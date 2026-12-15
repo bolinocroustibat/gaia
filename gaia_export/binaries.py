@@ -15,6 +15,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from gaia_export.archive import run_query
 from gaia_export.constants import CREDIT, LICENSE_ID, LICENSE_URL
 from gaia_export.release import DR3, Release
@@ -169,9 +171,7 @@ def _as_int(value: Any) -> int:
 
 
 def _text(value: Any) -> str:
-    if value is None:
-        return ""
-    if hasattr(value, "mask") and value.mask is True:
+    if value is None or value is np.ma.masked or np.ma.is_masked(value):
         return ""
     return str(value).strip()
 

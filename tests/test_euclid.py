@@ -3,7 +3,9 @@
 import json
 import math
 
+import numpy as np
 import pytest
+from astropy.table import MaskedColumn, Table
 
 from gaia_export import euclid
 from gaia_export.euclid import (
@@ -13,6 +15,7 @@ from gaia_export.euclid import (
     EuclidObject,
     Field,
     GaiaSource,
+    _optional_float,
     _optional_int,
     classify_field,
     euclid_field_query,
@@ -146,6 +149,13 @@ def test_missing_magnitude_does_not_create_a_doubt() -> None:
         CENTRE, [_gaia(1, g=None)], [_euclid(1, 10, gaia_id=1, ie=None)], {"star": 1}
     )
     assert tally.counts["both_sure"]["star"] == 1
+
+
+def test_masked_archive_values_read_as_missing() -> None:
+    row = Table({"g": MaskedColumn([18.0, 0.0], mask=[False, True])})[1]
+    assert _optional_float(row["g"]) is None
+    assert _optional_float(np.ma.masked) is None
+    assert _optional_int(row["g"]) is None
 
 
 def test_neighbours_are_found_locally() -> None:
