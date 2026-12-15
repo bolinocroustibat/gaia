@@ -483,8 +483,17 @@ export function hrPlot(input: HrPlotInput, width: number): HTMLElement {
 	return figure
 }
 
-/** Marks and notes stay hidden until the diagram has been scrolled into view. */
+let revealed = false
+
+/**
+ * Marks and notes stay hidden until the diagram has been scrolled into view.
+ * The entrance plays once per page, not again on each redraw.
+ */
 function revealWhenVisible(figure: HTMLElement): void {
+	if (revealed) {
+		figure.classList.add("is-visible")
+		return
+	}
 	let frames = 0
 	const arm = () => {
 		if (!figure.isConnected) {
@@ -495,6 +504,7 @@ function revealWhenVisible(figure: HTMLElement): void {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				if (!entries.some((entry) => entry.isIntersecting)) return
+				revealed = true
 				figure.classList.add("is-visible")
 				observer.disconnect()
 			},
