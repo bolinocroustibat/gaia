@@ -35,7 +35,7 @@ const datasetEn: Record<
 	"binary_periods@dr4": {
 		label: "How does Gaia see them orbit?",
 		helpText:
-			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits when one star passes in front of the other and the light dips; middle ones when the star moves toward and then away from us; long ones when it shifts sideways across the sky.\n\nOf the 9,036,564 likely binary stars it spotted, Gaia could measure 5,223,315 orbits: those are the ones in the chart. It has not yet watched the others long enough to see a full orbit.",
+			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits when one star passes in front of the other and the light dips; middle ones when the star moves toward and then away from us; long ones when it shifts sideways across the sky.\n\nOf the 9,036,564 likely binary stars it spotted, Gaia could measure 5,102,871 orbits: those are the ones in the chart. It has not yet watched the others long enough to see a full orbit.",
 		sourceNote: "gaiadr4.nss_two_body_orbit, orbital period",
 	},
 	"black_holes@dr3": {
@@ -97,7 +97,7 @@ const datasetEn: Record<
 	binary_periods: {
 		label: "How does Gaia see them orbit?",
 		helpText:
-			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits when one star passes in front of the other and the light dips; middle ones when the star moves toward and then away from us; long ones when it shifts sideways across the sky.\n\nOf the 813,687 likely binary stars it spotted, Gaia could measure 442,043 orbits: those are the ones in the chart. It has not yet watched the others long enough to see a full orbit.",
+			"A binary star is two stars bound by gravity, orbiting each other. Gaia sees them orbit in three ways, depending on how long one orbit takes: short orbits when one star passes in front of the other and the light dips; middle ones when the star moves toward and then away from us; long ones when it shifts sideways across the sky.\n\nOf the 813,687 likely binary stars it spotted, Gaia could measure 436,326 orbits: those are the ones in the chart. It has not yet watched the others long enough to see a full orbit.",
 		sourceNote: "gaiadr3.nss_two_body_orbit, orbital period",
 	},
 	euclid_overlap: {

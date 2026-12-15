@@ -25,7 +25,7 @@
       "tier": "C",
       "format": "columnar",
       "label": "Notre Galaxie",
-      "count": 80000,
+      "count": 79988,
       "tooltipFields": [
         "source_id",
         "x_gc",
@@ -120,8 +120,8 @@
       "tier": "B",
       "format": "binned1d",
       "label": "Comment Gaia les voit-elle tourner ?",
-      "helpText": "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la durée d’un tour : les tours courts quand une étoile passe devant l’autre et que la lumière baisse ; les tours moyens quand l’étoile s’approche puis s’éloigne de nous ; les tours longs quand elle se déplace de côté dans le ciel.\n\nParmi les 9 036 564 étoiles binaires probables qu’elle a repérées, Gaia a pu mesurer 5 223 315 orbites : ce sont celles du graphique. Les autres, elle ne les a pas encore observées assez longtemps pour voir un tour complet.",
-      "count": 5223315,
+      "helpText": "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la durée d’un tour : les tours courts quand une étoile passe devant l’autre et que la lumière baisse ; les tours moyens quand l’étoile s’approche puis s’éloigne de nous ; les tours longs quand elle se déplace de côté dans le ciel.\n\nParmi les 9 036 564 étoiles binaires probables qu’elle a repérées, Gaia a pu mesurer 5 102 871 orbites : ce sont celles du graphique. Les autres, elle ne les a pas encore observées assez longtemps pour voir un tour complet.",
+      "count": 5102871,
       "sourceNote": "gaiadr4.nss_two_body_orbit, période orbitale"
     },
     {
@@ -131,7 +131,7 @@
       "tier": "C",
       "format": "columnar",
       "label": "Notre Galaxie",
-      "count": 79993,
+      "count": 79955,
       "tooltipFields": [
         "source_id",
         "x_gc",
@@ -252,8 +252,8 @@
       "tier": "B",
       "format": "binned1d",
       "label": "Comment Gaia les voit-elle tourner ?",
-      "helpText": "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la durée d’un tour : les tours courts quand une étoile passe devant l’autre et que la lumière baisse ; les tours moyens quand l’étoile s’approche puis s’éloigne de nous ; les tours longs quand elle se déplace de côté dans le ciel.\n\nParmi les 813 687 étoiles binaires probables qu’elle a repérées, Gaia a pu mesurer 442 043 orbites : ce sont celles du graphique. Les autres, elle ne les a pas encore observées assez longtemps pour voir un tour complet.",
-      "count": 442043,
+      "helpText": "Une étoile binaire, ce sont deux étoiles liées par la gravité, qui tournent l’une autour de l’autre. Gaia les voit tourner de trois façons, selon la durée d’un tour : les tours courts quand une étoile passe devant l’autre et que la lumière baisse ; les tours moyens quand l’étoile s’approche puis s’éloigne de nous ; les tours longs quand elle se déplace de côté dans le ciel.\n\nParmi les 813 687 étoiles binaires probables qu’elle a repérées, Gaia a pu mesurer 436 326 orbites : ce sont celles du graphique. Les autres, elle ne les a pas encore observées assez longtemps pour voir un tour complet.",
+      "count": 436326,
       "sourceNote": "gaiadr3.nss_two_body_orbit, période orbitale"
     },
     {
@@ -263,7 +263,7 @@
       "tier": "C",
       "format": "columnar",
       "label": "Notre Galaxie",
-      "count": 79999,
+      "count": 79996,
       "tooltipFields": [
         "source_id",
         "x_gc",
