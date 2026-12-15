@@ -1,7 +1,6 @@
 {
 	"name": "frontend",
 	"private": true,
-	"version": "3.0.3",
 	"type": "module",
 	"imports": {
 		"#lib": "./src/lib",
