@@ -270,18 +270,14 @@ def export_summary(processed_dir: Path, *, fetch_gaia: bool) -> dict[str, str]:
     solar_system = dict(SNAPSHOT_DR3_SOLAR_SYSTEM)
 
     if fetch_gaia:
-        try:
-            totals["objects_total"] = fetch_catalog_total_from_gaia()
-            group_counts = fetch_object_type_counts_from_gaia()
-            totals["likely_single_stars"] = group_counts.get(
-                None, 0
-            ) + group_counts.get(0, 0)
-            totals["binaries_astro_spectro"] = group_counts.get(3, 0)
-            qso_candidates_total = count_pure_qso_candidates()
-            solar_system = fetch_solar_system_counts(DR3)
-        except Exception as exc:  # noqa: BLE001 — fall back to snapshot
-            source = f"snapshot:explore_gaia_archive.ipynb (Gaia fetch failed: {exc})"
-            group_counts = None
+        totals["objects_total"] = fetch_catalog_total_from_gaia()
+        group_counts = fetch_object_type_counts_from_gaia()
+        totals["likely_single_stars"] = group_counts.get(None, 0) + group_counts.get(
+            0, 0
+        )
+        totals["binaries_astro_spectro"] = group_counts.get(3, 0)
+        qso_candidates_total = count_pure_qso_candidates()
+        solar_system = fetch_solar_system_counts(DR3)
 
     if group_counts is None:
         # Approximate split from notebook totals when GROUP BY was not fetched.
@@ -363,8 +359,7 @@ def fetch_galaxy_funnel(release: Release = DR4) -> dict[str, int]:
 def export_summary_live(summary_dir: Path, release: Release = DR4) -> dict[str, int]:
     """Count the catalogue on the archive and write both summary files.
 
-    Unlike the DR3 export there is no snapshot to fall back on: a failed count
-    raises, so no file carries numbers from another release.
+    A failed count raises, so no file carries numbers from another release.
     """
     source = (
         f"{release.table('gaia_source')}, {release.table('all_source_flags')}, "
