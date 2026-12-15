@@ -1,8 +1,10 @@
 """Orbital-period histogram for Gaia non-single stars.
 
 Periods come from ``nss_two_body_orbit``. Alternative and targeted-search
-solutions are left out so one star is not counted twice. Acceleration and
-trend solutions live in other tables and have no period.
+solutions are left out so one star is not counted twice. A star can still hold
+two kept solutions, mostly an astrometric orbit and a separate spectroscopic
+one: it is counted once, in "both" when the two come from different methods.
+Acceleration and trend solutions live in other tables and have no period.
 
 DR4 renames the type column from ``nss_solution_type`` to ``solution_type``
 and adds solution types; both releases' names are listed below. DR4 also fits
@@ -11,6 +13,7 @@ are not orbits of two stars, so they are left out too.
 """
 
 import json
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -81,6 +84,8 @@ SERIES_TYPES: dict[str, tuple[str, ...]] = {
     ),
 }
 SERIES_ORDER = tuple(SERIES_TYPES)
+# Which solution's period a star with several solutions is drawn at.
+SERIES_PRIORITY = ("both", "position", "spectrum", "eclipse")
 TYPE_TO_SERIES = {
     name: series_id for series_id, names in SERIES_TYPES.items() for name in names
 }
@@ -119,7 +124,9 @@ def binary_period_source(release: Release = DR3) -> str:
         f"{release.table('nss_two_body_orbit')} with period > 0, "
         f"counted in steps of 0.1 dex. Kept solution types: {kept}. "
         f"Skipped so the same star is not counted twice, or as poorly constrained: "
-        f"{skipped}. Skipped as not two stars in orbit: {not_orbits}."
+        f"{skipped}. Skipped as not two stars in orbit: {not_orbits}. "
+        "A star with several kept solutions counts once, in both when they come "
+        "from different methods."
     )
 
 
@@ -164,6 +171,29 @@ WHERE period > 0
 """.strip()
 
 
+def repeated_star_query(release: Release = DR3) -> str:
+    """List the kept solutions of stars that hold more than one, binned as in
+    ``binary_period_query``."""
+    release.require("binary_periods")
+    column = _type_column(release)
+    kept = _sql_in(tuple(TYPE_TO_SERIES))
+    table = release.table("nss_two_body_orbit")
+    return f"""
+SELECT o.source_id, o.{column} AS solution_type,
+  FLOOR(LOG10(o.period) * {BIN_PER_DEX}) AS period_bin
+FROM {table} AS o
+JOIN (
+  SELECT source_id
+  FROM {table}
+  WHERE period > 0 AND {column} IN ({kept})
+  GROUP BY source_id
+  HAVING COUNT(*) > 1
+) AS repeated ON o.source_id = repeated.source_id
+WHERE o.period > 0
+  AND o.{column} IN ({kept})
+""".strip()
+
+
 def _as_int(value: Any) -> int:
     if hasattr(value, "item"):
         value = value.item()
@@ -180,8 +210,16 @@ def _edge(index: int) -> float:
     return 10 ** (index / BIN_PER_DEX)
 
 
-def histogram_from_rows(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
+def histogram_from_rows(
+    rows: list[tuple[str, int, int]],
+    repeats: Sequence[tuple[int, str, int]] = (),
+) -> dict[str, Any]:
     """Turn ``(solution type, bin index, count)`` rows into series of counts.
+
+    ``repeats`` lists ``(source id, solution type, bin index)`` for stars with
+    several kept solutions: each such star is counted once, in "both" when its
+    solutions come from different series, at the period of its first series in
+    ``SERIES_PRIORITY``.
 
     Raises when a solution type is neither kept nor an excluded duplicate.
     """
@@ -203,7 +241,11 @@ def histogram_from_rows(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
         bins = by_series[series_id]
         bins[bin_index] = bins.get(bin_index, 0) + count
 
-    occupied = [index for bins in by_series.values() for index in bins]
+    merged = _count_repeated_stars_once(by_series, repeats)
+
+    occupied = [
+        index for bins in by_series.values() for index, n in bins.items() if n > 0
+    ]
     if not occupied:
         msg = "Gaia returned no binary orbits with a published period"
         raise ValueError(msg)
@@ -227,7 +269,33 @@ def histogram_from_rows(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
         "solutions": solutions,
         "skipped_alternative": skipped,
         "skipped_not_orbit": not_orbits,
+        "merged_repeats": merged,
     }
+
+
+def _count_repeated_stars_once(
+    by_series: dict[str, dict[int, int]], repeats: Sequence[tuple[int, str, int]]
+) -> int:
+    """Replace each repeated star's solutions by one count. Returns how many
+    solutions were removed."""
+    by_star: dict[int, list[tuple[str, int]]] = {}
+    for source_id, solution_type, bin_index in repeats:
+        series_id = TYPE_TO_SERIES[solution_type.strip()]
+        by_star.setdefault(source_id, []).append((series_id, bin_index))
+    removed = 0
+    for solutions in by_star.values():
+        for series_id, bin_index in solutions:
+            bins = by_series[series_id]
+            if bins.get(bin_index, 0) <= 0:
+                msg = "repeated solutions do not match the period histogram"
+                raise ValueError(msg)
+            bins[bin_index] -= 1
+        series_ids = {series_id for series_id, _ in solutions}
+        first = min(solutions, key=lambda item: SERIES_PRIORITY.index(item[0]))
+        target = "both" if len(series_ids) > 1 else first[0]
+        by_series[target][first[1]] = by_series[target].get(first[1], 0) + 1
+        removed += len(solutions) - 1
+    return removed
 
 
 def fetch_binary_period_rows(
@@ -248,6 +316,23 @@ def fetch_binary_period_rows(
             )
         )
     return rows
+
+
+def fetch_repeated_stars(release: Release = DR3) -> list[tuple[int, str, int]]:
+    """Download ``(source id, solution type, bin)`` for stars with several
+    kept solutions."""
+    table = run_query(
+        repeated_star_query(release),
+        main_table=release.table("nss_two_body_orbit"),
+    )
+    return [
+        (
+            _as_int(row["source_id"]),
+            _text(row["solution_type"]),
+            _as_int(row["period_bin"]),
+        )
+        for row in table
+    ]
 
 
 def fetch_binary_source_count(release: Release = DR3) -> int:
@@ -296,8 +381,14 @@ def binary_period_count(path: Path) -> int:
 def export_binary_periods(path: Path, release: Release = DR3) -> int:
     """Query the archive and write the period histogram."""
     rows = fetch_binary_period_rows(release)
-    histogram = histogram_from_rows(rows)
+    histogram = histogram_from_rows(rows, fetch_repeated_stars(release))
     sources = fetch_binary_source_count(release)
+    if histogram["solutions"] != sources:
+        msg = (
+            f"{histogram['solutions']:,} stars in the histogram, "
+            f"{sources:,} distinct stars in the archive"
+        )
+        raise ValueError(msg)
     total = write_binary_periods(
         path,
         histogram,

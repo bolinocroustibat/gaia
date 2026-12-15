@@ -96,6 +96,33 @@ def test_histogram_sorts_solution_types_into_series() -> None:
     assert all(len(counts) == len(edges) - 1 for counts in by_id.values())
 
 
+def test_a_star_with_two_methods_counts_once_in_both() -> None:
+    rows = [("Orbital", 30, 5), ("SB1", 28, 4), ("EclipsingBinary", 0, 2)]
+    repeats = [(1, "Orbital", 30), (1, "SB1", 28), (2, "SB1", 28), (2, "SB1C", 28)]
+    histogram = histogram_from_rows(rows, repeats)
+
+    counts = {item["id"]: sum(item["counts"]) for item in histogram["series"]}
+    assert counts == {"eclipse": 2, "spectrum": 1 + 1, "position": 4, "both": 1}
+    assert histogram["solutions"] == 11 - 2
+    assert histogram["merged_repeats"] == 2
+    by_id = {item["id"]: item["counts"] for item in histogram["series"]}
+    assert by_id["both"][30] == 1
+
+
+def test_repeats_missing_from_the_histogram_are_refused() -> None:
+    with pytest.raises(ValueError, match="do not match"):
+        histogram_from_rows([("SB1", 10, 1)], [(1, "SB1", 10), (1, "Orbital", 30)])
+
+
+def test_repeated_star_query_bins_like_the_histogram() -> None:
+    from gaia_export.binaries import repeated_star_query
+
+    query = repeated_star_query(DR4)
+    assert "FLOOR(LOG10(o.period) * 10) AS period_bin" in query
+    assert "HAVING COUNT(*) > 1" in query
+    assert "o.solution_type IN (" in query
+
+
 def test_unknown_solution_type_is_refused() -> None:
     with pytest.raises(ValueError, match="unknown solution type"):
         histogram_from_rows([("Weird", 0, 1)])
