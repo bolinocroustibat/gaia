@@ -212,8 +212,9 @@ def dr4_exoplanet_entries(
                 "label": "À quelle distance de leur étoile ?",
                 "helpText": (
                     "Gaia DR4 publie près de 9\u202f600 candidates, que d’autres télescopes devront "
-                    f"encore confirmer : le graphique montre les {_french_count(distances)} "
-                    "dont on a pu estimer la distance. "
+                    f"encore confirmer. Le graphique montre {_french_count(distances)} planètes : "
+                    "celles qui passent devant leur étoile, et celles dont Gaia mesure la masse, "
+                    "sous 13 fois celle de Jupiter. "
                     "Avec 66 mois d’observations, Gaia DR4 voit enfin des planètes lointaines faire un tour complet. "
                     "Gaia repère surtout les planètes qui tournent loin de leur étoile, car c’est là que l’étoile se déplace "
                     "le plus dans le ciel, ou au contraire tout près, quand la planète passe devant son étoile."

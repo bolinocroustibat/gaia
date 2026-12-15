@@ -80,7 +80,7 @@ const datasetEn: Record<
 	planet_distances: {
 		label: "How far from their star?",
 		helpText:
-			"Gaia DR4 publishes about 9,600 candidates, which other telescopes still have to confirm: the chart shows the 1,604 whose distance could be estimated. With 66 months of observations, Gaia DR4 at last sees distant planets go once around their star. Gaia mostly spots planets that orbit far from their star, where the star moves the most across the sky, or on the contrary very close, when the planet passes in front of its star.",
+			"Gaia DR4 publishes about 9,600 candidates, which other telescopes still have to confirm. The chart shows 1,604 planets: those that pass in front of their star, and those whose mass Gaia measures at under 13 times Jupiter's. With 66 months of observations, Gaia DR4 at last sees distant planets go once around their star. Gaia mostly spots planets that orbit far from their star, where the star moves the most across the sky, or on the contrary very close, when the planet passes in front of its star.",
 		sourceNote:
 			"nss_two_body_orbit, rvs_two_body_orbit, vari_planetary_transit; distance from Kepler’s third law",
 	},
