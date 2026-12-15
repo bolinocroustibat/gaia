@@ -264,7 +264,9 @@ function stackedPeriodPlot(
 	figure.className = "binary-figure"
 	const legend = document.createElement("ul")
 	legend.className = "binary-legend"
+	const shown = new Set(bars.map((bar) => bar.series.id))
 	for (const series of config.series) {
+		if (!shown.has(series.id)) continue
 		const item = document.createElement("li")
 		const swatch = document.createElement("span")
 		swatch.className = "binary-swatch"

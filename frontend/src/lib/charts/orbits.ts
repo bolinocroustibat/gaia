@@ -260,7 +260,9 @@ export function orbitPlot(input: OrbitPlotInput, width: number): HTMLElement {
 	if (gaia) {
 		const legend = document.createElement("ul")
 		legend.className = "binary-legend"
+		const shown = new Set(candidates?.map((candidate) => candidate.method))
 		for (const series of planetSeries) {
+			if (!shown.has(series.id)) continue
 			const item = document.createElement("li")
 			const swatch = document.createElement("span")
 			swatch.className = "binary-swatch"
