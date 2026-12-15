@@ -1,4 +1,4 @@
-name: Lint and deploy tags to prod
+name: Check, and deploy to prod on tag
 
 on:
   push:
