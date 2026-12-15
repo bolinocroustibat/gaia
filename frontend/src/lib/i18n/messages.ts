@@ -99,6 +99,8 @@ export const messages = {
 		missingPlanets:
 			"Gaia repère ces planètes par leur effet sur leur étoile, et ne publiait pas encore les orbites ni les transits qui le révèlent.",
 		missingSolarSystem: "Gaia DR1 ne contenait aucun objet du Système solaire.",
+		missingAsteroidsDr2:
+			"Gaia DR2 publiait la position de 14\u202f099 astéroïdes, mais pas encore leur orbite ni leur type.",
 		missingAsteroidTypes:
 			"Gaia DR3 publiait déjà la lumière de 60\u202f518 astéroïdes, mais sans les classer par type.",
 		exoplanetsDr3Hint:
@@ -264,6 +266,8 @@ export const messages = {
 		missingPlanets:
 			"Gaia spots these planets through their effect on their star, and did not yet publish the orbits or transits that reveal it.",
 		missingSolarSystem: "Gaia DR1 held no Solar System objects.",
+		missingAsteroidsDr2:
+			"Gaia DR2 published the positions of 14,099 asteroids, but not yet their orbits or types.",
 		missingAsteroidTypes:
 			"Gaia DR3 already published the light of 60,518 asteroids, but did not sort them by type.",
 		exoplanetsDr3Hint:

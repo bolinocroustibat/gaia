@@ -106,6 +106,10 @@ export const MISSING_HINTS: Record<
 		dr2: "missingPlanets",
 		dr3: "exoplanetsDr3Hint",
 	},
-	asteroid_orbits: { dr1: "missingSolarSystem" },
-	asteroid_types: { dr1: "missingSolarSystem", dr3: "missingAsteroidTypes" },
+	asteroid_orbits: { dr1: "missingSolarSystem", dr2: "missingAsteroidsDr2" },
+	asteroid_types: {
+		dr1: "missingSolarSystem",
+		dr2: "missingAsteroidsDr2",
+		dr3: "missingAsteroidTypes",
+	},
 }
