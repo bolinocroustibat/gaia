@@ -1,6 +1,6 @@
 [project]
 name = "gaia"
-dynamic = ["version"]
+version = "0.0.0" # not used: the version is the git tag
 description = "Notebooks and export tooling for Gaia data used in frontend dataviz prototypes."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -19,14 +19,10 @@ dev = [
 
 [tool.uv]
 package = true
-cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
 
 [build-system]
-requires = ["setuptools>=75", "setuptools-scm>=8"]
+requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
-
-[tool.setuptools_scm]
-fallback_version = "0.0.0"
 
 [tool.setuptools.packages.find]
 include = ["gaia_export*"]
