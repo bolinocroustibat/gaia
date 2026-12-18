@@ -71,6 +71,39 @@ def galaxy_distances(release: Release, path: str, count: int) -> dict[str, Any]:
     }
 
 
+def galaxy_space3d(
+    release: Release, path: str, count: int, total: int
+) -> dict[str, Any]:
+    return {
+        "id": "galaxy_space3d",
+        "release": release.id,
+        "path": path,
+        "tier": "C",
+        "format": "columnar",
+        "label": "Où sont-elles autour de nous ?",
+        "count": count,
+        "tooltipFields": [
+            "source_id",
+            "redshift",
+            "light_travel_distance_gly",
+            "phot_g_mean_mag",
+        ],
+        "helpText": (
+            f"{french_count(count)} galaxies tirées au hasard parmi les "
+            f"{french_count(total)} dont Gaia estime la distance, placées en 3D "
+            "autour de nous. Du bleu au rouge, leur lumière est de plus en plus "
+            "décalée vers le rouge : plus elle l’est, plus la galaxie est loin.\n\n"
+            "On y voit surtout ce que Gaia peut voir : les galaxies se raréfient avec "
+            "la distance, et un grand vide traverse la sphère, là où le disque de la "
+            "Voie lactée cache le reste de l’Univers. Les distances sont estimées à "
+            "plusieurs centaines de millions d’années-lumière près : les amas et les "
+            "filaments de galaxies se brouillent, étirés en direction de la Terre. "
+            "Les galaxies proches, comme Andromède, n’y figurent pas."
+        ),
+        "sourceNote": "redshift_ugc, distance comobile (Planck 2018), échantillon aléatoire",
+    }
+
+
 def hr_diagram(release: Release, path: str) -> dict[str, Any]:
     return {
         "id": "hr_diagram_bins",

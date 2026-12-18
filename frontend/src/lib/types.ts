@@ -193,6 +193,7 @@ export type SectionKind =
 	| "kpi"
 	| "hr"
 	| "galaxy-3d"
+	| "galaxy-map"
 	| "funnel"
 	| "orbits"
 	| "galaxy-distances"
@@ -211,7 +212,7 @@ export type PanelPayload =
 	| { kind: "hr"; bins: Binned2d }
 	| { kind: "asteroid-orbits"; orbits: AsteroidOrbits }
 	| { kind: "asteroid-types"; bins: AsteroidTypes }
-	| { kind: "galaxy-3d"; table: ColumnarTable }
+	| { kind: "galaxy-3d" | "galaxy-map"; table: ColumnarTable }
 	| { kind: "orbits"; planets: OrbitPlanet[] }
 	| { kind: "galaxy-distances"; bins: DistanceHistogram }
 	| { kind: "binary-periods"; bins: PeriodHistogram }

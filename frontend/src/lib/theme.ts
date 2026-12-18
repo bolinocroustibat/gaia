@@ -14,7 +14,7 @@ const bgRgb: Rgb = [0x0c, 0x0c, 0x0c]
 const accentRgb: Rgb = [0xd6, 0xff, 0x4a]
 const paperRgb: Rgb = [0xf4, 0xf1, 0xea]
 
-type Rgb = [number, number, number]
+export type Rgb = [number, number, number]
 
 function mix(from: Rgb, to: Rgb, t: number): Rgb {
 	return [

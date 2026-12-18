@@ -56,6 +56,7 @@ from gaia_export.exports.common import (
 )
 from gaia_export.exports.dr3 import funnel_total
 from gaia_export.galaxy_distances import export_galaxy_distances, galaxy_distance_count
+from gaia_export.galaxy_space3d import export_galaxy_space3d, galaxy_space3d_totals
 from gaia_export.manifest import merge_release_entries
 from gaia_export.release import DR3, DR4
 from gaia_export.stars import export_milky_way_disk, fetch_milky_way_disk_table
@@ -67,6 +68,7 @@ HR_DIAGRAM = catalogue_path(DR4, "binned", "hr_diagram_bins.json")
 GALAXY_DISTANCES = catalogue_path(DR4, "binned", "galaxy_distances.json")
 BINARY_PERIODS = catalogue_path(DR4, "binned", "binary_periods.json")
 MILKY_WAY = catalogue_path(DR4, "points", "milky_way_space3d.json")
+GALAXY_MAP = catalogue_path(DR4, "points", "galaxy_space3d.json")
 ASTEROID_ORBITS = catalogue_path(DR4, "points", "asteroid_orbits.json")
 ASTEROID_TYPES = catalogue_path(DR4, "binned", "asteroid_types.json")
 COMPANIONS = catalogue_path(DR4, "companions")
@@ -141,6 +143,16 @@ def export_dr4(processed_dir: Path, *, fetch_gaia: bool, fetch_companions: bool)
             [datasets.galaxy_distances(DR4, GALAXY_DISTANCES, count)] if count else []
         )
 
+    def galaxy_map() -> Entries:
+        path = processed_dir / GALAXY_MAP
+        if fetch_gaia:
+            cache = processed_dir.parent / "cache" / "galaxies_3d" / DR4.id
+            export_galaxy_space3d(path, cache, DR4)
+        count, total = galaxy_space3d_totals(path)
+        if not count:
+            return []
+        return [datasets.galaxy_space3d(DR4, GALAXY_MAP, count, total)]
+
     def binary_periods() -> Entries:
         path = processed_dir / BINARY_PERIODS
         if fetch_gaia:
@@ -212,6 +224,7 @@ def export_dr4(processed_dir: Path, *, fetch_gaia: bool, fetch_companions: bool)
         ("DR4 summary", ["catalog_totals", "galaxy_funnel"], summary),
         ("DR4 black holes", ["black_holes"], black_holes),
         ("DR4 galaxy distances", ["galaxy_distances"], galaxy_distances),
+        ("DR4 galaxy 3D map", ["galaxy_space3d"], galaxy_map),
         ("DR4 binary periods", ["binary_periods"], binary_periods),
         ("DR4 Milky Way sample", ["milky_way_space3d"], milky_way),
         ("DR4 asteroids", ["asteroid_orbits", "asteroid_types"], asteroids),

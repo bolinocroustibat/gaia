@@ -39,6 +39,13 @@ const FIELD_UNITS: Record<string, string> = {
 	parallax: "mas",
 }
 
+const FIELD_UNITS_BY_LOCALE: Record<string, Record<Locale, string>> = {
+	light_travel_distance_gly: {
+		fr: "milliards d’années-lumière",
+		en: "billion light-years",
+	},
+}
+
 export function formatField(
 	name: string,
 	value: string | number,
@@ -46,7 +53,7 @@ export function formatField(
 ): string {
 	const label = localizedFieldLabel(loc, name)
 	if (name === "source_id") return `${label} ${value}`
-	const unit = FIELD_UNITS[name]
+	const unit = FIELD_UNITS_BY_LOCALE[name]?.[loc] ?? FIELD_UNITS[name]
 	const text = typeof value === "number" ? formatMeasure(value, loc) : value
 	return unit ? `${label} ${text} ${unit}` : `${label} ${text}`
 }

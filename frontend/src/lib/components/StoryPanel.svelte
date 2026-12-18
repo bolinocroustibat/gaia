@@ -173,6 +173,14 @@ const binaryView = $derived(
     <PlotFrame data={recoveryView} render={euclidRecoveryPlot} entrance="fade" revealKey={id} />
   {:else if payload?.kind === "galaxy-3d"}
     <GalaxyCloud table={payload.table} />
+  {:else if payload?.kind === "galaxy-map"}
+    <GalaxyCloud
+      table={payload.table}
+      view="galaxies"
+      fields={["source_id", "redshift", "light_travel_distance_gly", "phot_g_mean_mag"]}
+      labelKey="galaxyMapCanvasLabel"
+      markerKey="milkyWay"
+    />
   {:else if failed}
     <p class="pending">{t(localeState.value, "panelLoadFailed")}</p>
   {:else}

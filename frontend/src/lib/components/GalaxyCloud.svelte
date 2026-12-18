@@ -1,10 +1,30 @@
 <script lang="ts">
+import type { CloudView } from "../charts/cloud"
 import { formatField } from "../format"
 import { localeState } from "../i18n/locale.svelte"
-import { t } from "../i18n/messages"
+import { type MessageKey, t } from "../i18n/messages"
 import type { ColumnarTable } from "../types"
 
-let { table }: { table: ColumnarTable } = $props()
+let {
+	table,
+	view = "milky-way",
+	fields = [
+		"source_id",
+		"x_gc",
+		"y_gc",
+		"z_gc",
+		"distance_pc",
+		"phot_g_mean_mag",
+	],
+	labelKey = "galaxyCanvasLabel",
+	markerKey = "earth",
+}: {
+	table: ColumnarTable
+	view?: "milky-way" | "galaxies"
+	fields?: string[]
+	labelKey?: MessageKey
+	markerKey?: MessageKey
+} = $props()
 
 let canvas = $state<HTMLCanvasElement | undefined>()
 let marker = $state<HTMLElement | undefined>()
@@ -14,51 +34,49 @@ let tip = $state<{
 	lines: { field: string; text: string }[]
 } | null>(null)
 
-const fields = [
-	"source_id",
-	"x_gc",
-	"y_gc",
-	"z_gc",
-	"distance_pc",
-	"phot_g_mean_mag",
-]
-
 $effect(() => {
 	const node = canvas
 	const label = marker
 	const data = table
+	const shown = fields
+	const kind = view
 	if (!node || !label) return
 	let stop: (() => void) | undefined
 	let cancelled = false
 	// three.js only loads when this section mounts, not with the rest of the page.
-	import("../charts/cloud").then(({ mountGalaxyCloud }) => {
-		if (cancelled) return
-		stop = mountGalaxyCloud(
-			node,
-			data,
-			(hover) => {
-				if (!hover) {
-					tip = null
-					return
-				}
-				tip = {
-					x: hover.x,
-					y: hover.y,
-					lines: fields.map((name) => {
-						const value =
-							name === "source_id"
-								? (data.strings.source_id?.[hover.index] ?? "")
-								: (data.numbers[name]?.[hover.index] ?? Number.NaN)
-						return {
-							field: name,
-							text: formatField(name, value, localeState.value),
-						}
-					}),
-				}
-			},
-			label,
-		)
-	})
+	import("../charts/cloud").then(
+		({ mountGalaxyCloud, MILKY_WAY_VIEW, GALAXY_MAP_VIEW }) => {
+			if (cancelled) return
+			const config: CloudView =
+				kind === "galaxies" ? GALAXY_MAP_VIEW : MILKY_WAY_VIEW
+			stop = mountGalaxyCloud(
+				node,
+				data,
+				(hover) => {
+					if (!hover) {
+						tip = null
+						return
+					}
+					tip = {
+						x: hover.x,
+						y: hover.y,
+						lines: shown.map((name) => {
+							const value =
+								name === "source_id"
+									? (data.strings.source_id?.[hover.index] ?? "")
+									: (data.numbers[name]?.[hover.index] ?? Number.NaN)
+							return {
+								field: name,
+								text: formatField(name, value, localeState.value),
+							}
+						}),
+					}
+				},
+				label,
+				config,
+			)
+		},
+	)
 	return () => {
 		cancelled = true
 		stop?.()
@@ -67,8 +85,8 @@ $effect(() => {
 </script>
 
 <div class="cloud">
-  <canvas bind:this={canvas} aria-label={t(localeState.value, "galaxyCanvasLabel")}></canvas>
-  <p class="observer" bind:this={marker} hidden>{t(localeState.value, "earth")}</p>
+  <canvas bind:this={canvas} aria-label={t(localeState.value, labelKey)}></canvas>
+  <p class="observer" bind:this={marker} hidden>{t(localeState.value, markerKey)}</p>
   {#if tip}
     <p class="tip" style:left="{tip.x}px" style:top="{tip.y}px">
       {#each tip.lines as line (line.field)}

@@ -29,6 +29,7 @@ from gaia_export.exports.common import (
     run_steps,
 )
 from gaia_export.galaxy_distances import export_galaxy_distances, galaxy_distance_count
+from gaia_export.galaxy_space3d import export_galaxy_space3d, galaxy_space3d_totals
 from gaia_export.release import DR3
 from gaia_export.stars import (
     export_milky_way_disk,
@@ -43,6 +44,7 @@ HR_DIAGRAM = catalogue_path(DR3, "binned", "hr_diagram_bins.json")
 GALAXY_DISTANCES = catalogue_path(DR3, "binned", "galaxy_distances.json")
 BINARY_PERIODS = catalogue_path(DR3, "binned", "binary_periods.json")
 MILKY_WAY = catalogue_path(DR3, "points", "milky_way_space3d.json")
+GALAXY_MAP = catalogue_path(DR3, "points", "galaxy_space3d.json")
 ASTEROID_ORBITS = catalogue_path(DR3, "points", "asteroid_orbits.json")
 
 
@@ -83,6 +85,16 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool) -> int:
             [datasets.galaxy_distances(DR3, GALAXY_DISTANCES, count)] if count else []
         )
 
+    def galaxy_map() -> Entries:
+        path = processed_dir / GALAXY_MAP
+        if fetch_gaia:
+            cache = processed_dir.parent / "cache" / "galaxies_3d" / DR3.id
+            export_galaxy_space3d(path, cache, DR3)
+        count, total = galaxy_space3d_totals(path)
+        if not count:
+            return []
+        return [datasets.galaxy_space3d(DR3, GALAXY_MAP, count, total)]
+
     def binary_periods() -> Entries:
         path = processed_dir / BINARY_PERIODS
         if fetch_gaia:
@@ -119,6 +131,7 @@ def export_dr3(processed_dir: Path, *, fetch_gaia: bool) -> int:
         ("DR3 summary", ["catalog_totals", "galaxy_funnel"], summary),
         ("DR3 HR diagram", ["hr_diagram_bins"], hr_diagram),
         ("DR3 galaxy distances", ["galaxy_distances"], galaxy_distances),
+        ("DR3 galaxy 3D map", ["galaxy_space3d"], galaxy_map),
         ("DR3 binary periods", ["binary_periods"], binary_periods),
         ("DR3 Milky Way sample", ["milky_way_space3d"], milky_way),
         ("DR3 asteroids", ["asteroid_orbits"], asteroids),

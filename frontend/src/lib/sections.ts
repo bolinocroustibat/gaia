@@ -38,6 +38,7 @@ export const storyItems: StoryItem[] = [
 		children: [
 			{ id: "galaxy_funnel", kind: "funnel" },
 			{ id: "galaxy_distances", kind: "galaxy-distances" },
+			{ id: "galaxy_space3d", kind: "galaxy-map" },
 		],
 	},
 	{
@@ -99,6 +100,7 @@ export const MISSING_HINTS: Record<
 	hr_diagram_bins: { dr1: "missingHrDr1" },
 	galaxy_funnel: { dr1: "missingGalaxies", dr2: "missingGalaxies" },
 	galaxy_distances: { dr1: "missingGalaxies", dr2: "missingGalaxies" },
+	galaxy_space3d: { dr1: "missingGalaxies", dr2: "missingGalaxies" },
 	binary_periods: { dr1: "missingOrbits", dr2: "missingOrbits" },
 	black_holes: { dr1: "missingBlackHoles", dr2: "missingBlackHoles" },
 	exoplanets: {

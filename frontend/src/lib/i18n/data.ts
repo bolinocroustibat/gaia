@@ -118,6 +118,18 @@ const datasetEn: Record<
 			"When you observe this many stars, do families show up?\n\nYes! Most of the objects Gaia flags are stars. For each one, when it can, it measures a brightness and a color. Plot them on a diagram and three clear groups appear: three broad families, each tied to a stage in a star’s life.",
 		sourceNote: "Absolute G magnitude for sources with a reliable parallax",
 	},
+	galaxy_space3d: {
+		label: "Where are they around us?",
+		helpText:
+			"100,000 galaxies drawn at random from the 1,367,120 whose distance Gaia estimates, placed in 3D around us. From blue to red, their light is shifted further and further toward red: the more it is, the farther the galaxy.\n\nWhat shows most is what Gaia can see: galaxies thin out with distance, and a wide gap cuts through the sphere where the disk of the Milky Way hides the rest of the Universe. Distances are only known to within several hundred million light-years, so clusters and filaments of galaxies blur, stretched toward Earth. Nearby galaxies, such as Andromeda, are not in it.",
+		sourceNote: "redshift_ugc, comoving distance (Planck 2018), random sample",
+	},
+	"galaxy_space3d@dr4": {
+		label: "Where are they around us?",
+		helpText:
+			"100,000 galaxies drawn at random from the 6,342,198 whose distance Gaia estimates, placed in 3D around us. From blue to red, their light is shifted further and further toward red: the more it is, the farther the galaxy.\n\nWhat shows most is what Gaia can see: galaxies thin out with distance, and a wide gap cuts through the sphere where the disk of the Milky Way hides the rest of the Universe. Distances are only known to within several hundred million light-years, so clusters and filaments of galaxies blur, stretched toward Earth. Nearby galaxies, such as Andromeda, are not in it.",
+		sourceNote: "redshift_ugc, comoving distance (Planck 2018), random sample",
+	},
 	milky_way_space3d: {
 		label: "Our Galaxy",
 		helpText:
@@ -170,6 +182,8 @@ const fieldEn: Record<string, string> = {
 	y_gc: "y",
 	z_gc: "z",
 	distance_pc: "distance",
+	redshift: "redshift",
+	light_travel_distance_gly: "distance",
 }
 
 export function localizedDataset(
@@ -238,4 +252,6 @@ const fieldFr: Record<string, string> = {
 	y_gc: "y",
 	z_gc: "z",
 	distance_pc: "distance",
+	redshift: "redshift",
+	light_travel_distance_gly: "distance",
 }

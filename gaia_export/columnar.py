@@ -15,6 +15,10 @@ def _round_column(name: str, values: Sequence[Any]) -> list[Any]:
     """Apply display rounding rules from the frontend data plan."""
     if name in {"x_gc", "y_gc", "z_gc", "r_cyl_gc", "r_sph_gc"}:
         return [round(float(v), 3) if _roundable(v) else None for v in values]
+    if name in {"x_mpc", "y_mpc", "z_mpc"}:
+        return [round(float(v), 1) if _roundable(v) else None for v in values]
+    if name in {"redshift", "light_travel_distance_gly"}:
+        return [round(float(v), 3) if _roundable(v) else None for v in values]
     if name in {"ra", "dec"}:
         return [round(float(v), 6) if _roundable(v) else None for v in values]
     if name in {"phot_g_mean_mag", "bp_rp"}:

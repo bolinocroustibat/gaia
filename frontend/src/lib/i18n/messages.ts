@@ -54,6 +54,9 @@ export const messages = {
 			"Échantillon du disque de la Voie lactée, en trois dimensions, avec la position de la Terre",
 		earth: "Terre",
 		galaxyHint: "Faites tourner la vue à la souris ou au doigt.",
+		galaxyMapCanvasLabel:
+			"Échantillon de galaxies vues par Gaia, en trois dimensions autour de la Voie lactée",
+		milkyWay: "Voie lactée",
 		hrGiants: "Géantes",
 		hrGiantsText:
 			"Étoiles en fin de vie qui gonflent et rougissent après avoir épuisé leur cœur en hydrogène.",
@@ -222,6 +225,9 @@ export const messages = {
 			"Sample of the Milky Way disk in three dimensions, with Earth’s position",
 		earth: "Earth",
 		galaxyHint: "Rotate the view with your mouse or finger.",
+		galaxyMapCanvasLabel:
+			"Sample of galaxies seen by Gaia, in three dimensions around the Milky Way",
+		milkyWay: "Milky Way",
 		hrGiants: "Giants",
 		hrGiantsText:
 			"Stars near the end of their life. They swell and turn red after exhausting the hydrogen in their core.",
