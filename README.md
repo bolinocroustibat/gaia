@@ -81,6 +81,15 @@ uv run scripts/export_data.py --fetch-euclid                     # Euclid × Gai
 - **Releases are independent** and can be exported in any order.
 - **Long exports resume.** The HR diagrams count stars in about twenty archive jobs and save progress in `*/binned/hr_diagram_bins.partial.json`; Euclid fields are cached in `data/cache/euclid/`.
 
+### Files published on data.gouv.fr
+
+[`scripts/export_datagouv.py`](scripts/export_datagouv.py) builds the CSV files of the dataset [Galaxies Gaia avec redshift et coordonnées 3D héliocentriques](https://www.data.gouv.fr/datasets/galaxies-gaia-avec-redshift-et-coordonnees-3d-heliocentriques): every galaxy candidate with a redshift, its Planck 2018 distances and its position around the Sun in Mpc. They are written to `data/datagouv/<release>/`, which git ignores; archive results are cached in `data/cache/galaxies_3d/`, so a failed run resumes.
+
+```bash
+uv run scripts/export_datagouv.py galaxies-3d --release dr3
+uv run scripts/export_datagouv.py galaxies-3d --release dr4
+```
+
 ## 📓 Notebooks
 
 `notebooks/` holds exploration notebooks, not steps of the pipeline: nothing on the site depends on running them. `explore_gaia_archive.ipynb` is a sandbox for trying queries on the Gaia Archive; it is where the fallback DR3 counts in `gaia_export/constants.py` were checked. Open them in any editor with a Jupyter kernel (`ipykernel` comes with `uv sync`).
